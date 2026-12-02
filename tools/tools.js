@@ -46,8 +46,28 @@ PT.track = function (name, title) {
    Records only event/<page>/nl-click, never anything typed. */
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href*="beehiiv.com"]') : null;
-  if (a) PT.track('nl-click', 'Newsletter link clicked');
+  if (a) PT.track('nl-click', a.getAttribute('data-nl-placement') || 'Newsletter link clicked');
 }, true);
+
+/* Count once per page view when a results-area newsletter link (data-nl-placement) is actually on screen,
+   i.e. only after results appear. Records only event/<page>/nl-success-shown with the placement as its title. */
+(function () {
+  function watch() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('a[data-nl-placement]');
+    if (!links.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        PT.track('nl-success-shown', en.target.getAttribute('data-nl-placement'));
+      });
+    }, { threshold: 0.5 });
+    for (var i = 0; i < links.length; i++) io.observe(links[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+})();
 
 /* Count clicks on Bitcoin Household Plan binder offers per placement (data-binder-placement).
    Records only event/<page>/binder-click with the placement name as its title, never anything typed. */
