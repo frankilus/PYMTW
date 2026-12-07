@@ -13,7 +13,8 @@ REVIEWED='117a2a7c8b71ff429acf2bdbca6da0b1b10a23d3'  # main after PR #37 (2026-1
 # Shipped main as of 2026-12-02 (results newsletter placements, c92acc9).
 # Scope guards compare against this commit so they still catch later accidental
 # changes after accepting pages already live on that date.
-SHIPPED='c92acc9e84b123c99099ff87fbbf93416ea00b45'
+# 2026-12-07: moved to the severance-runway FAQ commit (adds 'How long will my severance last?').
+SHIPPED='b1f125cb4bf11aeaef139b49ddc148fad7d10499'
 # Data files rewritten by approved scheduled jobs (the daily Bitcoin weekly-price refresh,
 # PR #97). Scope guards skip them so each refresh commit doesn't turn the suite red;
 # their contents are still checked by tests/bitcoin-200-week-moving-average-core.cjs.
