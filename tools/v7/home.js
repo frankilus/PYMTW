@@ -143,4 +143,9 @@
  const menubtn=$('#menu-toggle');menubtn.addEventListener('click',()=>{const opened=menubtn.getAttribute('aria-expanded')==='true';menubtn.setAttribute('aria-expanded',String(!opened));menubtn.setAttribute('aria-label',opened?'Open navigation':'Close navigation');$('#main-nav').classList.toggle('open',!opened);});
  $$('#main-nav a').forEach(a=>a.addEventListener('click',()=>{$('#main-nav').classList.remove('open');menubtn.setAttribute('aria-expanded','false');menubtn.setAttribute('aria-label','Open navigation');}));
  if(location.hash.startsWith('#search=')){try{const query=decodeURIComponent(location.hash.slice(8)).slice(0,200);$('#finder-input').value=query;showResults(query);}catch(_){}}
+ // Count clicks on the featured binder offer, same event shape as tools.js (event/<page>/binder-click, placement as title).
+ // Only the placement name is sent; nothing typed is ever recorded. Respects the same opt-outs as site-analytics.js.
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-binder-placement]');if(!a)return;
+  if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+  try{if(typeof window.goatcounter?.count==='function')window.goatcounter.count({path:'event'+location.pathname.replace(/\/(index\.html)?$/,'')+'/binder-click',title:a.dataset.binderPlacement,event:true,referrer:''});}catch(_){}});
 })();
