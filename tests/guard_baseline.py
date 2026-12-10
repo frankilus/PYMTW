@@ -15,7 +15,8 @@ REVIEWED='117a2a7c8b71ff429acf2bdbca6da0b1b10a23d3'  # main after PR #37 (2026-1
 # changes after accepting pages already live on that date.
 # 2026-12-07: moved to the severance-runway FAQ commit (adds 'How long will my severance last?').
 # 2026-12-09: moved to the binder price-clarity + /tools/ home placement commit (tools-home-feature, tax-lot FAQ $29).
-SHIPPED='f36892c9155c68f5265b223b7415be2b9e4505dc'
+# 2026-12-10: moved to the /tools/ footer wordmark contrast fix.
+SHIPPED='1271196b9583b37667fd22075d87ccc8a2d7262f'
 # Data files rewritten by approved scheduled jobs (the daily Bitcoin weekly-price refresh,
 # PR #97). Scope guards skip them so each refresh commit doesn't turn the suite red;
 # their contents are still checked by tests/bitcoin-200-week-moving-average-core.cjs.
