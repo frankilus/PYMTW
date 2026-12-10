@@ -178,3 +178,5 @@ a.life-guide-choice:hover{background:#fff;border-color:#779a85}.life-guide-icon{
 .directory-tool.is-featured{background:#e5eee5;border:1px solid #91ad99;box-shadow:inset 4px 0 #285b49}
 /* Footer wordmark: light on the dark green footer (2026-11-04 contrast fix). */
 .simple-footer .footer-logo.pymtw-brand.pymtw-brand{color:#fff;-webkit-text-fill-color:#fff}
+/* Footer wordmark spans: the shared brand CSS colors the name and tagline dark, so set them light here too (2026-12-10). */
+.simple-footer .footer-logo .pymtw-brand-name{color:#fff;-webkit-text-fill-color:#fff}.simple-footer .footer-logo .pymtw-brand-tagline{color:#c1cac5;-webkit-text-fill-color:#c1cac5}
