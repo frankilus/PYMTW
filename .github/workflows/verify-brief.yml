@@ -1,0 +1,83 @@
+name: Verify live Daily Brief
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 8 * * *'
+      timezone: America/New_York
+    - cron: '40 16 * * *'
+      timezone: America/New_York
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: America/New_York
+      SLOT: ${{ github.event.schedule }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - name: Check live editions, archive search and story links
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          cat > verify.cjs <<'JS'
+          const { chromium } = require('playwright-core');
+          const assert = require('node:assert/strict');
+          const day = new Date().toLocaleDateString('sv-SE');
+          const closing = process.env.SLOT !== '10 8 * * *';
+          const root = 'https://pymtw.com/brief/';
+          async function check(browser) {
+            const p = await browser.newPage();
+            p.setDefaultTimeout(12000);
+            await p.route('**/*', route => new URL(route.request().url()).origin === 'https://pymtw.com' ? route.continue() : route.abort());
+            async function visit(url) {
+              assert.equal((await p.goto(url)).status(),200);
+            }
+            async function read(period) {
+              const selected = p.locator('nav[aria-label=Edition] [aria-current=page]');
+              assert.ok((await selected.innerText()).startsWith(period));
+              assert.ok((await p.locator('.dateline').first().innerText()).toLowerCase().includes(new Date(day+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}).toLowerCase()));
+              const stories = await p.locator('[data-brief] article').evaluateAll(nodes => nodes.map(n => [n.id,n.querySelector('h2').textContent,n.querySelector('.citation').href]));
+              assert.ok(stories.length);
+              for (const [id,title,url] of stories) assert.ok(id && title.trim() && url.startsWith('https://'));
+              return stories;
+            }
+            await visit(root);
+            const latest = await read(closing ? 'Closing' : 'Morning');
+            for (const period of closing ? ['Closing','Morning'] : ['Morning']) {
+              const url = root+day+'/' + (period==='Morning'?'?edition=morning':'');
+              await visit(url);
+              const stories = await read(period);
+              if (period === (closing?'Closing':'Morning')) assert.deepEqual(stories,latest);
+              await visit(root+'archive/');
+              await p.selectOption('select[name=date]',day);
+              const [id,title] = stories[0];
+              await p.fill('input[type=search]',title);
+              const link = p.locator('a.result').filter({hasText:title}).first();
+              assert.equal(await link.evaluate(a=>a.href),url+'#'+id);
+              await link.click();
+              await p.waitForURL(url+'#'+id);
+              assert.deepEqual(await read(period),stories);
+              console.log(day,period,'verified',stories.length,'stories',p.url());
+            }
+            await p.close();
+          }
+          (async()=>{
+            const browser = await chromium.launch({channel:'chrome'});
+            try {
+              for(let attempt=1;attempt<=3;attempt++) {
+                try { await check(browser); return; }
+                catch(error) {
+                  console.error(error);
+                  if(attempt===3 || !process.env.SLOT) throw error;
+                  await new Promise(resolve=>setTimeout(resolve,150000));
+                }
+              }
+            } finally {await browser.close()}
+          })();
+          JS
+          node verify.cjs
