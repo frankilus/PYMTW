@@ -15,7 +15,7 @@
   const briefDate = formatDate(day);
   const entries = dates.flatMap(date => ['Closing', 'Morning'].flatMap(period =>
     (briefHistory[date][period] || []).map(item => ({item, date, period}))));
-  const morning = bitcoin || full && params.get('edition') === 'morning';
+  const morning = !editions.Closing?.length || (bitcoin && !editions.Closing.some(item => item.topic === 'Bitcoin')) || full && params.get('edition') === 'morning';
   const requested = params.get('topic');
   const active = bitcoin ? 'Bitcoin' : full && (morning ? editions.Morning : editions.Closing).some(item => item.topic === requested) ? requested : 'All';
   const edition = morning ? 'Morning' : 'Closing';
@@ -84,7 +84,7 @@
       <${heading}>${bitcoin ? 'Bitcoin in ' : ''}The Daily <em>Brief</em></${heading}></div>
       ${full ? `<nav aria-label="Edition">
         ${choice(route(active,true),'Morning<small>8:00 a.m.</small>',morning)}
-        ${choice(route(editions.Closing.some(item => item.topic === active) ? active : 'All',false),'Closing<small>4:30 p.m.</small>',!morning)}</nav>`
+        ${!editions.Closing?.length ? '' : choice(route(editions.Closing.some(item => item.topic === active) ? active : 'All',false),'Closing<small>4:30 p.m.</small>',!morning)}</nav>`
       : `<a class="read-brief" href="${route(active)}">Read the ${bitcoin ? 'Bitcoin' : 'full'} brief →</a>`}
     </div>
     ${full ? `<div class="brief-controls"><nav aria-label="Filter stories">${tabs}</nav>
