@@ -1,0 +1,144 @@
+const briefHistory = {
+  "2026-12-11": {
+    "Morning": [
+      {
+        "id": "rates",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "The Fed raised rates. Did your savings account follow?",
+        "summary": "On Wednesday the Fed raised its target rate by a quarter point, to 4%–4.25%.",
+        "takeaway": "Your bank sets its own savings rate. If your emergency fund has sat in the same account all year, this is a good morning to open the app and check what it actually earns.",
+        "source": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "thread": "fed-december"
+      },
+      {
+        "id": "mortgage",
+        "topic": "Personal finance",
+        "label": "Housing",
+        "date": "Morning",
+        "headline": "A mortgage quote has more than one price",
+        "summary": "Freddie Mac’s Thursday survey put the average 30-year fixed rate at 7.23%, barely above the previous week’s 7.21%.",
+        "takeaway": "If you’re comparing offers this weekend, ask both lenders for a quote with the same loan amount and the same points. A lower advertised rate can mean paying more upfront.",
+        "source": "Freddie Mac",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "id": "retirement",
+        "topic": "Bitcoin",
+        "label": "Bitcoin & retirement",
+        "date": "Morning",
+        "headline": "Who decides what goes on your 401(k) menu?",
+        "summary": "Tuesday’s Labor Department rule gives the people who select plan investments a clearer process for evaluating funds that hold alternative assets. Your employer still chooses its lineup.",
+        "takeaway": "If a bitcoin fund appears in yours, one useful question for the benefits team is how its annual fee compares with the funds you already own.",
+        "source": "U.S. Department of Labor",
+        "url": "https://www.dol.gov/index.php/newsroom/releases/ebsa/ebsa20261208"
+      }
+    ],
+    "Closing": [
+      {
+        "id": "rates",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Did your bank pass along the rate increase?",
+        "summary": "I found no material update to this morning’s brief. The Fed’s target range is still 4%–4.25%. Freddie Mac’s latest weekly average for a 30-year fixed mortgage is still 7.23%.",
+        "takeaway": "One thing to check this weekend is the annual percentage yield on your savings account. If your bank passed along the full quarter-point increase, that would mean about $25 more over a year on a steady $10,000 balance. Your bank decides how much of the increase you get.",
+        "source": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "extraSource": "Freddie Mac",
+        "extraUrl": "https://www.freddiemac.com/pmms",
+        "thread": "fed-december"
+      }
+    ]
+  },
+  "2026-12-09": {
+    "Closing": [
+      {
+        "id": "rates",
+        "topic": "Personal finance",
+        "date": "Dec 9",
+        "headline": "The Fed raised rates. What happens to your savings?",
+        "summary": "The Fed raised its benchmark by a quarter point to a range of 4% to 4.25%.",
+        "takeaway": "Your bank sets its own savings rate. Check the annual yield on your account before assuming it moved with the Fed.",
+        "source": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "thread": "fed-december"
+      },
+      {
+        "id": "bitcoin-price",
+        "topic": "Bitcoin",
+        "date": "Dec 5 · Market context",
+        "headline": "Bitcoin touched $40,833 in Saturday’s selloff",
+        "summary": "Bitcoin hit $40,833 on Binance before recovering to roughly $43,300 that afternoon.",
+        "takeaway": "If you bought bitcoin in several installments, your own result depends on the price of each purchase.",
+        "source": "Cryptonews",
+        "url": "https://cryptonews.com/exclusives/bitcoin-falls-40833-lowest-since-january-2024/"
+      },
+      {
+        "id": "retirement",
+        "topic": "Personal finance",
+        "date": "Nov 12 · Year-end planning",
+        "headline": "Your 401(k) gets another $1,000 of room in 2027",
+        "summary": "The IRS raised the employee contribution limit from $24,500 to $25,500. The IRA limit stays at $7,500.",
+        "takeaway": "If you aim to reach the maximum, check your first January payroll election. Your employer may still be using the dollar amount you chose this year.",
+        "source": "IRS announcement",
+        "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+      },
+      {
+        "id": "wallets",
+        "topic": "Bitcoin",
+        "date": "Dec 6 · Commentary",
+        "headline": "What would a quantum upgrade mean for your wallet?",
+        "summary": "Michael Saylor argued for developing new signing options. He distinguished the work on proposals from an activated change to Bitcoin.",
+        "takeaway": "A proposal alone requires no wallet update. Check your wallet maker’s official release notes before acting on a message about an upgrade.",
+        "source": "Read Saylor’s essay",
+        "url": "https://www.strategy.com/media/articles/bitcoin-security-and-the-quantum-leap"
+      }
+    ],
+    "Morning": [
+      {
+        "id": "rates",
+        "topic": "Personal finance",
+        "date": "Dec 9 · On the calendar",
+        "headline": "The Fed decides on rates today. Will your savings rate follow?",
+        "summary": "The December meeting ends today. The decision will set a target for overnight lending between banks.",
+        "takeaway": "Look up the annual yield on your savings account. That gives you a baseline for comparing any change your bank announces.",
+        "source": "Federal Reserve calendar",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "thread": "fed-december"
+      },
+      {
+        "id": "bitcoin-price",
+        "topic": "Bitcoin",
+        "date": "Dec 5 · Market context",
+        "headline": "Bitcoin touched $40,833 in Saturday’s selloff",
+        "summary": "Bitcoin hit $40,833 on Binance before recovering to roughly $43,300 that afternoon.",
+        "takeaway": "If you bought bitcoin in several installments, your own result depends on the price of each purchase.",
+        "source": "Cryptonews",
+        "url": "https://cryptonews.com/exclusives/bitcoin-falls-40833-lowest-since-january-2024/"
+      },
+      {
+        "id": "retirement",
+        "topic": "Personal finance",
+        "date": "Nov 12 · Year-end planning",
+        "headline": "Your 401(k) gets another $1,000 of room in 2027",
+        "summary": "The IRS raised the employee contribution limit from $24,500 to $25,500. The IRA limit stays at $7,500.",
+        "takeaway": "If you aim to reach the maximum, check your first January payroll election. Your employer may still be using the dollar amount you chose this year.",
+        "source": "IRS announcement",
+        "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+      },
+      {
+        "id": "wallets",
+        "topic": "Bitcoin",
+        "date": "Dec 6 · Commentary",
+        "headline": "What would a quantum upgrade mean for your wallet?",
+        "summary": "Michael Saylor argued for developing new signing options. He distinguished the work on proposals from an activated change to Bitcoin.",
+        "takeaway": "A proposal alone requires no wallet update. Check your wallet maker’s official release notes before acting on a message about an upgrade.",
+        "source": "Read Saylor’s essay",
+        "url": "https://www.strategy.com/media/articles/bitcoin-security-and-the-quantum-leap"
+      }
+    ]
+  }
+};

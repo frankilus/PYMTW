@@ -1,0 +1,119 @@
+[data-brief] {
+  --pine:#173e32;
+  --rule:#deddd2;
+  --ink:#192d27;
+  --serif:Newsreader, Georgia, serif;
+  box-sizing:border-box;
+  width:min(1160px, 92%);
+  margin:38px auto 64px;
+  border:1px solid var(--rule);
+  border-radius:22px;
+  background:#fff;
+  color:var(--ink);
+  font:normal 16px/1.55 Inter,Arial,sans-serif;
+  overflow:clip;
+}
+[data-brief] a { color:inherit; text-decoration:none; }
+[data-brief] a:focus-visible { outline:3px solid #ce742e; outline-offset:-3px; }
+.brief-head,.brief-controls,.brief-end {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  padding:22px 4%;
+}
+.brief-head {
+  background:var(--pine) url('/brief/horizon.svg') no-repeat 65% bottom / auto 100%;
+  color:white;
+  padding-block:32px;
+}
+[data-brief="bitcoin"] .brief-head { background-color:#102d3d; }
+[data-brief] .brief-head :is(h1,h2) {
+  color:#fff;
+  margin:12px 0 0;
+  font:500 clamp(34px,4vw,54px)/1 var(--serif);
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+[data-brief] .brief-head h1 {font-size:clamp(46px,6vw,78px)}
+.brief-head em {color:#ffce8b}
+.dateline {font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:#f6e5be}
+[data-brief] .read-brief,.brief-head nav {background:#fffaf0;color:var(--pine);border-radius:30px}
+[data-brief] .read-brief {padding:13px 21px;font-size:14px;font-weight:600}
+[data-brief] nav {display:flex;gap:3px;padding:4px}
+[data-brief] nav a {padding:11px 17px;font-size:14px;font-weight:600;border-radius:26px;text-align:center;min-height:44px}
+[data-brief] nav a:hover,.read-brief:hover {text-decoration:underline}
+[data-brief] nav [aria-current] {background:var(--pine);color:white}
+.brief-head nav small {display:block;font-weight:400}
+.brief-head nav {border-radius:36px}
+.brief-controls {padding-block:14px;font-size:13px;color:#53615b}
+.brief-controls small {opacity:.85;margin-left:4px}
+[data-brief] :is(article,.brief-row) {
+  --topic:#27604c;
+  display:grid;
+  grid-template-columns:16% 1fr 15%;
+  gap:2%;
+  align-items:start;
+  margin:0 4%;
+  padding:32px 0;
+  border-top:1px solid var(--rule);
+  scroll-margin-top:100px;
+}
+[data-brief] .coin {--topic:#a9480d}
+[data-brief] .brief-row {grid-template-columns:16% 1fr auto;align-items:center;padding:21px 0}
+[data-brief] .category {font:600 13px/1.5 Inter,Arial,sans-serif;color:var(--topic)}
+.category:before {content:'';display:inline-block;width:7px;height:7px;background:var(--topic);border-radius:50%;margin-right:8px;vertical-align:2px}
+[data-brief] :is(article h2,.brief-row strong,.brief-end strong) {font:500 clamp(24px,2.45vw,34px)/1.12 var(--serif);letter-spacing:-.026em;margin:0;color:var(--ink)}
+[data-brief] .brief-row strong {font-size:clamp(22px,2vw,28px)}
+.brief-row small, [data-brief] article small {display:block;color:#52625a;font-size:14px;margin-top:5px}
+[data-brief] article small {font-size:12px}
+[data-brief] article p {margin:10px 0 0;color:#414c46}
+[data-brief] .take {border-left:2px solid var(--topic);padding-left:14px;margin-top:16px}
+.take b {color:var(--topic);display:block;font-size:13px;margin-bottom:3px}
+[data-brief] .citation,.brief-end a {font-weight:600;font-size:14px;color:var(--pine);padding:10px 0;min-height:44px}
+.brief-row:hover strong,.citation:hover,.brief-end a:hover {text-decoration:underline;text-underline-offset:4px}
+.brief-end {background:#f4f3ec}
+[data-brief] article:target {background:#fcfaf3}
+@media(max-width:940px){
+  .brief-head {background-position:right bottom}
+  [data-brief] :is(article,.brief-row) {grid-template-columns:1fr;gap:10px}
+  [data-brief] article small {display:inline;margin-left:12px}
+  [data-brief] .brief-row {grid-template-columns:1fr auto}
+  .brief-row .category {grid-column:1/-1}
+  [data-brief] article {padding:22px 0}
+}
+@media(max-width:700px){
+  [data-brief] {width:calc(100% - 32px);margin:24px auto 38px;border-radius:16px}
+  .brief-head {background-size:auto 100px;background-position:right -95px bottom;padding:24px 18px}
+  [data-brief] nav a {font-size:12px;padding:12px 9px}
+  .brief-controls {gap:6px}
+  .brief-controls nav {padding:0;flex-wrap:wrap;gap:0}
+  .brief-controls small {margin:0}
+  .dateline {font-size:10px}
+  [data-brief] :is(article,.brief-row) {margin-inline:18px}
+}
+
+[data-brief] .citation {display:block}
+[data-brief] .morning-link {display:inline-block;margin:0 4% 16px;padding:12px 0;font-size:14px;font-weight:600;color:var(--pine)}
+.morning-link:hover {text-decoration:underline}
+.archive-panel {padding:32px 4%}
+.archive-panel h2 {font:500 36px/1.1 var(--serif);margin:0 0 20px}
+.archive-panel form,.result {display:grid;grid-template-columns:1.4fr 1fr .8fr auto;gap:14px;align-items:end}
+.archive-panel label,.archive-link,.archive-panel button,.follow b {font-size:14px;font-weight:600;color:var(--pine)}
+.archive-panel :is(input,select,button) {display:block;width:100%;min-width:0;min-height:46px;margin-top:6px;border:1px solid #c2cbbf;border-radius:10px;background:white;padding:10px;font:400 16px Inter,Arial;color:var(--ink)}
+.archive-panel label {min-width:0}
+.archive-panel button {cursor:pointer;background:var(--pine);color:white;padding-inline:22px}
+.archive-panel h3 {font:600 13px/1.5 Inter,Arial;color:#496057;background:#f4f3ec;padding:12px;margin:22px 0 0}
+.result {grid-template-columns:24% 1fr auto;padding:18px 12px;border-bottom:1px solid var(--rule);align-items:center}
+.result strong {font:500 23px/1.15 var(--serif)}
+.result span,.archive-panel [role=status] {font-size:13px;color:#52625a}
+.follow {background:#f3f6ef;border-radius:12px;padding:16px 20px;margin-top:18px}
+.follow a {display:block;font:500 23px/1.25 var(--serif);margin:6px 0}
+.follow a:hover,.result:hover strong,.archive-link:hover,.archive-panel h3 a:hover {text-decoration:underline}
+@media(max-width:860px){
+ .archive-panel form {grid-template-columns:1fr 1fr}
+ .archive-panel label:first-child,.archive-panel label:nth-child(2),.result span:first-child {grid-column:1/-1}
+ .result {grid-template-columns:1fr auto;gap:6px;padding-inline:0}
+ .archive-panel form {grid-template-columns:minmax(0,1fr) auto}
+}
