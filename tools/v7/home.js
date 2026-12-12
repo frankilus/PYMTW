@@ -51,7 +51,9 @@
  const dirData=[...toolData.map(t=>({...t,kind:'tool'})),...guideData.filter(g=>!toolData.some(t=>t.slug===g.slug)),...extData];
  const kindLabel={guide:'Guide',start:'Start here',external:'External site'};
  function toolURL(t){if(t.url)return t.url;const path=t.slug.split('/').map(encodeURIComponent).join('/');return './'+path+'/';}
- function markup(t){const tag=t.featured?`<span class="directory-tag">${esc(t.featured)}</span>`:kindLabel[t.kind]?`<span class="directory-tag">${kindLabel[t.kind]}</span>`:'';const inside=`<span class="directory-tool-icon">${icon(t.icon)}</span><div>${tag}<h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p>${t.live?'':'<span class="planned-label">Coming soon</span>'}</div><span class="directory-tool-arrow" aria-hidden="true">${t.live?'↗':''}</span>`;return t.live?`<a class="directory-tool${t.featured?' is-featured':''}${t.url?' is-external':''}" href="${esc(toolURL(t))}"${t.url?' target="_blank" rel="noopener"':''}>${inside}</a>`:`<article class="directory-tool is-planned">${inside}</article>`;}
+ function markup(t){
+  const heading=selected==='all'&&!query.trim()?'h4':'h3';
+  const tag=t.featured?`<span class="directory-tag">${esc(t.featured)}</span>`:kindLabel[t.kind]?`<span class="directory-tag">${kindLabel[t.kind]}</span>`:'';const inside=`<span class="directory-tool-icon">${icon(t.icon)}</span><div>${tag}<${heading}>${esc(t.title)}</${heading}><p>${esc(t.desc)}</p>${t.live?'':'<span class="planned-label">Coming soon</span>'}</div><span class="directory-tool-arrow" aria-hidden="true">${t.live?(t.url?'↗':'→'):''}</span>`;return t.live?`<a class="directory-tool${t.featured?' is-featured':''}${t.url?' is-external':''}" href="${esc(toolURL(t))}"${t.url?' target="_blank" rel="noopener"':''}>${inside}</a>`:`<article class="directory-tool is-planned">${inside}</article>`;}
  const categoryTools=category=>(category.slugs||[]).map(slug=>dirData.find(t=>t.slug===slug)).filter(Boolean);
  const topics=categories.filter(c=>c.id!=='all');
  // "All" view: each page once. Calculators in their first topic, guides and the checkup in "guides"; anything unlisted under "More".
@@ -61,88 +63,132 @@
  $('#tool-categories').innerHTML=categories.map(c=>`<button type="button" class="category-button" data-category="${c.id}" aria-controls="tools-grid" aria-pressed="${c.id===selected}"><span>${esc(c.name)}</span><span class="category-count">${c.id==='all'?dirData.length:categoryTools(c).length}</span></button>`).join('');
  // Directory search: accent- and case-insensitive, 401(k) = 401k, word prefixes, every word must match (falls back to any word).
  const fold=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\b(401|403|457)\s*\(?\s*([kb])\s*\)?/g,'$1$2').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
- const stop=new Set('a an and are at be can do for how i if in is it me my of on or should the to what when where which with you your'.split(' '));
+ const stop=new Set('a an and are at be can do for how i if in is it me my of on or should the to what when where which with you your why much just does need will would could have get'.split(' '));
  dirData.forEach(t=>{t.titleWords=fold(t.title).split(' ');t.words=fold(`${t.title} ${t.desc} ${t.kw} ${kindLabel[t.kind]||'tool calculator'} ${topics.filter(c=>(c.slugs||[]).includes(t.slug)).map(c=>c.name).join(' ')}`).split(' ');});
  const hit=(words,w)=>words.some(x=>x.startsWith(w)||(w.length>3&&/s$/.test(w)&&x.startsWith(w.slice(0,-1))));
  const rank=(words,w)=>words.some(x=>x===w||x===w.replace(/s$/,'')||x===w+'s')?2:hit(words,w)?1:0; // whole words beat prefixes
- function filterItems(q){const f=fold(q),words=f.split(' ').filter(w=>w&&!stop.has(w));if(!words.length)return {items:[],close:false};
-  const scored=dirData.filter(t=>t.live).map((t,i)=>({t,i,n:words.filter(w=>hit(t.words,w)).length,s:words.reduce((a,w)=>a+Math.max(rank(t.titleWords,w)*2,rank(t.words,w)),0)+(f.length>2&&fold(t.title).includes(f)?5:0)+(f.length>2&&fold(t.kw).includes(f)?2:0)}));
-  const all=scored.filter(x=>x.n===words.length),any=scored.filter(x=>x.n>0),list=all.length?all:any;
-  return {items:list.sort((a,b)=>b.n-a.n||b.s-a.s||a.i-b.i).map(x=>x.t),close:!all.length&&any.length>0};}
- function renderTools(){
-  const grid=$('#tools-grid');
-  if(query.trim()){
-   const {items,close}=filterItems(query),q=query.trim();
-   grid.innerHTML=items.length?`<section class="directory-group" aria-label="Search results"><div class="directory-tool-list">${items.map(markup).join('')}</div></section>`:`<div class="directory-empty"><p>Nothing matches “${esc(q)}” yet. Try a simpler word such as <em>debt</em>, <em>rent</em> or <em>401k</em>, choose a topic, or <a href="/tools/checkup/">take the 2-minute money checkup</a>.</p></div>`;
-   $('#tool-list-title').textContent=close?'Closest matches':'Search results';
-   $('#tool-list-desc').textContent=close?`No page matches every word in “${q}”. These match some of them.`:`Tools and guides matching “${q}”, across all topics.`;
-   $('#tool-count').textContent=items.length?`${items.length} ${items.length===1?'match':'matches'} for “${q}”`:`No matches for “${q}”`;
-   $$('.category-button').forEach(b=>b.setAttribute('aria-pressed','false'));
-   return;
-  }
-  const category=categories.find(c=>c.id===selected);
-  const groups=selected==='all'?allGroups:[{...category,items:categoryTools(category)}];
-  grid.innerHTML=groups.map(c=>`<section class="directory-group" aria-label="${esc(c.name)}">${selected==='all'?`<h4 class="directory-group-title">${esc(c.name)}</h4>`:''}<div class="directory-tool-list">${c.items.map(markup).join('')}</div></section>`).join('');
-  $('#tool-list-title').textContent=category.name;
-  $('#tool-list-desc').textContent=category.desc;
-  const items=groups.flatMap(c=>c.items),tools=items.filter(t=>t.kind==='tool').length,exts=items.filter(t=>t.kind==='external').length,guides=items.length-tools-exts;
-  const parts=[tools?`${tools} ${tools===1?'tool':'tools'}`:'',guides?`${guides} ${guides===1?'guide':'guides'}`:'',exts?`${exts} external ${exts===1?'link':'links'}`:''].filter(Boolean);
-  const label=parts.length>2?parts.slice(0,-1).join(', ')+' & '+parts[parts.length-1]:parts.join(' & ');
-  $('#tool-count').textContent=`${label}${selected==='all'?' in all topics':' in '+category.name.toLowerCase()}`;
-  $$('.category-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===selected)));
- }
- const searchBox=$('#directory-search'),searchInput=$('#directory-search-input'),searchClear=$('#directory-search-clear');
- function setQuery(q){query=q;searchInput.value=q;searchClear.hidden=!q;renderTools();}
- if(searchBox){
-  searchBox.hidden=false;
-  searchBox.addEventListener('submit',e=>{e.preventDefault();const first=$('#tools-grid a.directory-tool');if(first&&query.trim())first.focus();});
-  searchInput.addEventListener('input',()=>{query=searchInput.value;searchClear.hidden=!query;renderTools();});
-  searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'&&searchInput.value){e.preventDefault();setQuery('');}});
-  searchClear.addEventListener('click',()=>{setQuery('');searchInput.focus();});
- }
- $$('.category-button').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.category;if(searchBox&&query)setQuery('');else renderTools();}));
- renderTools();
- const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
- const checkup={title:'2-minute money checkup',desc:'Find a helpful starting point.',slug:'checkup',live:true,kw:'where do i start checkup beginner overwhelmed financial health not sure start my finances'};
- const jobGuide={title:'Just lost your job?',desc:'What to do this week and next month.',slug:'guides/lost-my-job',live:true,kw:'lost my job lost job laid off fired unemployed unemployment cobra severance'};
- const oldPlanGuide={title:'Your old 401(k) after leaving a job',desc:'Roll it over, leave it or cash out: rules and costs.',slug:'guides/old-401k',live:true,kw:'old 401k rollover roll over cash out rule of 55 leaving a job left my job new job changing jobs switching jobs'};
- const homeGuide={title:'Buying your first home',desc:'Understand preparation, closing costs and affordability.',slug:'guides/first-home',live:true,kw:'first home afford a home buy a home buying a home house mortgage down payment first time buyer'};
- const carGuide={title:"True cost of a car",desc:"Plan beyond the sticker price.",slug:"guides/true-cost-of-a-car",live:true,kw:"car auto vehicle insurance maintenance transport"};
- const babyGuide={"title": "The true cost of having a baby", "desc": "Plan child care, birth costs and benefits.", "slug": "guides/true-cost-of-a-baby", "live": true, "kw": "baby pregnant newborn child care daycare day care parental leave maternity paternity"};
- const homeCostGuide={"title": "The true cost of owning a home", "desc": "Budget for the bills beyond the mortgage.", "slug": "guides/true-cost-of-owning-a-home", "live": true, "kw": "cost of owning homeowner property tax home insurance hoa maintenance closing cost pmi"};
- const weddingGuide={"title": "The true cost of a wedding", "desc": "Build a budget around your guest list.", "slug": "guides/true-cost-of-a-wedding", "live": true, "kw": "wedding engaged engagement marry married honeymoon wedding budget"};
- const searchPool=[carGuide,babyGuide,homeCostGuide,weddingGuide,...toolData.filter(t=>t.live),checkup,jobGuide,oldPlanGuide,homeGuide];
- [...guideData,...extData].forEach(g=>{if(!searchPool.some(t=>t.slug===g.slug))searchPool.push(g);}); // new catalog guides join the hero search too
  const aliases=[
+  [/family (financial |emergency )?binder|family finances|emergency binder|household documents/,['family-binder']],
   [/cobra|health (insurance|coverage|plan)|marketplace plan|obamacare|\baca\b|healthcare\.?gov|special enrollment|open enrollment|premium tax credit/,['guides/lost-my-job/cobra-vs-marketplace','guides/lost-my-job']],
   [/severance (agreement|package|offer|contract|terms|review|release|checklist)|separation agreement|release of claims|general release|waiver of claims|owbpa|non ?compete|non ?solicit|non ?disparage|clawback/,['guides/lost-my-job/severance-review','guides/lost-my-job']],
   [/(401|403|rollover|roll over|ira)[a-z0-9 ()]*checklist|checklist[a-z0-9 ()]*(401|403|rollover|roll over|ira)/,['guides/old-401k/checklist','guides/old-401k']],
   [/(car|auto|vehicle|dealer)[a-z ]*checklist|checklist[a-z ]*(car|auto|vehicle|dealer)/,['guides/true-cost-of-a-car/checklist','guides/true-cost-of-a-car']],
   [/(job loss|laid off|layoff|lost (my )?job|unemploy|severance)[a-z ]*checklist|checklist[a-z ]*(job|layoff|laid off|unemploy)/,['guides/lost-my-job/checklist','guides/lost-my-job']],
   [/(home|house|buyer|buying|closing|mortgage)[a-z ]*checklist|checklist[a-z ]*(home|house|buyer)|printable home/,['guides/first-home/checklist','guides/first-home']],
+  [/\bcar\b|buy a vehicle|auto insurance/,['guides/true-cost-of-a-car','guides/true-cost-of-a-car/checklist']],
   [/baby|pregnan|newborn|child care|daycare|day care|parental leave|maternity|paternity/,['guides/true-cost-of-a-baby','emergency-fund-runway']],
   [/cost of owning|homeowner|property tax|home insurance|\bhoa\b|home maintenance|house maintenance|home repair|closing cost|pmi/,['guides/true-cost-of-owning-a-home','rent-vs-buy','guides/first-home']],
   [/wedding|engaged|engagement|marry|married|honeymoon/,['guides/true-cost-of-a-wedding','money-timeline']],
   [/where do i start|not sure|start with|overwhelmed|financial health|getting started|money mind/,['checkup']],
-  [/lost my job|lost job|laid off|fired|unemployed|unemployment/,['guides/lost-my-job','severance-runway','emergency-fund-runway']],
+  [/lost my job|lose my job|losing my job|job loss|lost job|laid off|fired|unemployed|unemployment/,['guides/lost-my-job','severance-runway','emergency-fund-runway']],
   [/afford a home|buy a home|house(?! maintenance| repair)|mortgage|first home/,['guides/first-home','rent-vs-buy']],
   [/rollover|roll over|rolling over|old 401|cash out (my )?401|cashing out|rule of 55|left my job|leaving (a |my )?job|changing jobs|switching jobs|new job/,['guides/old-401k','explain-my-401k']],
   [/pay off|debt|credit card balance/,['debt-payoff-planner']],
-  [/inherit|executor|estate|\bwill\b|if i die|my family|beneficiar|self custody|wallet inventory|letter of instruction/,['bitcoin-household-plan']],
-  [/bitcoin|btc/,['bitcoin-dca-backtester']],
-  [/retirement|ira|roth/,['roth-vs-traditional']],
+  [/inherit|executor|estate plan|(?:a|my|last) will\b|^will$|if i die|my family|beneficiar|self custody|wallet inventory|letter of instruction/,['bitcoin-household-plan']],
+  [/(bitcoin|btc) tax|tax lot/,['bitcoin-tax-lot-cleanup']],
+  [/(bitcoin|btc) (dca|backtest)|dca backtest/,['bitcoin-dca-backtester']],
+  [/roth|traditional ira/,['roth-vs-traditional']],
   [/emergency fund|savings last/,['emergency-fund-runway']],
   [/fees|investment fee/,['fee-x-ray']]
  ];
- function search(q){const n=norm(q);if(!n)return[];const words=n.split(' ').filter(w=>w.length>=3);return searchPool.map(t=>{const hay=norm(`${t.title} ${t.desc} ${t.kw||''}`);let score=words.reduce((a,w)=>a+(hay.split(' ').includes(w)?1:0),0);aliases.forEach(([re,slugs])=>{if(re.test(n)&&slugs.includes(t.slug))score+=20-slugs.indexOf(t.slug)*3;});if(n.includes(norm(t.title)))score+=15;return {...t,score};}).filter(t=>t.score>0).sort((a,b)=>b.score-a.score).slice(0,4);}
- function resultMarkup(t){const url=toolURL(t);return `<a href="${esc(url)}"${t.url?' target="_blank" rel="noopener"':''}  class="result-item"><div><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></div><span class="result-arrow" aria-hidden="true">↗</span></a>`;}
- function showResults(q){const matches=search(q),el=$('#finder-results');el.hidden=false;el.innerHTML=matches.length?`<div class="results-heading">HERE'S A GOOD PLACE TO BEGIN</div><div class="result-items">${matches.map(resultMarkup).join('')}</div>`:`<div class="results-heading">LET'S TRY ANOTHER WAY</div><p class="result-empty">No close match yet. Try asking a simpler question or <a href="#moments" style="text-decoration:underline;color:var(--accent)">browse tools by topic</a>.</p>`;}
- $('#finder-form').addEventListener('submit',e=>{e.preventDefault();showResults($('#finder-input').value);});
- $$('.prompt').forEach(b=>b.addEventListener('click',()=>{$('#finder-input').value=b.dataset.query;showResults(b.dataset.query);$('#finder-results').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+ function filterItems(q){const f=fold(q).replace(/(?:lose|losing) my job/,'lost my job'),words=f.split(' ').filter(w=>w&&!stop.has(w));if(!words.length)return {items:[],close:false};
+  const scored=dirData.filter(t=>t.live).map((t,i)=>({t,i,n:words.filter(w=>hit(t.words,w)).length,s:words.reduce((a,w)=>a+Math.max(rank(t.titleWords,w)*2,rank(t.words,w)),0)+(f.length>2&&fold(t.title).includes(f)?5:0)+(f.length>2&&fold(t.kw).includes(f)?2:0)}));
+  // Phrases can surface a guide even when the visitor uses different wording.
+  // Keep exact matches for single terms and specific calculator names first.
+  const phrase=aliases.find(([re])=>re.test(f));
+  const preferred=phrase?phrase[1]:[];
+  const all=scored.filter(x=>x.n===words.length),any=scored.filter(x=>x.n>0),list=all.length?all:any;
+  const ordered=list.sort((a,b)=>b.n-a.n||b.s-a.s||a.i-b.i).map(x=>x.t);
+  if(!all.length && preferred.length){
+   const related=preferred.map(slug=>dirData.find(t=>t.live&&t.slug===slug)).filter(Boolean);
+   if(related.length)return {items:related,close:false};
+  }
+  if(preferred.length && words.length>1 && !all.some(x=>fold(x.t.title).includes(f))){
+   const lead=dirData.find(t=>t.slug===preferred[0] && t.live);
+   if(lead && (all.some(x=>x.t===lead) || /buy (a |my )?car/.test(f)))return {items:[lead,...ordered.filter(t=>t!==lead)],close:false};
+  }
+  return {items:all.length?ordered:ordered.slice(0,5),close:!all.length&&any.length>0};
+ }
+ function renderTools(){
+  const grid=$('#tools-grid');
+  const searching=!!query.trim();
+  picker.value=searching?'':selected;
+  $('#reset-results').hidden=!searching;
+  $('.back').hidden=true;
+  if(searching){
+   const {items,close}=filterItems(query),q=query.trim();
+   $('.back').hidden=items.length<7;
+   grid.innerHTML=items.length?`<section class="directory-group" aria-label="Search results"><div class="directory-tool-list">${items.map(markup).join('')}</div></section>`:`<div class="directory-empty"><p>Nothing matches “${esc(q)}” yet. Try a simpler word such as <em>debt</em>, <em>rent</em> or <em>401k</em>, choose a topic, or <a href="/tools/checkup/">take the 2-minute money checkup</a>.</p></div>`;
+   $('#tool-list-title').textContent=close?'Closest matches':'Search results';
+   $('#tool-list-desc').textContent=close?`No page matches every word in “${q}”. These match some of them.`:`${items.length} ${items.length===1?"match":"matches"} for “${q}”`;
+   $('#tool-count').textContent=items.length?`${items.length} ${items.length===1?'match':'matches'} for “${q}”`:`No matches for “${q}”`;
+   $$('.category-button').forEach(b=>b.setAttribute('aria-pressed','false'));
+   return;
+  }
+  const category=categories.find(c=>c.id===selected);
+  const groups=selected==='all'?allGroups:[{...category,items:categoryTools(category)}];
+  grid.innerHTML=groups.map(c=>`<section class="directory-group" aria-label="${esc(c.name)}">${selected==='all'?`<h3 class="directory-group-title">${esc(c.name)}</h3>`:''}<div class="directory-tool-list">${c.items.map(markup).join('')}</div></section>`).join('');
+  $('#tool-list-title').textContent=category.name;
+  $('#tool-list-desc').textContent=selected==='bitcoin'?'Plan for your household, explore scenarios and organize your records.':category.desc;
+  const items=groups.flatMap(c=>c.items),tools=items.filter(t=>t.kind==='tool').length,exts=items.filter(t=>t.kind==='external').length,guides=items.length-tools-exts;
+  $('.back').hidden=items.length<7;
+  const parts=[tools?`${tools} ${tools===1?'tool':'tools'}`:'',guides?`${guides} ${guides===1?'guide':'guides'}`:'',exts?`${exts} external ${exts===1?'link':'links'}`:''].filter(Boolean);
+  const label=parts.length>2?parts.slice(0,-1).join(', ')+' & '+parts[parts.length-1]:parts.join(' & ');
+  $('#tool-count').textContent=`${label}${selected==='all'?' in all topics':' in '+category.name.toLowerCase()}`;
+  $$('.category-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===selected)));
+ }
 
- const menubtn=$('#menu-toggle');menubtn.addEventListener('click',()=>{const opened=menubtn.getAttribute('aria-expanded')==='true';menubtn.setAttribute('aria-expanded',String(!opened));menubtn.setAttribute('aria-label',opened?'Open navigation':'Close navigation');$('#main-nav').classList.toggle('open',!opened);});
- $$('#main-nav a').forEach(a=>a.addEventListener('click',()=>{$('#main-nav').classList.remove('open');menubtn.setAttribute('aria-expanded','false');menubtn.setAttribute('aria-label','Open navigation');}));
- if(location.hash.startsWith('#search=')){try{const query=decodeURIComponent(location.hash.slice(8)).slice(0,200);$('#finder-input').value=query;showResults(query);}catch(_){}}
+ const searchBox=$('#directory-search'),searchInput=$('#directory-search-input'),searchClear=$('#directory-search-clear');
+ const picker=$('#topic-picker');
+ picker.add(new Option('Choose a topic',''));
+ picker.options[0].disabled=true;
+ for(const c of categories){
+  const count=c.id==='all'?dirData.length:categoryTools(c).length;
+  picker.add(new Option(c.name+' ('+count+')',c.id));
+ }
+ function setQuery(q){
+  query=q;
+  if(searchInput.value!==q)searchInput.value=q;
+  searchClear.hidden=!q;
+  renderTools();
+ }
+ function chooseTopic(id){
+  const scrolledPastTitle=$('#tools').getBoundingClientRect().top<$('.pytop').offsetHeight;
+  selected=id;
+  setQuery('');
+  if(scrolledPastTitle)$('#moments').scrollIntoView();
+ }
+ function resetSearch(){
+  setQuery('');
+  searchInput.focus();
+ }
+ searchBox.addEventListener('submit',e=>{
+  e.preventDefault();
+  const first=$('#tools-grid a.directory-tool');
+  (first||$('#tools')).focus({preventScroll:true});
+  $('#tools').scrollIntoView({block:'start'});
+ });
+ searchInput.addEventListener('input',()=>setQuery(searchInput.value));
+ searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&searchInput.value){e.preventDefault();resetSearch();}
+ });
+ searchClear.addEventListener('click',resetSearch);
+ $('#reset-results').addEventListener('click',resetSearch);
+ $$('.category-button').forEach(b=>b.addEventListener('click',()=>chooseTopic(b.dataset.category)));
+ picker.addEventListener('change',()=>chooseTopic(picker.value));
+ $('.back').addEventListener('click',()=>searchInput.focus({preventScroll:true}));
+ searchBox.hidden=false;
+ $('.directory-layout').hidden=false;
+ function readSearchLink(){
+  if(!location.hash.startsWith('#search='))return;
+  try{
+   setQuery(decodeURIComponent(location.hash.slice(8)).slice(0,200));
+   $('#tool-topics').scrollIntoView();
+  }catch(_){}
+ }
+ renderTools();
+ readSearchLink();
+ window.addEventListener('hashchange',readSearchLink);
  // Count clicks on the featured binder offer, same event shape as tools.js (event/<page>/binder-click, placement as title).
  // Only the placement name is sent; nothing typed is ever recorded. Respects the same opt-outs as site-analytics.js.
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-binder-placement]');if(!a)return;

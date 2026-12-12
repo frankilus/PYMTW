@@ -226,3 +226,6 @@ body{background:var(--bg)}
 .product-preview{margin:24px 0;padding:24px;border:1px solid #c6d4c9;border-radius:12px}.product-preview summary{cursor:pointer;padding:14px 0;font-weight:700}.product-preview .binder{max-height:540px;overflow:auto}.readiness{margin-bottom:30px}.readiness .check{margin:12px 0}
 
 @media print{.product-preview{display:none!important}}
+.family-help{margin:24px 0;padding:20px;border-left:4px solid #1f4d3a;background:#eff4eb;color:#1b1f1d}
+.family-help a{color:#1f4d3a;font-weight:700;text-decoration:underline}
+@media print{.family-help{display:none!important}}

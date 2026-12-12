@@ -1,3 +1,4 @@
+const {chooseToolTopic}=require('./tool-navigation.cjs');
 // Bitcoin retirement drawdown planner in a real browser: every wizard step and the results at 320/375/1280 with no overflow (the year-by-year table scrolls inside its own container), no console errors, readable text, 44px tap targets, results computed by core.js, scenario table switch, CTAs in order, no outgoing requests, nl-click tracking, findable in "Find the right tool.", axe clean.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright'),assert=require('node:assert/strict');const base=process.env.PREVIEW_URL||'http://127.0.0.1:8782';
 const D=require('../tools/bitcoin-retirement-drawdown/core.js');
@@ -43,7 +44,7 @@ await p.goto(URL);await p.fill('input[name=btc]','0');await p.click('[data-next]
 assert.ok(!/NaN|undefined|Infinity/.test(await p.locator('#out').innerText()));
 // findable in "Find the right tool." search
 await p.goto(base+'/tools/');for(const q of ['retire on bitcoin','how much can i sell','drawdown','rmd bitcoin']){await p.locator('#directory-search-input').fill(q);assert.equal(await p.locator('#tools-grid a.directory-tool[href="./bitcoin-retirement-drawdown/"]').count(),1,q);}
-await p.locator('#directory-search-input').fill('');await p.locator('[data-category=bitcoin]').click();assert.equal(await p.locator('#tools-grid a.directory-tool[href="./bitcoin-retirement-drawdown/"]').count(),1);
+await p.locator('#directory-search-input').fill('');await chooseToolTopic(p,'bitcoin');assert.equal(await p.locator('#tools-grid a.directory-tool[href="./bitcoin-retirement-drawdown/"]').count(),1);
 assert.deepEqual(errors,[]);assert.deepEqual(outgoing.filter(u=>!/fonts\.|goatcounter|gc\.zgo\.at\/count\.js/.test(u)),[],'outgoing');
 if(process.env.AXE_PATH){for(const width of [375,1280]){await p.setViewportSize({width,height:1000});await p.goto(URL+'?demo=1');await p.locator('#results.show').waitFor();await p.addScriptTag({path:process.env.AXE_PATH});const v=await p.evaluate(async()=>(await axe.run()).violations.map(x=>x.id+':'+x.nodes.length));assert.deepEqual(v,[],'axe '+width);}}
 console.log('ok');}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

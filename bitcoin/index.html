@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffcf7">
 <title>Understand, Evaluate &amp; Protect Bitcoin | PYMTW</title>
-<link rel="stylesheet" href="/assets/bitcoin-home/home.css">
 <meta name="description" content="Understand Bitcoin, evaluate the trade-offs, and explore how to protect what you own. Practical education, existing tools, and resources from Put Your Money to Work.">
 <link rel="canonical" href="https://pymtw.com/bitcoin/">
 
@@ -26,283 +25,234 @@
 <link rel="icon" href="/assets/brand/pymtw-icon.svg?v=20261021" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/brand/pymtw-icon-180.png?v=20261021">
 <link rel="stylesheet" href="/assets/brand/site-header.css?v=20261111">
-<link rel="stylesheet" href="/assets/bitcoin-learning.css?v=20261029">
-<link rel="stylesheet" href="/assets/bitcoin-home/consultations.css?v=20261029">
-<link rel="stylesheet" href="/assets/bitcoin-home/explore.css">
-<link rel="stylesheet" href="/assets/bitcoin-home/when-to-buy.css?v=20261115-price-action">
 <link rel="stylesheet" href="/brief/brief.css">
 <script defer src="/brief/editions.js"></script>
 <script defer src="/brief/brief.js"></script>
+<link rel="stylesheet" href="/assets/brand/navigation.css"><script defer src="/assets/brand/navigation.js"></script>
+<link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home/landing.css">
+<link rel="stylesheet" href="/assets/bitcoin-home/guide.css?v=c9e4d05ed3ce">
 </head>
-<body class="bitcoin-learning">
+<body class="landing bitcoin-learning" id="top">
 
-<a class="skip" href="#paths">Skip to learning paths</a>
-<header class="shell header">
-<a href="/" class="brand pymtw-brand">
-<img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">
-<span class="pymtw-brand-words"><span class="pymtw-brand-name">PYMTW</span><span class="pymtw-brand-tagline">Put Your Money to Work</span></span>
-</a>
-<nav aria-label="Main">
-<a href="/programs.html#consultations">Consultations</a>
-<a href="#paths">Start here</a>
-<a href="#library">Resources</a>
-<a href="/bitcoin/security/">Security</a>
-<a class="money" href="/tools/">Money Tools <span aria-hidden="true">↗</span>
-</a>
-</nav>
-</header>
+<a class="skip-link" href="#paths">Skip to learning paths</a>
+<header class="pytop"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a>
+<button class="pymenu" type="button" aria-controls="py-links" aria-expanded="false">Menu</button>
+<nav class="pylinks" id="py-links" aria-label="Main navigation">
+<a href="/tools/">Money Tools</a>
+<a aria-current="page" href="/bitcoin/">Bitcoin</a>
+<a href="/tools/family-binder/">Family Binder</a>
+<a href="/brief/">Daily Brief</a>
+<a href="/business/">For Business</a>
+<a href="/#newsletters">Newsletter</a>
+<a class="pyextra" href="/about.html">About Frank</a>
+<a class="pycontact" href="/programs.html">Work with Frank</a>
+</nav></div></header>
 <main>
-<section class="shell hero" aria-labelledby="headline">
-<div>
-<p class="eyebrow">
-<span class="bitcoin-dot" aria-hidden="true">₿</span> BITCOIN, AT YOUR PACE</p>
-<h1 id="headline">Make sense of Bitcoin.<br> <em>Find your next step.</em>
-</h1>
-<p class="intro">Practical education for your working life.<br> Understand the ideas, explore your options, and learn what ownership involves.</p>
-<div class="hero-shortcuts">
-<a class="text-link price-action-jump" href="#when-to-buy">Explore Bitcoin’s price action <span aria-hidden="true">↓</span></a>
-<a class="text-link consultation-jump" href="/bitcoin/security/">Own bitcoin? Start with a security plan →</a>
-</div>
-</div>
-<aside class="hero-note">
-<span class="note-line">
-</span>
-<p>You don’t have to buy Bitcoin<br> to learn about it.</p>
-<span>No trading signals.<br> No pressure to get started.<br> Just a clearer place to begin.</span>
-</aside>
-</section>
+  <section class="opening" aria-labelledby="headline">
+    <picture aria-hidden="true">
+      <source media="(max-width:700px)" srcset="/assets/bitcoin-home/bridge-small.webp">
+      <img src="/assets/bitcoin-home/bridge.webp" width="2048" height="684" alt="" fetchpriority="high">
+    </picture>
+    <div class="container">
+      <p class="rubric">Learn at your pace</p>
+      <h1 id="headline">Bitcoin,<br><em>explained.</em></h1>
+      <p class="lede">Learn how Bitcoin works, weigh the risks and understand what it means to own it.</p>
+      <nav class="jumps" aria-label="Bitcoin shortcuts">
+        <a href="/assets/bitcoin-home/intro.mp4" id="watch-intro">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5.5 3.7c0-1.1 1.1-1.7 2-1.1l13 8.3c.8.5.8 1.7 0 2.2l-13 8.3c-.9.6-2 0-2-1.1z"/></svg>
+          Watch intro <span id="play-time">0:35</span>
+        </a>
+        <a href="/start-here.html" id="start-simple">Start learning <span aria-hidden="true">→</span></a>
+        <a class="action-link price-action-jump" href="#when-to-buy">Price chart <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </section>
 
-<section class="shell pathways" id="paths" aria-labelledby="path-heading">
-<div class="section-top">
-<h2 id="path-heading">What brings you here?</h2>
-<p>Choose the path that fits today.</p>
-</div>
-<div class="path-grid">
-<a href="/start-here.html" class="path selected" id="understand" data-path="understand">
-<span class="path-top">
-<span class="number">01 / THE FOUNDATIONS</span>
-<svg viewBox="0 0 32 32" aria-hidden="true">
+  <section class="container pathways" id="paths" aria-labelledby="path-heading">
+    <div class="path-menu">
+      <h2 class="rubric" id="path-heading">Choose your path</h2>
+      <div class="path-grid" role="group" aria-labelledby="path-heading">
+        <a href="/start-here.html" class="path selected" id="understand" data-path="understand">
+          <span class="path-icon"><svg viewBox="0 0 32 32" aria-hidden="true">
 <path d="M5 7h8c2 0 3 1 3 3v17c0-2-1-3-3-3H5V7Zm22 0h-8c-2 0-3 1-3 3v17c0-2 1-3 3-3h8V7Z"/>
-</svg>
-</span>
-<h3>Understand</h3>
-<p>“I’m curious about Bitcoin.<br> Help me get the basics.”</p>
-<span class="path-bottom">Start learning <span aria-hidden="true">↗</span>
-</span>
-</a>
-<a href="/bitcoin-on-exchange.html" class="path" id="evaluate" data-path="evaluate">
-<span class="path-top">
-<span class="number">02 / THE TRADE-OFFS</span>
-<svg viewBox="0 0 32 32" aria-hidden="true">
+</svg></span>
+          <span class="path-copy">Understand<small>The basics</small></span>
+          <span aria-hidden="true" class="path-arrow">→</span>
+        </a>
+        <a href="/bitcoin-on-exchange.html" class="path" id="evaluate" data-path="evaluate">
+          <span class="path-icon"><svg viewBox="0 0 32 32" aria-hidden="true">
 <path d="M16 5v23M7 28h18M5 10h22M7 10l-5 9h10l-5-9Zm18 0-5 9h10l-5-9Z"/>
-</svg>
-</span>
-<h3>Evaluate</h3>
-<p>“I know a little.<br> Help me think it through.”</p>
-<span class="path-bottom">Explore the decisions <span aria-hidden="true">↗</span>
-</span>
-</a>
-<a href="/bitcoin/security/" class="path" id="protect" data-path="protect">
-<span class="path-top">
-<span class="number">03 / THE RESPONSIBILITIES</span>
-<svg viewBox="0 0 32 32" aria-hidden="true">
+</svg></span>
+          <span class="path-copy">Evaluate<small>Risks and trade-offs</small></span>
+          <span aria-hidden="true" class="path-arrow">→</span>
+        </a>
+        <a href="/bitcoin/security/" class="path" id="protect" data-path="protect">
+          <span class="path-icon"><svg viewBox="0 0 32 32" aria-hidden="true">
 <path d="m16 3 11 4v9c0 7-11 13-11 13S5 23 5 16V7l11-4Z"/>
 <path d="m11 15 4 4 7-8"/>
-</svg>
-</span>
-<h3>Protect</h3>
-<p>“I already own Bitcoin.<br> Help me care for it.”</p>
-<span class="path-bottom">Build your security plan <span aria-hidden="true">↗</span>
-</span>
-</a>
-</div>
-
-<div class="path-detail" id="path-detail" role="region" aria-labelledby="detail-title" tabindex="-1">
-<div class="detail-intro">
-<p class="eyebrow" id="detail-kicker">YOUR UNDERSTAND PATH</p>
-<h2 id="detail-title">Start with<br> the foundations.</h2>
-<p id="detail-description">Build a little context before making any decisions. You can explore these resources in any order.</p>
-<span class="detail-caption">Free to explore. No email required.</span>
-</div>
-<div class="lesson-list" id="lessons">
-<a class="lesson" href="/start-here.html">
-<span class="lesson-number">01</span>
-<div>
-<h3>Begin with the basics</h3>
-<p>Get oriented with the beginner starting points.</p>
-<span>Start here <span aria-hidden="true">↗</span>
-</span>
-</div>
-</a>
-<a class="lesson" href="/whitepaper.html">
-<span class="lesson-number">02</span>
-<div>
-<h3>Explore the original idea</h3>
-<p>Read the Bitcoin whitepaper with supporting explanations.</p>
-<span>Explore the whitepaper <span aria-hidden="true">↗</span>
-</span>
-</div>
-</a>
-<a class="lesson" href="/videos.html">
-<span class="lesson-number">03</span>
-<div>
-<h3>Find a way you like to learn</h3>
-<p>Browse the video library and follow your curiosity.</p>
-<span>Browse videos <span aria-hidden="true">↗</span>
-</span>
-</div>
-</a>
-</div>
-</div>
-<p class="path-help">Not sure? <a id="start-simple" href="/start-here.html">Start with Understand.</a> You can change paths whenever you like.</p>
-</section>
-
-<section class="shell wma-when" id="when-to-buy" aria-labelledby="wma-when-title">
-<div class="wma-when-grid">
+</svg></span>
+          <span class="path-copy">Protect<small>Security and recovery</small></span>
+          <span aria-hidden="true" class="path-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div id="path-detail" role="region" aria-labelledby="detail-title" tabindex="-1">
+      <h2 id="detail-title">How Bitcoin works</h2>
+      <p id="detail-description">Start with a short introduction, read the original paper or watch a video.</p>
+      <div id="lessons">
+        <a class="lesson" href="/start-here.html"><span class="lesson-number" aria-hidden="true">01</span>
+          <div><h3>Bitcoin for beginners</h3><p>What Bitcoin is, how transactions work and why people use it.</p></div><span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lesson" href="/whitepaper.html"><span class="lesson-number" aria-hidden="true">02</span>
+          <div><h3>The Bitcoin whitepaper</h3><p>Read the original proposal with plain-language explanations.</p></div><span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lesson" href="/videos.html"><span class="lesson-number" aria-hidden="true">03</span>
+          <div><h3>Watch and learn</h3><p>Browse videos about Bitcoin, from the basics to deeper questions.</p></div><span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <nav class="next-links" aria-label="More ways to learn">
+      <a href="#when-to-buy" class="action-link mobile-price">Price chart <span aria-hidden="true">↓</span></a>
+      <a href="#library" class="action-link">Resources <span aria-hidden="true">↓</span></a>
+      <a href="#guided-help" class="action-link">Private sessions <span aria-hidden="true">↓</span></a>
+    </nav>
+    <noscript>Explore the <a href="/bitcoin/explore/">full learning library</a> for more guides, questions and quizzes.</noscript>
+  </section>
+<section class="chapter wma-when" id="when-to-buy" aria-labelledby="wma-when-title">
+<div class="container wma-when-grid">
 <header class="wma-when-head">
-<p class="wma-when-eyebrow">BITCOIN MARKET CONTEXT</p>
-<h2 id="wma-when-title">Bitcoin in perspective.</h2>
-<p class="wma-when-sub">See where today’s price sits relative to Bitcoin’s long-term average.</p>
+<p class="rubric">Market context</p>
+<h2 id="wma-when-title">Price in <em>perspective.</em></h2>
+<p class="wma-when-sub">Compare the latest available price with Bitcoin’s 200-week moving average.</p>
 </header>
 <div class="wma-when-readout">
 <p class="wma-when-fallback">Open the tracker to compare Bitcoin’s price with its 200-week average.</p>
 <div class="wma-when-live">
 <div class="wma-when-kicker"><p class="wma-when-mult" id="wma-when-mult">—.—×</p><p class="wma-when-relative" id="wma-when-relative"></p></div>
 <p class="wma-when-chip" id="wma-when-zone">Waiting for weekly data</p>
-<dl class="wma-when-stats"><div><dt>Bitcoin price</dt><dd id="wma-when-price"></dd></div><div><dt>200-week average</dt><dd id="wma-when-ma"></dd></div></dl>
+<dl class="wma-when-stats"><div><dt id="price-label">Bitcoin price</dt><dd id="wma-when-price"></dd></div><div><dt>200-week average</dt><dd id="wma-when-ma"></dd></div></dl>
 </div>
 </div>
 <figure class="wma-when-viz">
 <figcaption>Five-year view <span>Weekly prices · log scale</span></figcaption>
 <div class="wma-when-spark" id="wma-when-spark"></div>
 </figure>
-<a class="cta wma-when-cta" href="/tools/bitcoin-200-week-moving-average/">Explore today’s reading <span aria-hidden="true">→</span></a>
-<div class="wma-when-notes"><p class="wma-when-note">Historical context, not a buy or sell signal. Price can fall further.</p><p class="wma-when-asof" id="wma-when-asof">Weekly history from the Blockchain.com daily average.</p></div>
+<a class="action-link wma-when-cta" href="/tools/bitcoin-200-week-moving-average/">Open the tracker <span aria-hidden="true">→</span></a>
+<div class="wma-when-notes"><p class="wma-when-note">This chart shows historical data. It cannot predict future prices. Bitcoin can lose substantial value.</p><p class="wma-when-asof" id="wma-when-asof">Weekly history from the Blockchain.com daily average.</p></div>
 </div>
 </section>
 
-<section id="daily-brief" data-brief="bitcoin" aria-label="Daily Brief"><a href="/brief/">Read the Daily Brief →</a></section>
-  <section class="shell guidance consultation-feature" id="guided-help" aria-labelledby="consultation-title">
-<div>
-<p class="eyebrow">PRIVATE ONLINE EDUCATION WITH FRANK JEROME</p>
-<h2 id="consultation-title">Private Bitcoin<br><em>conversations.</em></h2>
-<p>Private Bitcoin consultations, built around what you want to understand. Explore the fundamentals, think through self-custody, or bring your family into the conversation.</p>
-<a class="cta" href="/programs.html#consultations">Explore private consultations <span aria-hidden="true">↗</span></a>
-<small>Request availability first. Agree your appointment and terms before payment. Education only.</small>
-</div>
-<div class="guidance-list" aria-label="Choose a private Bitcoin consultation">
-<a href="/workshop-professionals.html">
-<span>THE FOUNDATIONS · ONE CLIENT</span>
-<b>Bitcoin for Busy Professionals <i aria-hidden="true">↗</i></b>
-<span class="consultation-meta">75 minutes <span aria-hidden="true">·</span> <strong>$79 USD</strong></span>
-</a>
-<a href="/workshop-self-custody.html">
-<span>CUSTODY &amp; SECURITY · ONE CLIENT</span>
-<b>Self-Custody Without the Fear <i aria-hidden="true">↗</i></b>
-<span class="consultation-meta">90 minutes <span aria-hidden="true">·</span> <strong>$129 USD</strong></span>
-</a>
-<a href="/workshop-family.html">
-<span>SHARED DECISIONS · ONE HOUSEHOLD</span>
-<b>Bitcoin for Couples &amp; Families <i aria-hidden="true">↗</i></b>
-<span class="consultation-meta">90 minutes <span aria-hidden="true">·</span> <strong>$199 USD</strong></span>
-</a>
-</div>
-</section>
+<section class="chapter container" id="daily-brief" data-brief="bitcoin" aria-label="Daily Brief"><a href="/brief/">Read the Daily Brief →</a></section>
 
-<section class="shell explore" id="library" aria-labelledby="explore-title">
-<div class="explore-heading" id="deeper-learning">
-<p class="eyebrow">FOLLOW YOUR CURIOSITY</p>
-<h2 id="explore-title">Keep exploring.</h2>
-<p>A little context. A useful resource. A plan for the people you care about.</p>
-</div>
-<div class="explore-list">
-
-<a class="explore-row" href="/bitcoin/history/">
-<span class="explore-label">THE HISTORY</span>
-<div><h3>The Bitcoin Timeline</h3><p>Explore the ideas, people and turning points on one interactive timeline.</p></div>
-<span class="explore-arrow" aria-hidden="true">↗</span>
-</a>
-<a class="explore-row" href="/resources.html">
-<span class="explore-label">THE LIBRARY</span>
-<div><h3>Find your next good resource.</h3><p>Books, videos, podcasts and practical guides, organized around your questions.</p></div>
-<span class="explore-arrow" aria-hidden="true">↗</span>
-</a>
-<a class="explore-row" id="household-plan" href="/tools/bitcoin-household-plan/">
-<span class="explore-label">YOUR FAMILY</span>
-<div><h3>Bitcoin Household Plan</h3><p>Help your family know what exists, who can help, and where to begin. Free to build; one-time $29 to print or save the binder as a PDF.</p></div>
-<span class="explore-arrow" aria-hidden="true">↗</span>
-</a>
-</div>
+  <section class="chapter" id="library" aria-labelledby="explore-title">
+    <div class="container resources">
+      <div id="deeper-learning">
+        <p class="rubric">Resources</p>
+        <h2 id="explore-title">Keep <em>exploring.</em></h2>
+        <a class="resource" href="/bitcoin/history/"><div><h3>The Bitcoin Timeline</h3><p>Explore the people and events that shaped Bitcoin.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="resource" href="/resources.html"><div><h3>Bitcoin library</h3><p>Books, videos, podcasts and practical guides.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="resource" id="household-plan" href="/tools/bitcoin-household-plan/"><div><h3>Bitcoin Household Plan</h3><p>Organize records for your family. Free to build, with a one-time $29 fee to print or save a PDF.</p></div><span class="arrow" aria-hidden="true">→</span></a>
 <details class="explore-more">
-<summary>More free tools and starting points</summary>
+<summary>More free tools and guides</summary>
 <nav aria-label="More free Bitcoin resources">
-<a href="/start-here.html#common-questions">Common questions ↗</a>
-<a href="/bitcoin/explore/#learn">Bitcoin knowledge check ↗</a>
-<a href="/dca.html">DCA calculator ↗</a>
-<a href="/tools/bitcoin-200-week-moving-average/">200-week average tracker ↗</a>
-<a href="/tools/checkup/">Money checkup ↗</a>
-<a href="/security-promise.html">Our security promise ↗</a>
+<a href="/start-here.html#common-questions">Common questions →</a>
+<a href="/bitcoin/explore/#learn">Bitcoin knowledge check →</a>
+<a href="/dca.html">DCA calculator →</a>
+<a href="/tools/bitcoin-200-week-moving-average/">200-week average tracker →</a>
+<a href="/tools/checkup/">Money checkup →</a>
+<a href="/security-promise.html">Our security promise →</a>
 </nav>
 </details>
-</section>
 
-<section class="shell book" id="book" aria-labelledby="book-title">
-<div class="book-art">
-<img src="/assets/home/book-cover-480.webp" srcset="/assets/home/book-cover-480.webp 480w, /assets/home/book-cover-960.webp 960w" sizes="(max-width:650px) 250px, 320px" width="1834" height="2775" alt="Bitcoin for Working Professionals, second edition, by Frank Jerome" loading="lazy" decoding="async">
-<p>FRANK JEROME · SECOND EDITION</p>
-</div>
-<div class="book-copy">
-<p class="eyebrow">WHEN YOU’RE READY TO GO DEEPER</p>
-<h2 id="book-title">A little more clarity.<br> <em>A chapter at a time.</em>
-</h2>
-<h3>Bitcoin for Working Professionals</h3>
-<p>A practical guide for busy people who want to understand Bitcoin, think long term, and make informed decisions.</p>
-<a class="cta" href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored">Explore the book on Amazon <span aria-hidden="true">↗</span>
-</a>
-<p class="book-small">The book is optional. Your learning can start here for free.<br> Purchases through this link may earn an affiliate commission.</p>
-</div>
-</section>
-<section class="shell newsletter" id="newsletter" aria-labelledby="newsletter-title">
-<div>
-<p class="eyebrow">CONTINUE THE CONVERSATION</p>
-<h2 id="newsletter-title">Personal finance Tuesdays. Bitcoin Fridays.</h2>
-<p>The Long Game: practical ideas about everyday money, Bitcoin, and long-term wealth.<br> Free to subscribe. Unsubscribe anytime.</p>
-</div>
-<div class="newsletter-action">
-<a class="cta" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe free on Beehiiv <span aria-hidden="true">↗</span>
-</a>
-<a class="text-link" href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener">Read past issues first ↗</a>
-</div>
-</section>
-<noscript>
-<div class="shell no-script">The three path cards open their starting guides. For the existing FAQ, quiz and full learning sections, visit the <a href="/bitcoin/explore/">Bitcoin learning library</a>.</div>
-</noscript>
+      </div>
+      <aside class="reading" id="book" aria-labelledby="book-title">
+        <div class="book-art">
+          <img src="/assets/home/book-cover-480.webp" srcset="/assets/home/book-cover-480.webp 480w, /assets/home/book-cover-960.webp 960w" sizes="(max-width:650px) 33vw, 210px" width="1834" height="2775" alt="Bitcoin for Working Professionals, second edition, by Frank Jerome" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="rubric">Second edition</p>
+          <h2 id="book-title">Bitcoin for Working Professionals</h2>
+          <p>Frank Jerome’s guide to understanding Bitcoin alongside work, family and long-term financial goals.</p>
+          <a class="action-link" href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored">View on Amazon <span aria-hidden="true">↗</span></a>
+          <small>PYMTW may earn a commission on purchases through this link.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="chapter container consultation-feature" id="guided-help" aria-labelledby="consultation-title">
+    <div>
+      <p class="rubric">Private sessions</p>
+      <h2 id="consultation-title">Talk it through<br> <em>with Frank.</em></h2>
+      <p>Bring your questions to a private online session with Frank Jerome. You’ll agree on a time and terms before paying.</p>
+      <a class="action-link" href="/programs.html#consultations">Explore consultations <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="guidance-list" aria-label="Choose a private Bitcoin consultation">
+      <a href="/workshop-professionals.html">
+        <div><h3>Bitcoin for Busy Professionals</h3><p>75 minutes · Individual</p></div>
+        <span class="price">$79 <small>USD</small></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="/workshop-self-custody.html">
+        <div><h3>Self-Custody Without the Fear</h3><p>90 minutes · Individual</p></div>
+        <span class="price">$129 <small>USD</small></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="/workshop-family.html">
+        <div><h3>Bitcoin for Couples &amp; Families</h3><p>90 minutes · Household</p></div>
+        <span class="price">$199 <small>USD</small></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </section>
+  <section id="newsletter" class="chapter long-game" aria-labelledby="newsletter-title">
+    <div class="container letters">
+      <div><p class="rubric">Free newsletter</p><h2 id="newsletter-title">The <em>Long Game</em></h2>
+      <p>Personal finance on Tuesdays.<br>Bitcoin on Fridays. Free in your inbox.</p></div>
+      <div class="subscribe"><a class="button newsletter-subscribe-link" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free <span aria-hidden="true">↗</span><span class="sr-only"> to The Long Game (opens in a new tab)</span></a>
+        <a class="archive" href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener">Read past issues ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="shell footer">
+<dialog id="intro-player" aria-labelledby="intro-title">
+  <div class="film-head">
+    <h2 id="intro-title">Bitcoin, <em>explained.</em></h2>
+    <button type="button" aria-label="Close video" id="close-film" autofocus>×</button>
+  </div>
+  <video controls playsinline preload="none" aria-labelledby="intro-title" width="1920" height="1080">
+    <track kind="captions" srclang="en" label="English" data-src="/assets/bitcoin-home/intro.vtt">
+  </video>
+  <div class="film-foot">
+    <details><summary>Transcript</summary><p id="intro-transcript">You don’t have to buy Bitcoin to understand it. Start with a question. When you send Bitcoin, who checks the payment? Computers around the world check it against the same set of rules. Now, what if the price drops by half? Explore what that could mean for your money. And if you already own Bitcoin, who controls the keys? Who could help your family if you weren’t there? Choose your path. Understand, evaluate, or protect. Take it at your own pace.</p></details>
+    <a href="/assets/bitcoin-home/intro.mp4" download>Download MP4 ↓</a>
+  </div>
+</dialog>
+<footer class="footer"><div class="container">
 <div class="footer-top">
 <a class="brand pymtw-brand" href="/">
 <img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">
 <span class="pymtw-brand-words"><span class="pymtw-brand-name">PYMTW</span><span class="pymtw-brand-tagline">Put Your Money to Work</span></span>
 </a>
 <nav aria-label="Footer">
+<a href="#top">Back to top</a>
 <a href="/about.html">About Frank</a>
 <a href="/programs.html">Consultations &amp; programs</a>
 <a href="/bitcoin/explore/">More Bitcoin learning</a>
 <a href="/legal.html">Legal &amp; privacy</a>
 </nav>
 </div>
-<p>Education, not individualized investment advice. Bitcoin is volatile and can lose substantial value. There is no obligation to buy, subscribe or choose a paid program.</p>
+<p>For education only. PYMTW does not provide individualized investment advice. Bitcoin is volatile and can lose substantial value. There is no obligation to buy, subscribe or choose a paid program.</p>
 <span>© 2026 Put Your Money to Work.</span>
-</footer>
-<script src="/assets/bitcoin-home/home.js" defer>
+</div></footer>
+<script src="/assets/bitcoin-home/home.js?v=e721b0189ed1" defer>
 </script>
 
 <script src="/assets/bitcoin-learning.js?v=20261029" defer>
 </script>
 <script src="/tools/bitcoin-200-week-moving-average/core.js?v=20261115-perspective" defer>
 </script>
-<script src="/assets/bitcoin-home/wma-readout.js?v=20261115-context-feature" defer>
+<script src="/assets/bitcoin-home/wma-readout.js?v=a64b0ebdb881" defer>
 </script>
+<script src="/assets/bitcoin-home/intro.js?v=9584eab4479d" defer></script>
 <script src="/assets/site-analytics.js" defer>
 </script>
 </body>

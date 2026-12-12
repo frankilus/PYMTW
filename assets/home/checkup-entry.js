@@ -23,8 +23,4 @@
       // If tab storage is blocked, the destination still works and begins at question 1.
     }
   });
-  var mobile = window.matchMedia('(max-width: 760px)');
-  function fitCard() { if (!selected) card.open = !mobile.matches; }
-  fitCard();
-  if (mobile.addEventListener) mobile.addEventListener('change', fitCard);
 })();

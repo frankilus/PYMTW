@@ -1,6 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f6"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/homepage.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f6"><link rel="stylesheet" href="/homepage.css">
 <link rel="stylesheet" href="/assets/brand/site-header.css?v=20261111">
 <title>Put Your Money to Work | Bitcoin Education &amp; Free Money Tools</title><meta name="description" content="Put Your Money to Work: explore practical Bitcoin education, free personal finance calculators, and guides for everyday money decisions.">
 <meta name="google-site-verification" content="UO8H8DVL58Jx6jFaBqJe7OGnbR1P3y7ZndWOc023AoM" />
@@ -18,26 +16,50 @@
 <link rel="stylesheet" href="/brief/brief.css">
 <script defer src="/brief/editions.js"></script>
 <script defer src="/brief/brief.js"></script>
+<link rel="stylesheet" href="/assets/brand/navigation.css"><script defer src="/assets/brand/navigation.js"></script>
+<script defer src="/tools/catalog.js?v=20261212"></script><script defer src="/assets/home/find.js"></script>
+<link rel="stylesheet" href="/assets/home/landing.css">
+<script defer src="/assets/home/landing.js"></script>
 </head>
-<body>
+<body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a>
-    <nav class="header-nav" aria-label="Main navigation"><a class="bitcoin-link" href="/bitcoin/">Bitcoin</a><a href="/tools/">Money Tools</a><a href="/brief/">Daily Brief</a><a href="#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a class="button button-outline" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free<span class="sr-only"> (opens in a new tab)</span></a></nav>
-  </div>
-</header>
+<header class="pytop"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a>
+<button class="pymenu" type="button" aria-controls="py-links" aria-expanded="false">Menu</button>
+<nav class="pylinks" id="py-links" aria-label="Main navigation">
+<a href="/tools/">Money Tools</a>
+<a href="/bitcoin/">Bitcoin</a>
+<a href="/tools/family-binder/">Family Binder</a>
+<a href="/brief/">Daily Brief</a>
+<a href="/business/">For Business</a>
+<a href="/#newsletters">Newsletter</a>
+<a class="pyextra" href="/about.html">About Frank</a>
+<a class="pycontact" href="/programs.html">Work with Frank</a>
+</nav></div></header>
 <main id="main">
-  <section class="hero container" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow bitcoin-label">Personal finance + Bitcoin</p>
-      <h1 id="hero-title">Clear money and <em>Bitcoin</em> decisions for working professionals.</h1>
-      <p class="hero-lead">Free tools and plain-English guidance for everyday money, with a thoughtful approach to Bitcoin.</p>
-      <a class="text-link browse-shortcut" href="#situations">Explore tools for your situation <span aria-hidden="true">↓</span></a>
+  <section class="vista" aria-labelledby="hero-title">
+    <div class="landscape" aria-hidden="true">
+      <picture><source media="(max-width: 540px)" srcset="/assets/home/horizon-small.webp">
+        <img src="/assets/home/horizon.webp" alt="" width="1855" height="848" fetchpriority="high">
+      </picture>
     </div>
-    <details class="checkup-card" id="home-checkup">
-      <summary><span class="eyebrow">2-minute money checkup</span><span class="summary-meta" aria-hidden="true"><span class="summary-closed">Start here</span><span class="summary-open">Question 1</span><span class="summary-icon">+</span></span></summary>
-      <div class="checkup-content">
+    <div class="container">
+      <div class="intro">
+        <p class="rubric">Personal finance &amp; Bitcoin</p>
+        <h1 id="hero-title">Your money,<br><em>in perspective.</em></h1>
+        <p class="deck">Free tools and practical guides to help you make sense of everyday money decisions and Bitcoin.</p>
+        <div class="quick-find" role="search" hidden>
+        <label for="home-find" class="sr-only">Find tools, guides and services</label>
+        <div class="quick-input"><input type="search" id="home-find" autocomplete="off" maxlength="100" placeholder="Search tools and guides…"><button aria-label="Search" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button></div>
+        <div class="quick-results" hidden><p role="status"></p><div></div></div>
+      </div>
+
+        <a class="start-check" id="open-check" href="/tools/checkup/"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2-minute money checkup <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <dialog id="money-dialog" aria-labelledby="checkup-question">
+    <div class="dialog-head"><p class="eyebrow">2-minute money checkup</p><button type="button" aria-label="Close checkup">×</button></div>
+    <div id="home-checkup"><div class="checkup-content">
         <h2 id="checkup-question">If your income stopped, how long could your savings cover essentials?</h2>
         <p class="checkup-hint" id="checkup-hint">Rent, food, utilities, insurance, minimum payments.</p>
         <div class="checkup-options" role="group" aria-labelledby="checkup-question" aria-describedby="checkup-hint">
@@ -51,48 +73,81 @@
         <p class="small checkup-note">Your answers stay in your browser.</p>
         <noscript><p class="small">Open the full checkup to answer its questions.</p></noscript>
       </div>
-    </details>
-  </section>
-
-  <section id="daily-brief" data-brief="home" aria-label="Daily Brief"><a href="/brief/">Read the Daily Brief →</a></section>
-  <aside class="founder-strip container" aria-label="Why I built PYMTW">
-    <a class="founder-intro" href="/about.html"><img class="founder-photo" src="/assets/home/frank-jerome.jpg?v=20261109" alt="Frank W. Jerome, founder of PYMTW" width="60" height="60" decoding="async"><span><strong>Frank W. Jerome, founder</strong><span>Wall Street credit risk · MBA in Finance<br>Bitcoin holder since 2016 · Author</span></span></a>
-    <p class="founder-why">I built PYMTW to make clear, practical money guidance easier to find. <a href="/about.html">My story <span aria-hidden="true">→</span></a></p>
-  </aside>
-
-  <section class="situations-section container" id="situations" aria-labelledby="situations-title">
-    <span id="directory" class="anchor" aria-hidden="true"></span>
-    <div class="section-heading"><h2 id="situations-title">Start with what matters to you.</h2><p>Tools and guides, one click away.</p></div>
-    <nav class="collection-links" aria-label="Explore collections"><a class="button collection-button" href="/tools/">Explore all Money Tools <span aria-hidden="true">→</span></a><a class="button collection-button collection-bitcoin" href="/bitcoin/">Explore Bitcoin learning <span aria-hidden="true">→</span></a></nav>
-    <div class="situation-grid">
-      <a class="situation-card" href="/tools/paycheck-decoder/"><h3>Understand my take-home pay</h3><p>See what came out, where it went and how your pay-stub numbers add up.</p><span>Paycheck Decoder <span aria-hidden="true">→</span></span></a>
-      <a class="situation-card" href="/tools/guides/lost-my-job/"><h3>Make my savings last after a job loss</h3><p>See how long your severance and savings could cover essentials.</p><span>Job-loss guide + runway tool <span aria-hidden="true">→</span></span></a>
-      <a class="situation-card" href="/tools/fee-x-ray/"><h3>See what investment fees cost me</h3><p>Understand the long-term cost of a small annual percentage.</p><span>Fee X-ray <span aria-hidden="true">→</span></span></a>
-      <a class="situation-card" href="/tools/guides/first-home/"><h3>Work out the real cost of a home</h3><p>Compare renting with owning, including the less obvious costs.</p><span>First-home guide <span aria-hidden="true">→</span></span></a>
-      <a class="situation-card" href="/tools/guides/old-401k/"><h3>Decide what to do with an old 401(k)</h3><p>Compare your options and print a rollover checklist.</p><span>Old 401(k) guide <span aria-hidden="true">→</span></span></a>
-      <a class="situation-card bitcoin-card bitcoin-learning" href="/bitcoin/"><h3>Understand Bitcoin before deciding</h3><p>Learn the foundations, trade-offs and responsibilities of ownership.</p><span>Understand · Evaluate · Protect <span aria-hidden="true">→</span></span></a>
+    </div>
+  </dialog>
+  <section class="chapter container" id="situations" aria-labelledby="situations-title">
+    <span id="directory"></span>
+    <div class="chapter-head">
+      <div><p class="rubric">Tools &amp; guides</p><h2 id="situations-title">What brings you here?</h2></div>
+      <a class="action-link" href="/tools/#tool-topics">Browse all tools <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="topics">
+      <a class="topic" href="/tools/paycheck-decoder/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 9h6M9 13h4"/></svg>
+        <div><h3>Understand my paycheck</h3><p>See where your earnings go.</p></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="topic" href="/tools/guides/lost-my-job/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/></svg>
+        <div><h3>Navigate a job loss</h3><p>Estimate how long your savings could last.</p></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="topic" href="/tools/fee-x-ray/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m5 4V9m5 8V5"/></svg>
+        <div><h3>Check investment fees</h3><p>Compare the long-term cost of fees.</p></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="topic" href="/tools/guides/first-home/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>
+        <div><h3>Plan for a first home</h3><p>Count the costs beyond the mortgage.</p></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="topic" href="/tools/guides/old-401k/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18L12 3 3 9ZM6 12v6m6-6v6m6-6v6M3 21h18"/></svg>
+        <div><h3>Review an old 401(k)</h3><p>Compare your options after leaving a job.</p></div><span aria-hidden="true">→</span>
+      </a>
+      <a class="topic" href="/bitcoin/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h6a3 3 0 1 1 0 6H8m0 0h7a3 3 0 1 1 0 6H8m1-12v12m2-15v3m3-3v3m-3 12v3m3-3v3"/></svg>
+        <div><h3>Explore Bitcoin</h3><p>Learn the basics, risks and responsibilities.</p></div><span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
-
-  <section class="household-section container" aria-labelledby="household-title">
-    <div class="household-panel">
-      <div class="household-copy"><p class="eyebrow bitcoin-label">Bitcoin Household Plan</p><h2 id="household-title">A clearer handover.<br><em>Without exposing your Bitcoin.</em></h2><p class="lead">Turn short answers into a five-section binder your spouse or executor can follow.</p><p class="household-price">Free to build. <strong>$29 once</strong> to print or save as a PDF.</p><div class="actions"><a class="button button-bitcoin" href="/tools/bitcoin-household-plan/">Start your plan <span aria-hidden="true">→</span></a><a class="text-link bitcoin-link" href="/tools/bitcoin-household-plan/#sample-title">Preview a fictional sample binder</a></div></div>
-      <div class="binder-card"><p class="eyebrow">What you leave with</p><ol><li>Your Bitcoin policy</li><li>A letter to your executor and family</li><li>An inventory of accounts and wallets, no secrets</li><li>A yearly review checklist</li><li>Where your cost-basis records live</li></ol><p class="small">A practical handover document. Never a place for passwords, private keys, or seed phrases.</p></div>
+  <section class="family chapter" aria-labelledby="household-title">
+    <div class="container spread">
+      <div class="still-life"><img src="/assets/home/binders.webp" srcset="/assets/home/binders-small.webp 659w, /assets/home/binders.webp 1220w" sizes="(max-width:800px) 100vw, 550px" loading="lazy" alt="Illustrated covers for the two printable guides" width="1220" height="813"></div>
+      <div class="plans">
+        <p class="rubric">Household records</p>
+        <h2 id="household-title">Give your family<br> a place to <em>start.</em></h2>
+        <p>Show someone you trust where to find records and who to call. Create a digital guide in your browser, then print or save a PDF.</p>
+        <a class="plan-link" href="/tools/family-binder/"><div><h3>Family Financial Binder</h3><p>Bills, benefits and key contacts · Free preview</p></div><span aria-hidden="true">→</span></a>
+        <a class="plan-link" href="/tools/bitcoin-household-plan/"><div><h3>Bitcoin Household Plan</h3><p>Free to build · $29 for print or PDF</p></div><span aria-hidden="true">→</span></a>
+        <a class="sample" href="/tools/bitcoin-household-plan/#sample-title">Preview the Bitcoin sample binder</a>
+      </div>
     </div>
   </section>
-
-  <!-- Testimonials remain omitted until genuine quotes and approved attributions are available. -->
-  <section class="book-section container" aria-labelledby="book-title">
-    <div class="book-cover"><img src="/assets/home/book-cover-480.webp" srcset="/assets/home/book-cover-480.webp 480w, /assets/home/book-cover-960.webp 960w" sizes="(max-width: 760px) 180px, 210px" loading="lazy" decoding="async" width="1834" height="2775" alt="Bitcoin for Working Professionals, 2nd Edition, by Frank Jerome — original book cover"></div>
-    <div class="book-copy"><p class="eyebrow bitcoin-label">The book · Second edition</p><h2 id="book-title">Bitcoin, in the context of your <em>working life.</em></h2><p class="book-name">Bitcoin for Working Professionals</p><p>A practical guide for people with a job, a family, and limited time for noise. Includes a 90-day action plan.</p><div class="actions"><a class="button button-bitcoin" href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored">Explore the book on Amazon</a><a class="text-link" href="/bitcoin/#guided-help">Or talk it through one-to-one</a></div><p class="affiliate-note">Amazon link is an affiliate link. PYMTW may earn a commission at no extra cost to you.</p></div>
+  <section id="daily-brief" class="chapter container" data-brief="home" aria-label="Daily Brief"><a href="/brief/">Read the Daily Brief →</a></section>
+  <section id="newsletters" class="chapter long-game" aria-labelledby="newsletter-title">
+    <div class="container letters">
+      <div><p class="rubric">Free newsletter</p><h2 id="newsletter-title">The <em>Long Game</em></h2>
+      <p>Personal finance on Tuesdays.<br>Bitcoin on Fridays. Free in your inbox.</p></div>
+      <div class="subscribe"><a class="button button-gold" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free <span aria-hidden="true">↗</span><span class="sr-only"> to The Long Game (opens in a new tab)</span></a>
+      <details class="samples"><summary>Read recent issues</summary>
+       <div class="latest-issues"><a class="issue" href="https://pymtw.beehiiv.com/p/who-gets-to-put-bitcoin-on-your-401-k-menu" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-11">December 11, 2026</time><span>Who gets to put bitcoin on your 401(k) menu?</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/bitcoin-fell-can-the-irs-share-the-loss" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-08">December 8, 2026</time><span>Bitcoin fell. Can the IRS share the loss?</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/when-bitcoin-fell-to-50-730-whose-call-was-it" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-04">December 4, 2026</time><span>When bitcoin fell to $50,730, whose call was it?</span></a><a class="text-link archive-link" href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener noreferrer">Read past issues <span aria-hidden="true">→</span></a></div>
+      </details></div>
+    </div>
   </section>
-
-  <section class="newsletter-band container" id="newsletters" aria-labelledby="newsletter-title">
-    <div class="newsletter-copy"><p class="eyebrow">The Long Game · Free newsletter</p><h2 id="newsletter-title">Smarter money decisions.<br><em>A longer perspective.</em></h2><p>Personal finance on Tuesdays, Bitcoin on Fridays, 9 a.m. Eastern. Two issues a week. Free to subscribe.</p><a class="button button-gold" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free<span class="sr-only"> to The Long Game email newsletter (opens in a new tab)</span></a><p class="small signup-note">Enter your email on the signup page. Unsubscribe anytime.</p></div>
-    <div class="latest-issues"><h3 class="eyebrow">Read before you subscribe</h3><a class="issue" href="https://pymtw.beehiiv.com/p/who-gets-to-put-bitcoin-on-your-401-k-menu" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-11">December 11, 2026</time><span>Who gets to put bitcoin on your 401(k) menu?</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/bitcoin-fell-can-the-irs-share-the-loss" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-08">December 8, 2026</time><span>Bitcoin fell. Can the IRS share the loss?</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/when-bitcoin-fell-to-50-730-whose-call-was-it" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-04">December 4, 2026</time><span>When bitcoin fell to $50,730, whose call was it?</span></a><a class="text-link archive-link" href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener noreferrer">Read past issues <span aria-hidden="true">→</span></a></div>
+  <section class="chapter container author" aria-labelledby="author-title">
+    <div class="about-frank">
+      <p class="rubric">Behind PYMTW</p>
+      <div class="byline"><img class="founder-photo" src="/assets/home/frank-jerome.jpg?v=20261109" alt="" width="66" height="66" loading="lazy"><h2 id="author-title">Frank W. Jerome</h2></div>
+      <p>Frank founded PYMTW to make everyday financial decisions easier to understand. He has an MBA in Finance, a background in Wall Street credit risk and experience with Bitcoin since 2016.</p>
+      <div class="actions"><a class="action-link" href="/about.html">About Frank <span aria-hidden="true">→</span></a><a class="action-link" href="/programs.html">Private sessions <span aria-hidden="true">→</span></a><a class="action-link" href="/business/">For business <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="book">
+      <div class="book-cover"><img src="/assets/home/book-cover-480.webp" srcset="/assets/home/book-cover-480.webp 480w, /assets/home/book-cover-960.webp 960w" sizes="140px" loading="lazy" decoding="async" width="1834" height="2775" alt="Bitcoin for Working Professionals, 2nd Edition, by Frank Jerome — original book cover"></div>
+      <div><p class="rubric">The book · 2nd edition</p><h3>Bitcoin for Working Professionals</h3>
+      <a class="action-link" href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored">View on Amazon <span aria-hidden="true">↗</span></a>
+      <p class="affiliate-note">PYMTW may earn an affiliate commission at no extra cost to you.</p></div>
+    </div>
   </section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><div class="footer-copy"><a class="footer-brand pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a><p>Education, not individualized investment, tax, or legal advice. Bitcoin is volatile and can lose substantial value. PYMTW never asks for seed phrases, passwords, or control of funds.</p><p class="copyright">© 2026 PYMTW · Put Your Money to Work.</p></div><nav aria-label="Footer"><a href="/about.html">About Frank</a><a href="/bitcoin/#guided-help">Consultations</a><a href="https://instagram.com/pymtw_" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="/about.html#contact">Sponsorship inquiries</a><a href="/legal.html">Legal &amp; privacy</a></nav></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div class="footer-copy"><a class="footer-brand pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a><p>Education, not individualized investment, tax, or legal advice. Bitcoin is volatile and can lose substantial value. PYMTW never asks for seed phrases, passwords, or control of funds.</p><p class="copyright">© 2026 PYMTW · Put Your Money to Work.</p></div><nav aria-label="Footer"><a href="/about.html">About Frank</a><a href="/programs.html">Consultations</a><a href="https://instagram.com/pymtw_" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="/business/">For Business</a><a href="/about.html#contact">Sponsorship inquiries</a><a href="/legal.html">Legal &amp; privacy</a></nav></div></footer>
 <script src="/assets/home/checkup-entry.js" defer></script>
 <!-- Existing cookieless analytics retained. No new tracking or financial-answer events. -->
 <script src="/assets/site-analytics.js" defer></script>

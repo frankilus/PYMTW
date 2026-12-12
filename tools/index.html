@@ -81,7 +81,7 @@
      "name": "Are PYMTW Tools really free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Every calculator and guide is free to use, with no signup and no ads. The one exception is the Bitcoin household plan: the plan is free to build, and its printable binder is a one-time $29."
+      "text": "You can use the calculators and read the guides without signing up or paying. The Family Financial Binder has a free preview. The Bitcoin Household Plan is free to build and has a one-time $29 fee to print or save as a PDF."
      }
     },
     {
@@ -113,125 +113,133 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="v7/home.css?v=8d1d503f64cb">
 <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/brand/pymtw-icon.ico?v=20261021" sizes="16x16 32x32 48x48" type="image/x-icon"><link rel="icon" href="/assets/brand/pymtw-icon.svg?v=20261021" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/pymtw-icon-180.png?v=20261021">
 <link rel="stylesheet" href="/assets/brand/site-header.css?v=20261111">
+<link rel="stylesheet" href="/assets/brand/navigation.css"><script defer src="/assets/brand/navigation.js"></script>
+<link rel="stylesheet" href="/assets/home/landing.css">
+<link rel="stylesheet" href="v7/directory.css?v=8c307f9818b0">
 </head>
-<body>
+<body class="landing" id="top">
+<a class="skip-link" href="#moments">Skip to tools</a>
 
-<header class="header" id="top"><div class="shell header-inner">
-  <a class="logo pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="pymtw-brand-words"><span class="pymtw-brand-name">PYMTW</span><span class="pymtw-brand-tagline">Put Your Money to Work</span></span></a>
-  <nav class="nav" aria-label="Main navigation" id="main-nav">
-    <a href="#tool-topics">Money tools</a><a href="#guides">Life guides</a><a href="#newsletter">Newsletter</a><a href="#behind">About</a>
-  </nav>
-  <div class="header-right"><span class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privacy first</span><a class="header-link" href="#checkup">Start here <span aria-hidden="true">↗</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
-</div></header>
+<header class="pytop"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="brand-words pymtw-brand-words"><span class="brand-name pymtw-brand-name">PYMTW</span><span class="brand-expansion pymtw-brand-tagline">Put Your Money to Work</span></span></a>
+<button class="pymenu" type="button" aria-controls="py-links" aria-expanded="false">Menu</button>
+<nav class="pylinks" id="py-links" aria-label="Main navigation">
+<a aria-current="page" href="/tools/">Money Tools</a>
+<a href="/bitcoin/">Bitcoin</a>
+<a href="/tools/family-binder/">Family Binder</a>
+<a href="/brief/">Daily Brief</a>
+<a href="/business/">For Business</a>
+<a href="/#newsletters">Newsletter</a>
+<a class="pyextra" href="/about.html">About Frank</a>
+<a class="pycontact" href="/programs.html">Work with Frank</a>
+</nav></div></header>
 <main>
-  <section class="opening shell" aria-labelledby="opening-title">
-    <p class="eyebrow opening-eyebrow"><span class="small-sun" aria-hidden="true">✳</span> PUT YOUR MONEY TO WORK</p>
-    <h1 id="opening-title">What's on your<br><em>money mind?</em></h1>
-    <p class="opening-subtitle">Big decision, small question, or somewhere in between. Start with what's happening in your life.</p>
-    <form id="finder-form" class="finder" role="search">
-      <label class="sr-only" for="finder-input">Describe your money question</label>
-      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
-      <input id="finder-input" type="search" autocomplete="off" placeholder="Tell us what you're figuring out…" required>
-      <button type="submit" aria-label="Find a helpful tool"><span class="button-desktop">Find my next step</span><span class="button-mobile">→</span></button>
-    </form>
-    <div class="prompt-row" aria-label="Example money questions"><span class="prompt-label">Try one</span>
-      <button type="button" class="prompt" data-query="I just lost my job">I just lost my job</button>
-      <button type="button" class="prompt" data-query="Can I afford a home?">Can I afford a home?</button>
-      <button type="button" class="prompt" data-query="Where do I start?">Where do I start?</button>
-    </div>
-    <div class="finder-results" id="finder-results" aria-live="polite" hidden></div>
-    <p class="opening-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>No judgment. No account needed for the tools. Just a place to begin.</p>
-  </section>
-
-  <section class="plan-feature shell" id="household-plan" aria-labelledby="plan-feature-title">
-    <div class="plan-feature-inner">
-      <div class="plan-feature-copy"><p class="eyebrow"><span class="plan-new">New</span> FOR YOUR FAMILY</p><h2 id="plan-feature-title">Bitcoin Household Plan</h2><p>Make Bitcoin part of your family’s plan: document what exists, who can help, and the first safe steps. The plan is free to build; the printable binder (print or PDF) is a one-time $29.</p></div>
-      <div class="plan-feature-action"><a class="plan-feature-link" href="/tools/bitcoin-household-plan/" data-binder-placement="tools-home-feature">Start your plan <span aria-hidden="true">↗</span></a><span class="plan-feature-note">Runs in your browser. Never asks for recovery words, keys or passwords.</span></div>
+  <section class="opening" aria-labelledby="opening-title">
+    <picture aria-hidden="true">
+      <source media="(max-width: 640px)" srcset="v7/lighthouse-small.webp">
+      <img src="v7/lighthouse.webp" width="2048" height="683" alt="" fetchpriority="high">
+    </picture>
+    <div class="container">
+      <p class="rubric">Calculators &amp; guides</p>
+      <h1 id="opening-title">Money <em>Tools</em></h1>
+      <p class="tools-intro">Explore your options with real numbers. <br>No account needed.</p>
+      <div id="tool-topics"><form id="directory-search" role="search" aria-label="Tools and guides" hidden>
+        <label class="sr-only" for="directory-search-input">Search tools &amp; guides</label>
+        <input id="directory-search-input" type="search" maxlength="200" placeholder="Search tools and guides…" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="directory-search-clear" aria-label="Clear search" hidden>×</button>
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+      </form></div>
+      <nav class="shortcuts" aria-label="Quick links">
+        <a id="checkup" href="/tools/checkup/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>2-minute checkup</a>
+        <a href="#guides">Life guides <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
   </section>
-
-  <section class="tool-directory shell" id="moments" aria-labelledby="moments-title">
-  <section class="photo-moment" aria-labelledby="photo-title">
-    <div class="photo-copy"><span class="section-kicker">A MORE HUMAN WAY TO TALK ABOUT MONEY</span><h2 id="photo-title">Life moves.<br><em>We'll help you find<br>your footing.</em></h2><p>Plain-English questions, useful numbers, and practical guides for whatever comes next.</p><a class="inline-link" href="#tool-topics">Browse tools by topic <span aria-hidden="true">↓</span></a></div>
-    <div class="photo-pane"><img src="v7/image-1-560.webp" srcset="v7/image-1-560.webp 560w, v7/image-1.webp 1433w" sizes="(max-width:590px) calc(100vw - 36px), 55vw" width="1448" height="1086" alt="Sunlit desk with black coffee mug, notebook, laptop and plant" loading="lazy" decoding="async"><div class="photo-caption"><span class="photo-caption-line"></span>CLARITY FOR REAL LIFE</div></div>
-  </section>
-    <div class="directory-heading" id="tool-topics"><div><p class="eyebrow">MONEY TOOLS</p><h2 id="moments-title">Find the right tool.</h2></div><p>Search or choose a topic. Every tool and guide is here.</p></div>
-    <div class="directory-layout">
-      <form class="directory-search" id="directory-search" role="search" aria-label="Tools and guides" hidden><label for="directory-search-input">Search tools &amp; guides</label><div class="directory-search-field"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="directory-search-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="rollover, Roth, rent…" aria-controls="tools-grid"><button type="button" class="directory-search-clear" id="directory-search-clear" aria-label="Clear search" hidden><span aria-hidden="true">×</span></button></div></form>
-      <div class="tool-categories" role="group" aria-label="Filter tools by topic" id="tool-categories"></div>
-      <div id="tools" class="directory-results">
-        <div class="directory-results-heading"><h3 id="tool-list-title">Everyday money</h3><p id="tool-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
-        <p id="tool-list-desc" class="directory-description">Understand your pay, spending and savings goals.</p>
-        <div class="tool-grid" id="tools-grid"></div>
+  <section class="tool-directory container" id="moments" aria-label="Tool directory">
+    <div class="directory-layout" hidden>
+      <div class="filters">
+        <h2 class="rubric" id="moments-title">Browse by topic</h2>
+        <div id="tool-categories" role="group" aria-labelledby="moments-title"></div>
+        <select id="topic-picker" aria-labelledby="moments-title"></select>
+      </div>
+      <div id="tools" class="directory-results" tabindex="-1">
+        <div class="result-title"><h2 id="tool-list-title">Everyday money</h2>
+          <button type="button" id="reset-results" hidden>Clear search</button></div>
+        <p id="tool-count" class="sr-only" role="status" aria-atomic="true"></p>
+        <p id="tool-list-desc"></p>
+        <div id="tools-grid"></div>
+        <a href="#top" class="action-link back" hidden>Back to search <span aria-hidden="true">↑</span></a>
       </div>
     </div>
-    <p class="directory-help" id="checkup">Not sure where to start? <a href="/tools/checkup/">Take the 2-minute money checkup <span aria-hidden="true">↗</span></a></p>
-    <noscript><div class="directory-noscript"><p>Every tool and guide is listed below. Enable JavaScript to search, filter by topic and run the calculators.</p><ul><li><a href="/tools/paycheck-decoder/">Paycheck decoder</a></li><li><a href="/tools/subscription-leak-finder/">Subscription leak finder</a></li><li><a href="/tools/credit-card-optimizer/">Credit card optimizer</a></li><li><a href="/tools/money-timeline/">Money timeline</a></li><li><a href="/tools/debt-payoff-planner/">Debt payoff planner</a></li><li><a href="/tools/emergency-fund-runway/">Emergency fund runway</a></li><li><a href="/tools/severance-runway/">Severance &amp; job-loss runway</a></li><li><a href="/tools/rent-vs-buy/">Rent vs. buy</a></li><li><a href="/tools/before-you-sign/">Before you sign</a></li><li><a href="/tools/explain-my-401k/">Explain my 401(k)</a></li><li><a href="/tools/roth-vs-traditional/">Roth vs. traditional</a></li><li><a href="/tools/fee-x-ray/">Fee x-ray</a></li><li><a href="/tools/bitcoin-tax-lot-cleanup/">Bitcoin tax-lot cleanup</a></li><li><a href="/tools/bitcoin-dca-backtester/">Bitcoin DCA backtester</a></li><li><a href="/tools/bitcoin-200-week-moving-average/">Bitcoin 200-week moving average tracker</a></li><li><a href="/tools/bitcoin-retirement-drawdown/">Bitcoin retirement drawdown planner</a></li><li><a href="/tools/bitcoin-household-plan/">Bitcoin household plan</a></li><li><a href="https://stackcost-pink.vercel.app/calculator" target="_blank" rel="noopener">Bitcoin DCA Cost Calculator (external site)</a></li><li><a href="https://btc-loan-rates.vercel.app" target="_blank" rel="noopener">BTC Loan Rates (external site)</a></li><li><a href="/tools/checkup/">2-minute money checkup</a></li><li><a href="/tools/checklists/">All printable checklists</a></li><li><a href="/tools/guides/lost-my-job/">Guide: Just lost your job?</a></li><li><a href="/tools/guides/lost-my-job/checklist/">Printable lost-my-job checklist</a></li><li><a href="/tools/guides/lost-my-job/severance-review/">Severance agreement review sheet</a></li><li><a href="/tools/guides/lost-my-job/cobra-vs-marketplace/">COBRA vs. Marketplace checklist</a></li><li><a href="/tools/guides/old-401k/">Guide: Your old 401(k) after leaving a job</a></li><li><a href="/tools/guides/old-401k/checklist/">Printable old 401(k) rollover checklist</a></li><li><a href="/tools/guides/first-home/">Guide: Buying your first home</a></li><li><a href="/tools/guides/first-home/checklist/">Printable first-time home buyer checklist</a></li><li><a href="/tools/guides/true-cost-of-owning-a-home/">Guide: The true cost of owning a home</a></li><li><a href="/tools/guides/true-cost-of-a-car/">Guide: The true cost of a car</a></li><li><a href="/tools/guides/true-cost-of-a-car/checklist/">Printable car-buying checklist</a></li><li><a href="/tools/guides/true-cost-of-a-baby/">Guide: The true cost of having a baby</a></li><li><a href="/tools/guides/true-cost-of-a-wedding/">Guide: The true cost of a wedding</a></li></ul></div></noscript>
+    <noscript><div class="directory-noscript"><p>Every tool and guide is listed below. Enable JavaScript to search, filter by topic and run the calculators.</p><ul><li><a href="/tools/paycheck-decoder/">Paycheck decoder</a></li><li><a href="/tools/subscription-leak-finder/">Subscription leak finder</a></li><li><a href="/tools/credit-card-optimizer/">Credit card optimizer</a></li><li><a href="/tools/money-timeline/">Money timeline</a></li><li><a href="/tools/debt-payoff-planner/">Debt payoff planner</a></li><li><a href="/tools/emergency-fund-runway/">Emergency fund runway</a></li><li><a href="/tools/severance-runway/">Severance &amp; job-loss runway</a></li><li><a href="/tools/rent-vs-buy/">Rent vs. buy</a></li><li><a href="/tools/before-you-sign/">Before you sign</a></li><li><a href="/tools/explain-my-401k/">Explain my 401(k)</a></li><li><a href="/tools/roth-vs-traditional/">Roth vs. traditional</a></li><li><a href="/tools/fee-x-ray/">Fee x-ray</a></li><li><a href="/tools/bitcoin-tax-lot-cleanup/">Bitcoin tax-lot cleanup</a></li><li><a href="/tools/bitcoin-dca-backtester/">Bitcoin DCA backtester</a></li><li><a href="/tools/bitcoin-200-week-moving-average/">Bitcoin 200-week moving average tracker</a></li><li><a href="/tools/bitcoin-retirement-drawdown/">Bitcoin retirement drawdown planner</a></li><li><a href="/tools/bitcoin-household-plan/">Bitcoin household plan</a></li><li><a href="https://stackcost-pink.vercel.app/calculator" target="_blank" rel="noopener">Bitcoin DCA Cost Calculator (external site)</a></li><li><a href="https://btc-loan-rates.vercel.app" target="_blank" rel="noopener">BTC Loan Rates (external site)</a></li><li><a href="/tools/family-binder/">Family Financial Binder</a></li><li><a href="/tools/checkup/">2-minute money checkup</a></li><li><a href="/tools/checklists/">All printable checklists</a></li><li><a href="/tools/guides/lost-my-job/">Guide: Just lost your job?</a></li><li><a href="/tools/guides/lost-my-job/checklist/">Printable lost-my-job checklist</a></li><li><a href="/tools/guides/lost-my-job/severance-review/">Severance agreement review sheet</a></li><li><a href="/tools/guides/lost-my-job/cobra-vs-marketplace/">COBRA vs. Marketplace checklist</a></li><li><a href="/tools/guides/old-401k/">Guide: Your old 401(k) after leaving a job</a></li><li><a href="/tools/guides/old-401k/checklist/">Printable old 401(k) rollover checklist</a></li><li><a href="/tools/guides/first-home/">Guide: Buying your first home</a></li><li><a href="/tools/guides/first-home/checklist/">Printable first-time home buyer checklist</a></li><li><a href="/tools/guides/true-cost-of-owning-a-home/">Guide: The true cost of owning a home</a></li><li><a href="/tools/guides/true-cost-of-a-car/">Guide: The true cost of a car</a></li><li><a href="/tools/guides/true-cost-of-a-car/checklist/">Printable car-buying checklist</a></li><li><a href="/tools/guides/true-cost-of-a-baby/">Guide: The true cost of having a baby</a></li><li><a href="/tools/guides/true-cost-of-a-wedding/">Guide: The true cost of a wedding</a></li></ul></div></noscript>
   </section>
 
-  <section class="life-guides-section" id="guides" aria-labelledby="guides-title">
-    <div class="shell"><span id="life-guides" class="guide-anchor" aria-hidden="true"></span>
-      <div class="life-guides-heading"><p class="eyebrow">LIFE GUIDES</p><h2 id="guides-title">Guidance for life's <em>big moments.</em></h2><p>Choose what's happening in your life. Find a clear place to begin.</p></div>
+<section class="chapter life-guides-section" id="guides" aria-labelledby="guides-title">
+    <div class="container"><span id="life-guides" class="guide-anchor" aria-hidden="true"></span>
+      <div class="chapter-head"><div><p class="rubric">Life guides</p><h2 id="guides-title">Planning for <em>big moments.</em></h2></div></div>
       <div class="life-guides-grid">
-        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-car/"><div class="life-guide-photo photo-car"><img src="v7/guides/car.webp" width="800" height="1200" alt="White car parked beside trees" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Buying a car</h3><p>See the costs beyond the sticker price.</p><span class="life-guide-action">Explore the guide <span aria-hidden="true">↗</span></span></div></a>
-        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-baby/"><div class="life-guide-photo photo-baby"><img src="v7/guides/baby.webp" width="800" height="1200" alt="Baby resting in soft natural light" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Having a baby</h3><p>Plan for birth costs, child care and time off.</p><span class="life-guide-action">Explore the guide <span aria-hidden="true">↗</span></span></div></a>
-        <article class="life-guide-choice life-guide-home"><div class="life-guide-photo photo-home"><img src="v7/image-3.webp" width="1448" height="1086" alt="Welcoming home with a front porch and garden" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Buying or owning a home</h3><p>Prepare to buy, or budget for life as a homeowner.</p><div class="life-guide-actions"><a href="/tools/guides/first-home/">Buying your first home <span aria-hidden="true">↗</span></a><a href="/tools/guides/true-cost-of-owning-a-home/">True cost of ownership <span aria-hidden="true">↗</span></a></div></div></article>
-        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-wedding/"><div class="life-guide-photo photo-wedding"><img src="v7/guides/wedding.webp" width="800" height="1200" alt="Flowers and place settings on a wedding reception table" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Planning a wedding</h3><p>Build a budget around what matters to you.</p><span class="life-guide-action">Explore the guide <span aria-hidden="true">↗</span></span></div></a>
-        <article class="life-guide-choice life-guide-job"><div class="life-guide-photo photo-career"><img src="v7/image-2.webp" width="1448" height="1086" alt="Woman reviewing household documents at a table" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Losing or leaving a job</h3><p>Find a calm plan for this week, and decide what to do with your old 401(k).</p><div class="life-guide-actions"><a href="/tools/guides/lost-my-job/">Just lost your job <span aria-hidden="true">↗</span></a><a href="/tools/guides/old-401k/">Your old 401(k) <span aria-hidden="true">↗</span></a></div></div></article>
-        <a class="life-guide-choice" href="/tools/checkup/"><div class="life-guide-photo photo-start"><img src="v7/guides/getting-started.webp" width="800" height="533" alt="Notebook, pencil and calculator ready for making a money plan" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Getting started with money</h3><p>Find your next step with a two-minute money checkup.</p><span class="life-guide-action">Start the checkup <span aria-hidden="true">↗</span></span></div></a>
+        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-car/"><div class="life-guide-photo photo-car"><img src="v7/guides/car-small.webp" width="320" height="480" alt="White car parked beside trees" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Buying a car</h3><p>See the costs beyond the sticker price.</p></div></a>
+        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-baby/"><div class="life-guide-photo photo-baby"><img src="v7/guides/baby-small.webp" width="320" height="480" alt="Baby resting in soft natural light" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Having a baby</h3><p>Plan for birth costs, child care and time off.</p></div></a>
+        <article class="life-guide-choice life-guide-home"><div class="life-guide-photo photo-home"><img src="v7/guides/home-small.webp" width="427" height="320" alt="Welcoming home with a front porch and garden" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Buying or owning a home</h3><p>Prepare to buy, or budget for life as a homeowner.</p><div class="life-guide-actions"><a href="/tools/guides/first-home/">First home <span aria-hidden="true">→</span></a><a href="/tools/guides/true-cost-of-owning-a-home/">Ongoing costs <span aria-hidden="true">→</span></a></div></div></article>
+        <a class="life-guide-choice" href="/tools/guides/true-cost-of-a-wedding/"><div class="life-guide-photo photo-wedding"><img src="v7/guides/wedding-small.webp" width="320" height="480" alt="Flowers and place settings on a wedding reception table" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Planning a wedding</h3><p>Build a budget around what matters to you.</p></div></a>
+        <article class="life-guide-choice life-guide-job"><div class="life-guide-photo photo-career"><img src="v7/guides/career-small.webp" width="427" height="320" alt="Woman reviewing household documents at a table" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Losing or leaving a job</h3><p>Plan your first week and review your benefits.</p><div class="life-guide-actions"><a href="/tools/guides/lost-my-job/">Job loss <span aria-hidden="true">→</span></a><a href="/tools/guides/old-401k/">Old 401(k) <span aria-hidden="true">→</span></a></div></div></article>
+        <a class="life-guide-choice" href="/tools/checkup/"><div class="life-guide-photo photo-start"><img src="v7/guides/start-small.webp" width="480" height="320" alt="Notebook, pencil and calculator ready for making a money plan" loading="lazy" decoding="async"></div><div class="life-guide-body"><h3>Getting started</h3><p>Find your next step with a two-minute money checkup.</p></div></a>
+      </div>
+    </div>
+  </section>
+  <section class="family chapter" id="household-plan" aria-labelledby="household-title">
+    <div class="container spread">
+      <div class="still-life"><img src="/assets/home/binders.webp" srcset="/assets/home/binders-small.webp 659w, /assets/home/binders.webp 1220w" sizes="(max-width:800px) 100vw, 550px" loading="lazy" alt="Illustrated covers for the two printable guides" width="1220" height="813"></div>
+      <div class="plans">
+        <p class="rubric">Household records</p>
+        <h2 id="household-title">Your family’s <em>records.</em></h2>
+        <p>Make a digital guide to what you have, where to find it and who to call. Keep passwords and recovery words out of it.</p>
+        <a class="plan-link" href="/tools/family-binder/"><div><h3>Family Financial Binder</h3><p>Bills, benefits and key contacts · Free preview</p></div><span aria-hidden="true">→</span></a>
+        <a class="plan-link plan-feature-link" href="/tools/bitcoin-household-plan/" data-binder-placement="tools-home-feature"><div><h3>Bitcoin Household Plan</h3><p>Free to build · $29 once to print or save a PDF</p></div><span aria-hidden="true">→</span></a>
+        <a class="sample" href="/tools/bitcoin-household-plan/#sample-title">Preview the Bitcoin sample binder</a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter" class="chapter long-game" aria-labelledby="newsletter-title">
+    <div class="container letters">
+      <div><p class="rubric">Free newsletter</p><h2 id="newsletter-title">The <em>Long Game</em></h2>
+      <p>Personal finance on Tuesdays.<br>Bitcoin on Fridays. Free in your inbox.</p></div>
+      <div class="subscribe"><a class="button newsletter-subscribe-link" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free <span aria-hidden="true">↗</span><span class="sr-only"> to The Long Game (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
 
-
-
-<section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
-  <div class="shell newsletter-layout">
-    <div class="newsletter-copy">
-      <p class="eyebrow">FROM PYMTW TO YOUR INBOX</p>
-      <h2 id="newsletter-title">Smarter money decisions.<br><em>A longer perspective.</em></h2>
-      <p>The Long Game brings personal finance Tuesdays and Bitcoin Fridays to your inbox. Practical ideas, useful tools, and evidence to help you think long term.</p>
-      <div class="newsletter-points"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> Free to subscribe</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> Unsubscribe anytime</span></div>
-    </div>
-    <div class="newsletter-signup-card" role="group" aria-labelledby="newsletter-title">
-      <div class="newsletter-card-heading"><span class="newsletter-envelope" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>THE LONG GAME NEWSLETTER</span></div>
-      <p>Sign up securely through Beehiiv. You don't need an account to use the financial tools.</p>
-      <a class="newsletter-subscribe-link" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free on Beehiiv <span aria-hidden="true">↗</span></a>
-      <p class="newsletter-help">Opens Beehiiv in a new tab. Follow its signup steps, then check your inbox for confirmation.</p>
-      <p class="newsletter-privacy">Optional signup. Beehiiv handles your email address; financial numbers you enter in PYMTW calculators are not included.</p>
-    </div>
-  </div>
-</section>
-
-<section class="about-compact shell" id="behind" aria-labelledby="about-title">
-  <img src="v7/image-4.webp" width="1834" height="2775" loading="lazy" alt="Bitcoin for Working Professionals, Second Edition, by Frank Jerome">
-  <div><p class="eyebrow">THE PERSON BEHIND PYMTW</p><h2 id="about-title">Practical guidance, from Frank Jerome.</h2><p>PYMTW means Put Your Money to Work. Frank is a financial educator and author with more than a decade of Wall Street experience.</p><a href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored">Explore his book, Bitcoin for Working Professionals <span aria-hidden="true">↗</span></a><small>The book is optional. The tools are free. The Amazon link may generate an affiliate commission.</small></div>
-</section>
+<div class="chapter container notes">
+  <section id="behind" aria-labelledby="about-title">
+    <p class="rubric">Behind PYMTW</p>
+    <div class="byline"><img class="founder-photo" src="/assets/home/frank-jerome.jpg?v=20261109" alt="" width="66" height="66" loading="lazy"><h2 id="about-title">Frank W. Jerome</h2></div>
+    <p>Frank created Put Your Money to Work to help people make everyday financial decisions. He’s an educator and author with more than a decade of Wall Street experience.</p>
+    <a href="/about.html" class="action-link">About Frank <span aria-hidden="true">→</span></a>
+    <a href="https://amzn.to/4zwsLbQ" target="_blank" rel="noopener sponsored" class="action-link">Bitcoin for Working Professionals <span aria-hidden="true">↗</span></a>
+    <small>PYMTW may earn a commission on book purchases through Amazon.</small>
+  </section>
 <!-- seo:body -->
-<section class="home-faq shell" id="trust" aria-labelledby="faq-title">
- <h2 id="faq-title">A few things to know.</h2>
+<section class="home-faq" id="trust" aria-labelledby="faq-title">
+ <h2 class="rubric" id="faq-title">Common questions</h2>
  <details id="how"><summary>How do I use the tools?</summary><p>Search in your own words or choose a topic, open a tool, and enter your numbers. Review its assumptions and limits, then explore how different choices affect the estimate.</p></details>
- <details><summary>Are PYMTW Tools really free?</summary><p>Yes. Every calculator and guide is free to use, with no signup and no ads. The one exception is the Bitcoin household plan: the plan is free to build, and its printable binder is a one-time $29.</p></details>
+ <details><summary>Are PYMTW Tools really free?</summary><p>You can use the calculators and read the guides without signing up or paying. The Family Financial Binder has a free preview. The Bitcoin Household Plan is free to build and has a one-time $29 fee to print or save as a PDF.</p></details>
  <details><summary>Is my financial data uploaded anywhere?</summary><p>No. The calculators run entirely in your browser, so the numbers and files you enter stay on your device. The site counts anonymous page visits to improve the tools.</p></details>
  <details><summary>Which tool should I start with?</summary><p>If you are not sure, take the <a href="/tools/checkup/">2-minute money checkup</a>. It asks a few questions and gives you a short, prioritized list of what to look at, with links to the right tools.</p></details>
  <details><summary>Is this financial advice?</summary><p>No. The tools are educational and give estimates based on what you enter. For decisions about your situation, talk to a licensed professional.</p></details>
 </section>
 <!-- /seo:body -->
+</div>
 </main>
-<footer class="footer simple-footer"><div class="shell">
+<footer class="footer simple-footer"><div class="container">
  <div class="simple-footer-top"><div><a class="logo footer-logo pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="pymtw-brand-words"><span class="pymtw-brand-name">PYMTW</span><span class="pymtw-brand-tagline">Put Your Money to Work</span></span></a></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#top">Back to top</a><a href="#tool-topics">Money tools</a><a href="#guides">Life guides</a><a href="/calculator.html">Bitcoin net worth</a><a href="/legal.html">Legal &amp; privacy</a></nav></div>
  <p class="simple-footer-note">© 2026 Put Your Money to Work. Educational estimates, not financial, tax or legal advice.</p>
- <details class="footer-privacy"><summary>Privacy and newsletter details</summary><p>Calculator numbers and imported files stay on your device. We use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> for anonymous, cookieless page counts; analytics are off on Paycheck Decoder, Explain My 401(k), and Bitcoin Tax-Lot Cleanup. <a href="https://www.goatcounter.com/help/gdpr" target="_blank" rel="noopener">How GoatCounter handles GDPR</a>.</p><p>Optional newsletter signup is handled by <a href="https://www.beehiiv.com/" target="_blank" rel="noopener">Beehiiv</a>. Your email goes to Beehiiv; financial numbers do not. The site uses no cookies unless you open the newsletter signup form.</p></details>
+ <details class="footer-privacy"><summary>Privacy and newsletter details</summary><p>Calculator numbers and imported files stay on your device. We use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> for anonymous, cookieless page counts. Analytics are off on Paycheck Decoder, Explain My 401(k), and Bitcoin Tax-Lot Cleanup. <a href="https://www.goatcounter.com/help/gdpr" target="_blank" rel="noopener">How GoatCounter handles GDPR</a>.</p><p>Optional newsletter signup is handled by <a href="https://www.beehiiv.com/" target="_blank" rel="noopener">Beehiiv</a>. Your email goes to Beehiiv. Your financial numbers stay on your device. The site uses no cookies unless you open the newsletter signup form.</p></details>
 </div></footer>
 
-<script src="catalog.js?v=a31e30510d9d" defer></script><script src="v7/home.js?v=63ad37b63b5a" defer></script><script src="v7/newsletter.js" defer></script>
+<script src="catalog.js?v=20261212" defer></script><script src="v7/home.js?v=0ad760179e12" defer></script>
 <script src="/assets/site-analytics.js" defer></script>
 </body>
 </html>
