@@ -322,3 +322,6 @@ html:has(#intro-player[open]){overflow:hidden}
 @media(min-width:1161px){
  .opening picture{mask-image:linear-gradient(to right,transparent 34%,#0002 42%,black 53%)}
 }
+
+.film-status:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;padding:9px 16px;background:#f5ead3;color:#17372e;font-size:14px;line-height:1.4}
+.film-direct{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px;color:#194d3d}
