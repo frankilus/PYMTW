@@ -210,3 +210,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .household-copy, .binder-card, .book-section, .newsletter-band { padding-inline: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.quick-find{position:relative;margin-top:24px;max-width:530px}
+.quick-input{display:flex;padding:5px 6px 5px 18px;align-items:center;border:1px solid #a2afa7;background:white;border-radius:32px}
+.quick-input:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.quick-input input{width:100%;min-width:0;outline:none;border:0;font:400 16px/1.5 var(--body-font);background:white;color:var(--text)}
+.quick-input button{display:grid;place-items:center;width:44px;height:44px;flex:none;background:var(--accent);border:0;border-radius:50%;color:white;cursor:pointer}
+.quick-results{position:absolute;top:calc(100% + 8px);width:100%;z-index:6;padding:10px 16px;border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 12px 30px #1f4d3a1a}
+.quick-results p{color:var(--muted-labels);font-size:13px;padding:6px 0}
+.quick-results a{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:46px;padding:7px 0;border-top:1px solid var(--border);color:var(--accent);font:600 15px/1.35 var(--body-font);text-decoration:none}
+.quick-results a:after{content:'→';color:var(--accent)}
+.quick-results a:hover{text-decoration:underline;text-underline-offset:3px}

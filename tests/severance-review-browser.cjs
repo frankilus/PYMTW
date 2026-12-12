@@ -62,7 +62,7 @@ await p.goto(base+'/tools/severance-runway/');assert.equal(await p.locator('a[hr
 await p.goto(base+'/tools/');
 for(const q of ['severance','severance agreement','release','separation agreement','non-compete','Severance agreement review sheet']){await p.locator('#directory-search-input').fill(q);
  assert.ok(await p.locator('#tools-grid a.directory-tool[href*="guides/lost-my-job/severance-review"]').first().isVisible(),'directory search finds it for '+q);}
-for(const q of ['should I sign my severance agreement','severance package','non-compete in my separation agreement']){await p.locator('#finder-input').fill(q);await p.locator('#finder-form').evaluate(el=>el.requestSubmit());
- assert.equal(await p.locator('#finder-results a').first().getAttribute('href'),'./guides/lost-my-job/severance-review/',q);}
+for(const q of ['should I sign my severance agreement','severance package','non-compete in my separation agreement']){await p.locator('#directory-search-input').fill(q);await p.locator('#directory-search').evaluate(el=>el.requestSubmit());
+ assert.equal(await p.locator('#tools-grid a').first().getAttribute('href'),'./guides/lost-my-job/severance-review/',q);}
 console.log('PASS severance review sheet browser at 320/390/1280: 200 + title, no overflow, >=12px text, tap targets, legal notice, localStorage persistence/reset, Done state, copy-only HR questions, print button + events, axe clean, print media + '+pages+' PDF pages, newsletter line, schema, analytics-only requests, sitemap/llms, guide/checklist/runway links, tools search.');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

@@ -1,7 +1,77 @@
 const paths = {
- understand: {title:'Start with <br>the foundations.',description:'Build a little context before making any decisions. You can explore these resources in any order.',lessons:[['Begin with the basics','Get oriented with the beginner starting points.','start-here.html','Start here'],['Explore the original idea','Read the Bitcoin whitepaper with supporting explanations.','whitepaper.html','Explore the whitepaper'],['Find a way you like to learn','Browse the video library and follow your curiosity.','videos.html','Browse videos']]},
- evaluate: {title:'Make room for <br>the trade-offs.',description:'Explore the choices and responsibilities without rushing a decision. “Not now” is a useful answer, too.',lessons:[['Look at your wider money picture','Use the money checkup to organize everyday priorities.','tools/checkup/','Take the checkup'],['Explore ownership choices','Start with the guide to keeping Bitcoin on an exchange.','bitcoin-on-exchange.html','Read the guide'],['Try a contribution example','Use illustrative prices to explore DCA. Read the assumptions before the results.','dca.html','Explore the calculator']]},
- protect: {title:'Give your security <br>some attention.',description:'Review how you hold Bitcoin and the responsibilities that come with it. Keep all private recovery information offline and out of this website.',lessons:[['Build a security plan','Compare ownership options, check recovery, and choose your next step.','bitcoin/security/','Open the security guide'],['Understand wallet choices','Compare hardware-wallet approaches and their trade-offs.','compare-hardware-wallets.html','Compare wallets'],['Check current security guidance','Existing COLDCARD owner? Start with the updated advisory links.','compare-coldcard-trezor-bitbox.html','Read the security update'],['Explore shared custody approaches','Learn about collaborative custody and multisignature arrangements.','compare-collaborative-vs-multisig.html','Read the comparison'],['Bitcoin Household Plan',"Make Bitcoin part of your family’s plan: document what exists, who can help, and the first safe steps. Free to build; one-time $29 to print or save the binder as a PDF.",'tools/bitcoin-household-plan/','Start your plan']]}
+  "understand": {
+    "title": "How Bitcoin works",
+    "description": "Start with a short introduction, read the original paper or watch a video.",
+    "lessons": [
+      [
+        "Bitcoin for beginners",
+        "What Bitcoin is, how transactions work and why people use it.",
+        "start-here.html"
+      ],
+      [
+        "The Bitcoin whitepaper",
+        "Read the original proposal with plain-language explanations.",
+        "whitepaper.html"
+      ],
+      [
+        "Watch and learn",
+        "Browse videos about Bitcoin, from the basics to deeper questions.",
+        "videos.html"
+      ]
+    ]
+  },
+  "evaluate": {
+    "title": "Weigh the trade-offs",
+    "description": "Consider your other financial priorities and what holding Bitcoin would involve.",
+    "lessons": [
+      [
+        "Take the money checkup",
+        "Review your everyday financial priorities in two minutes.",
+        "tools/checkup/"
+      ],
+      [
+        "Keeping Bitcoin on an exchange",
+        "Learn who controls the keys and what that means for access to your funds.",
+        "bitcoin-on-exchange.html"
+      ],
+      [
+        "Try the recurring purchase calculator",
+        "Explore how regular purchases work using example prices.",
+        "dca.html"
+      ]
+    ]
+  },
+  "protect": {
+    "title": "Protect what you own",
+    "description": "Review access and recovery. Keep private keys and recovery words offline and out of this website.",
+    "lessons": [
+      [
+        "Build a security plan",
+        "Review how you hold Bitcoin and plan for recovery.",
+        "bitcoin/security/"
+      ],
+      [
+        "Compare hardware wallets",
+        "Explore different approaches to storing keys.",
+        "compare-hardware-wallets.html"
+      ],
+      [
+        "Check security updates",
+        "Find current advisory links for COLDCARD owners.",
+        "compare-coldcard-trezor-bitbox.html"
+      ],
+      [
+        "Sharing control",
+        "Compare collaborative custody and multisignature arrangements.",
+        "compare-collaborative-vs-multisig.html"
+      ],
+      [
+        "Bitcoin Household Plan",
+        "Help your family find records and contacts. Free to build, with a one-time $29 fee to print or save a PDF.",
+        "tools/bitcoin-household-plan/"
+      ]
+    ]
+  }
 };
 
 const legacyIds = new Set(["btc-price-bar", "btc-price-value", "btc-price-change", "btc-change-arrow", "btc-change-value", "btc-market-cap", "btc-volume", "btc-price-updated", "particle-canvas", "navbar", "nav-links", "nav-toggle", "hero", "assessment-band", "pathways", "why-bitcoin", "getting-started", "edu-books", "edu-podcasts", "edu-articles", "edu-mobile-wallets", "edu-hardware-wallets", "edu-multisig", "edu-exchanges", "edu-dca-tools", "edu-buying-guides", "edu-self-custody", "edu-seed-phrase", "edu-cold-storage", "resources", "resources-grid", "learn", "quiz-container", "quiz-progress-bar", "quiz-difficulty-badge", "quiz-counter", "quiz-question", "quiz-options", "quiz-feedback", "quiz-next", "quiz-score", "featured-programs", "testimonials", "faq", "subscribe-modal", "subscribe-modal-close"]);
@@ -33,7 +103,7 @@ const legacyIds = new Set(["btc-price-bar", "btc-price-value", "btc-price-change
   });
   const resetLink = document.getElementById('start-simple');
   const reset = document.createElement('button');
-  reset.type = 'button'; reset.id = resetLink.id; reset.textContent = resetLink.textContent;
+  reset.type = 'button'; reset.id = resetLink.id; reset.append(...resetLink.childNodes);
   resetLink.replaceWith(reset);
 
   function selectPath(name, focus) {
@@ -43,24 +113,27 @@ const legacyIds = new Set(["btc-price-bar", "btc-price-value", "btc-price-change
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-expanded', String(selected));
     });
-    document.getElementById('detail-kicker').textContent = 'YOUR ' + name.toUpperCase() + ' PATH';
-    document.getElementById('detail-title').innerHTML = data.title;
+    document.getElementById('detail-title').textContent = data.title;
     document.getElementById('detail-description').textContent = data.description;
     const lessons = document.getElementById('lessons');
     lessons.replaceChildren();
     data.lessons.forEach((item, i) => {
       const link = document.createElement('a');
       link.className = 'lesson'; link.href = '/' + item[2];
-      const number = document.createElement('span'); number.className = 'lesson-number'; number.textContent = '0' + (i + 1);
+      const number = document.createElement('span'); number.className = 'lesson-number'; number.setAttribute('aria-hidden','true'); number.textContent = '0' + (i + 1);
       const copy = document.createElement('div');
       const title = document.createElement('h3'); title.textContent = item[0];
       const description = document.createElement('p'); description.textContent = item[1];
-      const action = document.createElement('span'); action.textContent = item[3] + ' ↗';
-      copy.append(title, description, action); link.append(number, copy); lessons.append(link);
+      const action = document.createElement('span'); action.className = 'arrow'; action.setAttribute('aria-hidden','true'); action.textContent = '→';
+      copy.append(title, description); link.append(number, copy, action); lessons.append(link);
     });
     if (focus) {
       detail.focus({preventScroll:true});
-      detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',block:'nearest'});
+      const pathsSection = document.getElementById('paths');
+      const rect = pathsSection.getBoundingClientRect();
+      if (rect.top < 0 || rect.top > innerHeight * 0.32) {
+        pathsSection.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',block:'start'});
+      }
     }
   }
   function choose(name) {

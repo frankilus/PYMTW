@@ -1,0 +1,66 @@
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-italic.woff2);font-weight:400;font-style:italic;font-display:swap}
+:root{--green:#1f4d3a;--ink:#192c24;--paper:#faf9f6;--line:#dadfd6;--soft:#ebf1e9;--rust:#994515}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.56 DMNav,Arial,sans-serif}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #ad561c;outline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{padding:10px 12px;border-radius:9px;background:#fff;border:1px solid #99a69d;width:100%;min-width:0}
+button,summary{cursor:pointer}
+label{display:block;font-size:15px;font-weight:600}
+label :is(input,select,textarea){margin-top:6px;font-weight:400;font-size:16px}
+main,.offerfoot{max-width:1208px;padding:0 24px;margin:auto}
+.skip{position:absolute;left:10px;top:-120px;background:white;padding:10px;z-index:100}
+.skip:focus{top:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1em/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,66px)}
+h2{font-size:clamp(29px,3vw,41px)}
+h3{font-size:24px}
+em{color:var(--rust);font-weight:400}
+.kicker{font-size:12px;line-height:1.4;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:var(--rust);margin-bottom:18px}
+.splash,.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,76px);margin:52px 0}
+.splash img{width:100%;height:clamp(290px,28vw,400px);object-fit:cover;border-radius:24px;display:block}
+.lede{font-size:clamp(17px,1.5vw,20px);color:#46554c;margin:20px 0;max-width:62ch}
+.actions{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.actions a,.actions button{font-weight:700;font-size:15px}
+.cta,.quiet{border:1px solid var(--green);color:white;background:var(--green);border-radius:32px;display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 22px;text-decoration:none;font:700 15px/1.35 DMNav,Arial,sans-serif;text-align:center}
+.quiet{background:transparent;color:var(--green)}
+.cta:hover,.quiet:hover{color:white;background:#133b2c}
+.section{padding:42px 0;border-top:1px solid var(--line)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.twins article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,42px);border-radius:22px;background:var(--soft)}
+.twins article+article{background:#f4ecdf}
+.twins h2{margin-bottom:18px}
+.twins .price{padding:22px 0;margin-top:auto;font-weight:700;font-size:16px}
+.forest{background:#153e30;color:white;border-radius:22px;padding:clamp(26px,4vw,50px)}
+.forest .kicker,.forest a{color:#f4cd88}
+.forest h2{margin-bottom:14px}
+.forest .amount{font:500 54px Fraunces,Georgia,serif}
+.forest dl{margin-bottom:0}
+.forest dl div{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid #ffffff45}
+.forest dd{margin:0;font-weight:bold}
+.bread{display:flex;gap:10px;font-size:14px;padding-top:25px}
+.bread+.splash{margin-top:32px}
+.list-row{display:grid;grid-template-columns:.85fr 1.2fr auto;gap:24px;align-items:baseline;border-top:1px solid var(--line);padding:24px 0}
+.list-row a{font-weight:700;font-size:15px}
+.section h2+.list-row{margin-top:26px}
+.bio{display:flex;align-items:center;gap:22px;margin:32px 0 50px}
+.bio img{border-radius:50%;object-fit:cover;width:88px;height:88px}
+.bio h3{margin-bottom:8px}
+.offerfoot{margin-top:54px;border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;color:#4b5851}
+.offerfoot nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:15px}
+.small{font-size:14px;color:#4b5851}
+@media(max-width:810px){
+ main,.offerfoot{padding-inline:20px}
+ .splash,.split,.twins,.list-row{grid-template-columns:1fr}
+ .splash,.split{margin:32px 0;gap:26px}
+ .splash img{height:220px}
+ .list-row{gap:12px}
+ .section{padding:30px 0}
+ .bio{align-items:flex-start;gap:14px}
+ .bio img{width:54px;height:54px}
+ .actions{margin-top:20px}
+}

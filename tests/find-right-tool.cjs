@@ -1,3 +1,4 @@
+const {chooseToolTopic}=require('./tool-navigation.cjs');
 // "Find the right tool." must reach every page in tools/sitemap.xml: in the catalog data
 // (tools/catalog.js, the single source), in the no-JavaScript list, in the rendered directory and in its search.
 const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
@@ -38,19 +39,27 @@ for(const k of ['rollover','ira','roth','leaving job','cash out','401k'])assert.
   assert.ok(await search.isVisible(),'directory search is shown when JavaScript runs');
   assert.equal(await page.locator('label[for=directory-search-input]').innerText(),'Search tools & guides');
   assert.ok((await search.boundingBox()).height>=44,'search field is a 44px touch target');
-  for(const b of await page.locator('.category-button').all())assert.ok((await b.boundingBox()).height>=44);
-  await page.locator('[data-category=all]').click();
+  for(const b of await page.locator('.category-button:visible, #topic-picker:visible').all())assert.ok((await b.boundingBox()).height>=44);
+  await chooseToolTopic(page,'all');
   const hrefs=await page.locator('#tools-grid a.directory-tool').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
   assert.deepEqual(hrefs.filter(h=>/^https:/.test(h)).sort(),ext.map(e=>e.url).sort(),'All view shows each external link once');
-  for(const e of ext){const a=page.locator(`#tools-grid a.directory-tool[href="${e.url}"]`);assert.equal(await a.getAttribute('target'),'_blank');assert.equal(await a.getAttribute('rel'),'noopener');assert.equal(await a.locator('.directory-tag').innerText(),'External site');}
+  for(const e of ext){const a=page.locator(`#tools-grid a.directory-tool[href="${e.url}"]`);assert.equal(await a.getAttribute('target'),'_blank');assert.equal(await a.getAttribute('rel'),'noopener');assert.equal(await a.locator('.directory-tag').textContent(),'External site');}
   const all=hrefs.filter(h=>!/^https:/.test(h)).map(h=>h.replace(/^\.\//,'').replace(/\/$/,'')).sort();
   assert.deepEqual(all,sitemap,'the All view shows every sitemap page exactly once');
-  assert.match(await page.locator('#tool-count').innerText(),/17 tools, 15 guides & 2 external links in all topics/);
+  assert.match(await page.locator('#tool-count').innerText(),/17 tools, 16 guides & 2 external links in all topics/);
   for(const s of sitemap){await search.fill('');await search.fill(items.find(t=>t.slug===s).name);
    assert.equal(await page.locator(`#tools-grid a.directory-tool[href="./${s}/"]`).count(),1,'searching its name finds '+s);}
   for(const q of ['rollover','old 401k','IRA','Roth IRA','leaving job','cash out','401k','401(k) rollover','what should I do with my old 401(k)']){
    await search.fill(q);assert.equal(await page.locator('#tools-grid a.directory-tool[href="./guides/old-401k/"]').count(),1,'old-401k for '+q);
    assert.equal(await page.locator('.category-button[aria-pressed=true]').count(),0);}
+  for(const [q,slug] of [
+   ['What if I lose my job','guides/lost-my-job'],['How long will my savings last','emergency-fund-runway'],
+   ['I need to buy a car','guides/true-cost-of-a-car'],['bitcoin taxes','bitcoin-tax-lot-cleanup'],
+   ['Family binder','family-binder'],['Where do I start?','checkup'],['Can I afford a home?','guides/first-home']
+  ]){
+   await search.fill(q);
+   assert.equal(await page.locator('#tools-grid a').first().getAttribute('href'),'./'+slug+'/',q);
+  }
   await search.fill('rollover');assert.equal(await page.locator('#tools-grid a.directory-tool').first().getAttribute('href'),'./guides/old-401k/');
   assert.match(await page.locator('#tool-count').innerText(),/2 matches for “rollover”/);
   for(const [q,s] of [['checkup','checkup'],['laid off','guides/lost-my-job'],['daycare','guides/true-cost-of-a-baby'],['wedding','guides/true-cost-of-a-wedding'],['car insurance','guides/true-cost-of-a-car'],['property tax','guides/true-cost-of-owning-a-home'],['down payment','guides/first-home'],['bitcoin taxes','bitcoin-tax-lot-cleanup'],['pay stub','paycheck-decoder']]){
@@ -58,7 +67,7 @@ for(const k of ['rollover','ira','roth','leaving job','cash out','401k'])assert.
   for(const q of ['dca cost','cash app','cheapest app to buy bitcoin','strike fees','coinbase spread','compare bitcoin apps']){await search.fill(q);assert.equal(await page.locator('#tools-grid a.directory-tool[href="https://stackcost-pink.vercel.app/calculator"]').count(),1,q+' finds the DCA cost calculator');}
   await search.fill('compare bitcoin apps');assert.equal(await page.locator('#tools-grid a.directory-tool[href^="https://stackcost-pink.vercel.app"]').count(),1,'one StackCost result');assert.equal(await page.locator('#tools-grid a.directory-tool[href="https://stackcost-pink.vercel.app/compare"]').count(),0);
   for(const q of ['loan','bitcoin-backed loan','btc loan rates']){await search.fill(q);assert.equal(await page.locator('#tools-grid a.directory-tool[href="https://btc-loan-rates.vercel.app"]').count(),1,q+' finds BTC Loan Rates');}
-  await search.fill('');await page.locator('[data-category=bitcoin]').click();assert.match(await page.locator('#tool-count').innerText(),/5 tools & 2 external links in bitcoin/);await page.locator('[data-category=all]').click();
+  await search.fill('');await chooseToolTopic(page,'bitcoin');assert.match(await page.locator('#tool-count').innerText(),/5 tools & 2 external links in bitcoin/);await chooseToolTopic(page,'all');
   await search.fill('zzqx');assert.equal(await page.locator('#tools-grid a.directory-tool').count(),0);assert.equal(await page.locator('.directory-empty a[href="/tools/checkup/"]').count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no horizontal overflow at '+width);
   // Keyboard: Escape clears and restores the topic; the clear button and a topic click also clear.
@@ -67,7 +76,7 @@ for(const k of ['rollover','ira','roth','leaving job','cash out','401k'])assert.
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'./rent-vs-buy/','Enter moves focus to the first match');
   const clear=page.locator('#directory-search-clear');assert.ok(await clear.isVisible());const box=await clear.boundingBox();assert.ok(box.width>=44&&box.height>=44);
   await clear.click();assert.equal(await search.inputValue(),'');assert.ok(await clear.isHidden());
-  await search.fill('roth');await page.locator('[data-category=retirement]').click();assert.equal(await search.inputValue(),'');
+  await search.fill('roth');await chooseToolTopic(page,'retirement');assert.equal(await search.inputValue(),'');
   assert.equal(await page.locator('#tools-grid a.directory-tool[href="./guides/old-401k/"]').count(),1,'old-401k is in Retirement & investing');
   assert.deepEqual(errors,[]);await page.close();
  }

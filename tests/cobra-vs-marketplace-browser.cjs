@@ -79,7 +79,7 @@ await card.locator('.btn').click();await p.waitForURL('**'+PATH);
 await p.goto(base+'/tools/');
 for(const q of ['cobra','COBRA vs. Marketplace','marketplace','health insurance','special enrollment','open enrollment']){await p.locator('#directory-search-input').fill(q);
  assert.ok(await p.locator('#tools-grid a.directory-tool[href*="guides/lost-my-job/cobra-vs-marketplace"]').first().isVisible(),'directory search finds it for '+q);}
-for(const q of ['should I take COBRA','COBRA or a marketplace plan','health insurance after losing my job']){await p.locator('#finder-input').fill(q);await p.locator('#finder-form').evaluate(el=>el.requestSubmit());
- assert.equal(await p.locator('#finder-results a').first().getAttribute('href'),'./guides/lost-my-job/cobra-vs-marketplace/',q);}
+for(const q of ['should I take COBRA','COBRA or a marketplace plan','health insurance after losing my job']){await p.locator('#directory-search-input').fill(q);await p.locator('#directory-search').evaluate(el=>el.requestSubmit());
+ assert.equal(await p.locator('#tools-grid a').first().getAttribute('href'),'./guides/lost-my-job/cobra-vs-marketplace/',q);}
 console.log('PASS COBRA vs. Marketplace browser at 320/375/1280: 200 + title, no overflow, >=12px text, tap targets, OE box, labelled fields, 3-column table on phones, localStorage checkmarks + fields, Done state, copy-only HR questions, success lines + nl-click, axe clean, print media + '+pages+' PDF pages, reset, schema, analytics-only requests, sitemap/llms, guide/checklist/severance/runway/hub links, tools search.');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

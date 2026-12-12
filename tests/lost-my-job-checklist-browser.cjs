@@ -45,7 +45,7 @@ await top.click();await p.waitForURL('**'+PATH);
 // findable in "Find the right tool." search and the hero search on /tools/
 await p.goto(base+'/tools/');await p.locator('#directory-search-input').fill('layoff checklist');
 assert.ok(await p.locator('#tools-grid a.directory-tool[href*="guides/lost-my-job/checklist"]').first().isVisible(),'directory search finds the checklist');
-await p.locator('#finder-input').fill('lost my job checklist');await p.locator('#finder-form button[type=submit], #finder-form button').first().click();assert.match(await p.locator('#finder-results').innerText(),/lost-my-job checklist/i);
+await p.locator('#directory-search-input').fill('lost my job checklist');await p.locator('#directory-search button[type=submit]').first().click();assert.match(await p.locator('#tools-grid').innerText(),/lost-my-job checklist/i);
 await p.locator('#directory-search-input').fill('lost my job checklist');assert.ok(await p.locator('#tools-grid a.directory-tool[href*="guides/lost-my-job/checklist"]').first().isVisible(),'directory search finds it by name');
 console.log('PASS lost-my-job checklist browser at 320/390/1280: 200 + title, no overflow, >=12px text, tap targets, localStorage persistence/reset, print button + events, print media, newsletter line, schema, analytics-only requests, sitemap/llms, guide link, tools search.');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

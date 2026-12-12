@@ -1,3 +1,4 @@
+const {chooseToolTopic}=require('./tool-navigation.cjs');
 // Bitcoin 200-week moving average tracker in a real browser at 320/375/1280: no overflow, no console errors, readable text, 44px tap targets, snapshot and research table match core.js / research.js (with a mocked live price and with the ticker blocked), ranges, distance view, optional bands, hover/keyboard readout, CTAs, nl-click + results-shown events, only expected requests, findable in "Find the right tool.", axe clean.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright'),assert=require('node:assert/strict');const base=process.env.PREVIEW_URL||'http://127.0.0.1:8783';
 const W=require('../tools/bitcoin-200-week-moving-average/core.js'),data=require('../tools/bitcoin-200-week-moving-average/data/weekly.json');
@@ -110,7 +111,7 @@ await noOverflow(p,375);assert.deepEqual(errors,[]);await c.close();
 ({c,p,errors}=await open('blocked'));await p.goto(base+'/tools/');
 await p.locator('#directory-search-input').waitFor({state:'visible'});
 for(const q of ['200 week moving average','200wma','is bitcoin cheap','moving average','buying opportunity']){await p.locator('#directory-search-input').fill(q);assert.equal(await p.locator(`#tools-grid a.directory-tool[href="./${'bitcoin-200-week-moving-average'}/"]`).count(),1,q);}
-await p.locator('#directory-search-input').fill('');await p.locator('[data-category=bitcoin]').click();assert.equal(await p.locator('#tools-grid a.directory-tool[href="./bitcoin-200-week-moving-average/"]').count(),1);
+await p.locator('#directory-search-input').fill('');await chooseToolTopic(p,'bitcoin');assert.equal(await p.locator('#tools-grid a.directory-tool[href="./bitcoin-200-week-moving-average/"]').count(),1);
 assert.deepEqual(errors,[]);await c.close();
 if(process.env.AXE_PATH){({c,p}=await open('live'));for(const width of [375,1280]){await p.setViewportSize({width,height:1000});await p.goto(URL);await waitLive(p);await p.addScriptTag({path:process.env.AXE_PATH});const v=await p.evaluate(async()=>(await axe.run()).violations.map(x=>x.id+':'+x.nodes.length));assert.deepEqual(v,[],'axe '+width);}await c.close();}
 console.log('ok');}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

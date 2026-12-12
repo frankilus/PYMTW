@@ -1,3 +1,4 @@
+const {chooseToolTopic}=require('./tool-navigation.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict');
 const base=process.env.PREVIEW_URL||'http://127.0.0.1:8775';
@@ -8,17 +9,17 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8775';
   for(const width of [390,1280]){
    await page.setViewportSize({width,height:950});
    await page.goto(base+'/tools/');
-   await page.locator('[data-category=all]').click();
-   assert.equal(await page.locator('a.directory-tool:not(.is-external)').count(),32); // 17 calculators + checkup + 13 guides (incl. first-home, lost-my-job, car and old-401k checklists, the severance review sheet and the COBRA vs. Marketplace checklist)
+   await chooseToolTopic(page,'all');
+   assert.equal(await page.locator('a.directory-tool:not(.is-external)').count(),33); // 17 calculators + checkup + 15 guides (incl. first-home, lost-my-job, car and old-401k checklists, the severance review sheet and the COBRA vs. Marketplace checklist)
    assert.ok(!(await page.locator('main').innerText()).match(/coming soon|planned/i));
    const card=page.locator('a.directory-tool[href="./explain-my-401k/"]');
    assert.equal(await card.count(),1);
    assert.equal(await card.locator('h4').innerText(),'Explain my 401(k)');
-   await page.locator('.category-button[data-category="retirement"]').click();
+   await chooseToolTopic(page,'retirement');
    assert.ok(await card.isVisible());
-   await page.locator('#finder-input').fill('Explain my 401k');
-   await page.locator('#finder-form').evaluate(el=>el.requestSubmit());
-   assert.equal(await page.locator('#finder-results a[href="./explain-my-401k/"]').count(),1);
+   await page.locator('#directory-search-input').fill('Explain my 401k');
+   await page.locator('#directory-search').evaluate(el=>el.requestSubmit());
+   assert.equal(await page.locator('#tools-grid a[href="./explain-my-401k/"]').count(),1);
    await card.click();
    assert.equal(new URL(page.url()).pathname,'/tools/explain-my-401k/');
    assert.equal(await page.title(),'401(k) Explainer: Match, Investments & Fees | PYMTW');

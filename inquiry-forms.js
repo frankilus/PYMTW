@@ -7,6 +7,15 @@
     var label = button.querySelector('span') || button;
     var idleLabel = label.textContent;
     var pending = false;
+    // Local reviews must never send a real inquiry.
+    if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
+      status.textContent = 'Preview only. This form will not send a message.';
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'Preview complete. No message was sent and no booking was made.';
+      });
+      return;
+    }
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       if (pending || !form.reportValidity()) return;

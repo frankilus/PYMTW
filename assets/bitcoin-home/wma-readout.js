@@ -14,7 +14,7 @@
     var hist = historyDate(data);
     if (!live) return 'Saved daily price and weekly history as of ' + hist + '. Live price unavailable.';
     var stamp = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date());
-    return 'Price live as of ' + stamp + '; weekly history as of ' + hist + '.';
+    return 'Price live as of ' + stamp + '. Weekly history as of ' + hist + '.';
   }
   function relative(pct) {
     var magnitude = Math.abs(pct * 100);
@@ -50,8 +50,69 @@
       if (xx < left+15 || xx > w-right-15) continue;
       axes += '<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(h-bottom)+'" class="wma-year-line"/><text x="'+xx+'" y="'+(h-6)+'" text-anchor="middle">'+yr+'</text>';
     }
-    var last = pts[pts.length-1];
-    host.innerHTML = '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-labelledby="wma-spark-title"><title id="wma-spark-title">Bitcoin price and 200-week average over five years, on a logarithmic scale</title>'+axes+'<path d="'+path('ma')+'" class="wma-line-average"/><path d="'+path('price')+'" class="wma-line-price"/><circle cx="'+x(last.date).toFixed(1)+'" cy="'+y(last.price).toFixed(1)+'" r="3" class="wma-price-dot"/></svg><ul class="wma-when-legend"><li><span class="wma-when-swatch price" aria-hidden="true"></span>Bitcoin price</li><li><span class="wma-when-swatch ma" aria-hidden="true"></span>200-week average</li></ul>';
+    // Keep focus and the selected date when the live price or viewport changes.
+    var cursor = host.querySelector('[role=slider]');
+    var focused = cursor && cursor === document.activeElement;
+    var savedIndex = cursor && cursor.getAttribute('aria-valuenow') !== cursor.getAttribute('aria-valuemax')
+      ? Number(cursor.getAttribute('aria-valuenow')) : -1;
+    var final = pts.length - 1;
+    var index = savedIndex < 0 ? final : Math.min(final, savedIndex);
+    host.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+        ${axes}
+        <path d="${path('ma')}" class="wma-line-average"/>
+        <path d="${path('price')}" class="wma-line-price"/>
+        <line class="wma-inspect" y1="${top}" y2="${h-bottom}"/>
+        <circle r="4" class="wma-price-dot"/>
+      </svg>
+      <div role="slider" tabindex="0" aria-label="Explore weekly Bitcoin prices and 200-week averages" aria-valuemin="0" aria-valuemax="${final}"></div>
+      <div class="wma-date"><span></span><small>↔ Explore by week</small></div>
+      <ul class="wma-when-legend">
+        <li><span class="wma-when-swatch price" aria-hidden="true"></span>Bitcoin price <b></b></li>
+        <li><span class="wma-when-swatch ma" aria-hidden="true"></span>200-week average <b></b></li>
+      </ul>`;
+    cursor = host.querySelector('[role=slider]');
+    cursor.style.height = h+'px';
+    var marker = host.querySelector('.wma-price-dot'), line = host.querySelector('.wma-inspect');
+    var date = host.querySelector('.wma-date span'), figures = host.querySelectorAll('b');
+    var formatter = new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+    function inspect(next) {
+      index = Math.min(final, Math.max(0, next));
+      var point = pts[index], label = formatter.format(new Date(point.date));
+      var xPos = x(point.date);
+      marker.setAttribute('cx',xPos);
+      marker.setAttribute('cy',y(point.price));
+      line.setAttribute('x1',xPos);
+      line.setAttribute('x2',xPos);
+      date.textContent = label;
+      figures[0].textContent = usd(point.price);
+      figures[1].textContent = usd(point.ma);
+      cursor.setAttribute('aria-valuenow',index);
+      cursor.setAttribute('aria-valuetext',label+', Bitcoin price '+usd(point.price)+', 200-week average '+usd(point.ma));
+    }
+    function pointAt(event) {
+      var rect = cursor.getBoundingClientRect();
+      var position = (event.clientX - rect.left) * w / rect.width;
+      var time = t0 + (position-left)/(w-left-right)*(t1-t0);
+      var i = pts.findIndex(function(point) { return point.date >= time; });
+      if (i === -1) i = final;
+      else if (i > 0 && time-pts[i-1].date < pts[i].date-time) i--;
+      inspect(i);
+    }
+    cursor.addEventListener('pointerdown',pointAt);
+    cursor.addEventListener('pointermove',pointAt);
+    cursor.addEventListener('pointerleave',function(e) {
+      if (e.pointerType === 'mouse' && document.activeElement !== cursor) inspect(final);
+    });
+    cursor.addEventListener('keydown',function(e) {
+      var keys = {ArrowLeft:index-1,ArrowRight:index+1,ArrowDown:index-1,ArrowUp:index+1,
+                  PageDown:index-13,PageUp:index+13,Home:0,End:final};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();
+      inspect(keys[e.key]);
+    });
+    inspect(index);
+    if (focused) cursor.focus({preventScroll:true});
   }
   function paint(data, live) {
     var s = WMA.build(data, live), c = s && s.current;
@@ -60,6 +121,7 @@
     document.getElementById('wma-when-mult').textContent = c.mult.toFixed(2) + '×';
     document.getElementById('wma-when-relative').textContent = relative(c.pct);
     document.getElementById('wma-when-zone').textContent = c.zone.name + ' · ' + rangeText(c.zone);
+    document.getElementById('price-label').textContent = live ? 'Live price' : 'Saved price';
     document.getElementById('wma-when-price').textContent = usd(c.price);
     document.getElementById('wma-when-ma').textContent = usd(c.ma);
     document.getElementById('wma-when-asof').textContent = asofText(data, live);

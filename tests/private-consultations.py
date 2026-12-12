@@ -83,7 +83,19 @@ assert '/assets/site-analytics.js' in text
 for tool in ('paycheck-decoder', 'explain-my-401k', 'bitcoin-tax-lot-cleanup', 'bitcoin-household-plan'):
     name = 'tools/' + tool + '/index.html'
     current = (ROOT / name).read_bytes()
-    assert current == subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT), name
+    expected = subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT)
+    if tool == 'bitcoin-household-plan':
+        # The preview adds exactly one static invitation after the print offer.
+        before_print = b'    <p class="small">In the print window'
+        invitation = '''    <aside class="family-help"><h3>Want to walk through this together?</h3>
+      <p>Bring your partner or family to a 90-minute private session with Frank. Discuss household roles and questions without sharing your binder, keys or account details.</p>
+      <a href="/programs.html#couples-families" rel="noopener noreferrer" target="_blank">Explore the $199 household session ↗</a>
+      <p class="small">Opens in a new tab so your plan stays here. No purchase required to inquire.</p>
+    </aside>
+'''.encode()
+        assert expected.count(before_print) == 1
+        expected = expected.replace(before_print, invitation + before_print)
+    assert current == expected, name
     assert b'site-analytics.js' not in current and b'googletagmanager' not in current, name
 # Business email context must be meaningful without interpreting legacy route names.
 for file,title,duration,price,unit in (
@@ -104,4 +116,4 @@ for file,title,duration,price,unit in (
     else:
         assert fields['subject']=='PYMTW consultation / program request'
         assert any(t=='select' and a.get('name')=='interest' for t,a in form_page.nodes)
-print('PASS: 3 consultation offers, preserved form configuration and legacy anchors, valid local links, inquiry-first CTAs, 3 approved Stripe links, 4 private tools unchanged and analytics-free.')
+print('PASS: 3 consultation offers, preserved form configuration and legacy anchors, valid local links, inquiry-first CTAs, 3 approved Stripe links, 4 private tools analytics-free with only the reviewed household invitation added.')

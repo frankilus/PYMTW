@@ -25,6 +25,6 @@ assert.deepEqual(errors,[]);
 // sitemap and llms.txt are served
 assert.ok((await (await p.request.get(base+'/tools/sitemap.xml')).text()).includes('https://pymtw.com/tools/guides/old-401k/'));assert.ok((await (await p.request.get(base+'/tools/llms.txt')).text()).includes('https://pymtw.com/tools/guides/old-401k/'));
 // search finds the guide on the tools home
-await p.goto(base+'/tools/');await p.locator('#finder-input').fill('401k rollover');await p.locator('#finder-form button[type=submit], #finder-form button').first().click();assert.match(await p.locator('#finder-results').innerText(),/old 401\(k\)/i);
+await p.goto(base+'/tools/');await p.locator('#directory-search-input').fill('401k rollover');await p.locator('#directory-search button[type=submit]').first().click();assert.match(await p.locator('#tools-grid').innerText(),/old 401\(k\)/i);
 console.log('PASS old-401k browser at 320/390/1280: 200 + title, no overflow, >=12px text, tap targets, $31,500 default math, Rule of 55, inputs, schema, only beehiiv/analytics requests, sitemap/llms served, tools search.');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

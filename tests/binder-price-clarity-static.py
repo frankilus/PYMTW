@@ -25,7 +25,7 @@ assert 'href="/tools/bitcoin-household-plan/">Bitcoin household plan</a>' in vis
 assert "connect-src 'none'" in s and 'data-binder-placement' not in s and not re.search(r'goatcounter|site-analytics|tools\.js',s)
 h=(R/'tools/index.html').read_text(); js=(R/'tools/v7/home.js').read_text()
 assert h.count('data-binder-placement=')==1
-assert '<a class="plan-feature-link" href="/tools/bitcoin-household-plan/" data-binder-placement="tools-home-feature">' in h
+assert '<a class="plan-link plan-feature-link" href="/tools/bitcoin-household-plan/" data-binder-placement="tools-home-feature">' in h
 assert 'v7/home.js?v='+hashlib.sha256(js.encode()).hexdigest()[:12] in h,'home.js cache-buster matches content'
 assert 'one-time $29' in h and 'buy.stripe.com' not in h
 for t in ["a[data-binder-placement]","navigator.doNotTrack==='1'","window.doNotTrack==='1'","navigator.globalPrivacyControl","typeof window.goatcounter?.count==='function'","/binder-click'","event:true","referrer:''"]:
