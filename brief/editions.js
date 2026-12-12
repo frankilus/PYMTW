@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-12": {
+    "Morning": [
+      {
+        "id": "health-deadline",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Tuesday is the cutoff for January 1 coverage on HealthCare.gov",
+        "summary": "If you use HealthCare.gov, December 15 is the last day to enroll in or change a 2027 plan for a January 1 start. You also need to pay your first premium.",
+        "takeaway": "Before you renew this weekend, check whether your doctor and prescriptions are covered. If you use a state exchange, check its own deadline.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+        "thread": "marketplace-2027"
+      },
+      {
+        "id": "wallet-messages",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Could your next Bitcoin wallet work with the device you already own?",
+        "summary": "A draft proposal highlighted Friday would give wallet apps and hardware signing devices a common way to exchange messages, including requests to verify an address or sign a payment.",
+        "takeaway": "A shared format could make switching apps easier. It’s still a proposal. Before buying a device, check that the maker lists support for the app and features you use.",
+        "source": "Bitcoin developers",
+        "url": "https://github.com/bitcoin/bips/pull/2353",
+        "thread": "signing-messages",
+        "extraSource": "Bitcoin Optech",
+        "extraUrl": "https://bitcoinops.org/en/newsletters/2026/12/11/"
+      },
+      {
+        "id": "ira-calendar",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Turning 73 this year? One delay could put two IRA withdrawals in 2027",
+        "summary": "If you turned 73 in 2026, you generally have until April 1, 2027 to take your first required withdrawal from your own traditional IRA. The next one is due by December 31, 2027.",
+        "takeaway": "Before December ends, compare taking the first withdrawal this year with waiting. If you wait, the taxable portions of both withdrawals could land on the same tax return.",
+        "source": "Internal Revenue Service",
+        "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+        "thread": "ira-rmd-2026"
+      }
+    ]
+  },
   "2026-12-11": {
     "Morning": [
       {
