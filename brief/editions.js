@@ -39,6 +39,44 @@ const briefHistory = {
         "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
         "thread": "ira-rmd-2026"
       }
+    ],
+    "Closing": [
+      {
+        "id": "confirm-premium",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Picked a health plan? Check who got your first payment",
+        "summary": "Choosing a plan on HealthCare.gov and paying for it are separate steps. Coverage won’t start until you pay the first premium directly to the insurer.",
+        "takeaway": "Check the insurer’s payment deadline. If you’re unsure whether the payment went through, call the insurer to confirm before paying again.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/apply-and-enroll/complete-your-enrollment/",
+        "thread": "marketplace-2027"
+      },
+      {
+        "id": "passport-rules",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Passport Core can now show who can spend your bitcoin and when",
+        "summary": "Foundation’s December 1 update lets Passport Core owners review spending rules in plain language on the device for supported wallets, including Liana.",
+        "takeaway": "If your family has a backup way to access bitcoin, compare the keys and waiting period shown on the device with your written plan. The update alone doesn’t set up that access.",
+        "source": "Foundation",
+        "url": "https://github.com/Foundation-Devices/passport2/releases/tag/v2.4.0",
+        "thread": "passport-miniscript"
+      },
+      {
+        "id": "short-session",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Christmas Eve cuts the NYSE trading day short",
+        "summary": "The New York Stock Exchange is closed today, Saturday. Looking ahead, regular stock trading ends at 1 p.m. Eastern on Thursday, December 24. The exchange is closed on Christmas Day.",
+        "takeaway": "Need cash for a holiday expense? Ask your broker when sale proceeds would reach your bank. Selling shares and having cash available to spend are separate steps.",
+        "source": "NYSE",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "thread": "nyse-holiday-2026"
+      }
     ]
   },
   "2026-12-11": {
