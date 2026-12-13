@@ -173,3 +173,5 @@ a.life-guide-choice:after{content:"→";font-size:22px;margin-left:auto}
  #tool-list-title{font-size:26px}
 }
 @media(max-width:370px){#topic-picker{font-size:21px}}
+.shortcuts{flex-wrap:wrap;row-gap:0}
+@media(max-width:600px){.shortcuts a[href="/tools/money-reset/"]{order:3;flex-basis:100%}.shortcuts a[href="/tools/money-reset/"]:before{display:none}}

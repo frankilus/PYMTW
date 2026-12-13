@@ -1,0 +1,55 @@
+@font-face{font-family:Reset;src:url(/assets/fonts/fraunces-normal.woff2)}
+@font-face{font-family:Reset;src:url(/assets/fonts/fraunces-italic.woff2);font-style:italic}
+@font-face{font-family:Journey;src:url(/assets/fonts/dm-sans-latin.woff2)}
+#main{--green:#143e32;--gold:#90531d;background:#fbf9f3;color:var(--green);font:16px/1.5 Journey,sans-serif;padding-bottom:70px}
+.journey{padding:58px 6% 110px;background:linear-gradient(90deg,#fbf4e8 5%,rgba(251,244,232,.96) 34%,transparent 73%),url(/assets/home/horizon.webp) right 58%/78% auto no-repeat,#fbf4e8}
+.label,#status{font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+#main h1,#main h2{font:400 clamp(44px,5.2vw,84px)/1.05 Reset,Georgia,serif;letter-spacing:-.045em;margin:12px 0;color:inherit}
+#main h2{font-size:clamp(32px,3.4vw,50px)}
+.journey p{max-width:min(44vw,500px);font-size:18px;margin:0}
+.week{width:min(1120px,92%);margin:-59px auto 0;position:relative}
+.row,#days,#task,.actions,.options,.options label{display:flex;align-items:center;gap:18px}
+.row{background:white;padding:24px 4% 15px;border-radius:22px 22px 0 0}
+progress{flex:1;width:0;height:7px;accent-color:#246854;background:#edece5;border-radius:9px;border:none;overflow:hidden}
+progress::-webkit-progress-bar{background:#edece5}
+progress::-webkit-progress-value{background:#246854}
+#main button,.actions a,#print{cursor:pointer;color:inherit;background:none;font:700 15px/1.3 Journey,sans-serif;border:none;padding:0;min-height:44px}
+#main button:hover,.actions a:hover{text-decoration:underline;text-underline-offset:4px}
+#main :focus-visible{outline:3px solid #b67730;outline-offset:3px}
+#days{background:#fff;gap:0;align-items:stretch;padding:0 3%;scroll-margin-top:92px}
+#days button{flex:1;padding:12px 4px 18px;border-bottom:3px solid transparent;font-size:13px}
+#days span{display:block;font-size:16px;width:32px;line-height:32px;border-radius:50%;margin:0 auto 8px;background:#edf2ea}
+#days [aria-current]{border-color:#ae6929;color:var(--gold)}
+#days [aria-current] span{background:var(--green);color:white}
+#task{background:#fff;border-top:1px solid #e8e8dd;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 22px 48px #1736280a;align-items:stretch;gap:0}
+#task:focus{outline:none}
+.copy,.award{padding:clamp(24px,4vw,52px);flex:1}
+#task img{width:34%;object-fit:cover;min-height:100%}
+#task p{margin:14px 0}
+#task .action{padding-left:16px;border-left:2px solid #d8b47d}
+.actions,.options{flex-wrap:wrap}
+.actions{margin-top:24px}
+.actions a,#main #print{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:15px 21px;border-radius:32px}
+.options{justify-content:space-between;margin-top:16px}
+.options label{gap:9px;cursor:pointer}
+.options input{accent-color:var(--green);width:18px;height:18px}
+.week details,.options,.fine,#notice{font-size:14px}
+.week summary{cursor:pointer;font-weight:bold}
+.award li{margin:10px 0}
+.award a{display:inline-block;margin:14px;color:inherit}
+@media(max-width:850px){
+ #days button{font-size:0;padding:7px 0 4px}
+ #task img{display:none}
+ .journey{padding:40px 6% 165px;background:linear-gradient(#fbf4e8 51%,rgba(251,244,232,.84) 60%,transparent 76%),url(/assets/home/horizon-small.webp) center bottom/cover,#fbf4e8}
+ .journey p{font-size:16px;max-width:480px}
+ .week{margin-top:-35px}
+ .options{gap:6px 20px}
+ #days span{width:29px;line-height:29px}
+ .actions{gap:6px 14px}
+}
+@media print{
+ body>*:not(main),.journey,.row,#days,.options,.week details,.award a,#main #print,#notice{display:none!important}
+ .week,#main,#task,.award{width:100%;margin:0;padding:0;box-shadow:none;background:white}
+ .award{padding:30px;border:2px solid #ac8147}
+ .award:before{content:'PYMTW  /  Put Your Money to Work';display:block;margin-bottom:36px;font:24px Reset,serif}
+}

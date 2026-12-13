@@ -6,7 +6,7 @@
  const shop='https://pymtw-household.vercel.app';
  const site=location.origin;
  if(store?site!==shop:!['https://pymtw.com','https://www.pymtw.com'].includes(site))return;
- const via=store&&/^#via-(home|directory|runway|drawdown|drawdown-guide)(-video)?(-sample)?$/.exec(location.hash);
+ const via=store&&/^#via-(home|directory|runway|drawdown|drawdown-guide|reset)(-video)?(-sample)?$/.exec(location.hash);
  if(via){
   history.replaceState(null,'',location.pathname+(via[3]?'#sample':''));
   if(via[3])requestAnimationFrame(()=>document.getElementById('sample')?.scrollIntoView());
@@ -27,10 +27,33 @@
  const ref=via?.[1]||'direct';
  const stamp=()=>expires>Date.now()?'-video':'';
  const samples=store?Array.from(document.querySelectorAll('a[href^="/tools/"][href$="/#sample"]')).filter(a=>/^\/tools\/(family-binder|bitcoin-household-plan)\/$/.test(a.pathname)):[];
- if(store)window.pymtwReport=()=>skip()?undefined:ref+stamp();
+ if(store){
+  let last='',active='',visible=false;
+  const record=stage=>{
+   if(skip()||!active||document.visibilityState!=='visible')return;
+   last=active;
+   send(active,'view');
+   if(stage)send(active,stage);
+  };
+  const book=document.querySelector('.r-book');
+  if(book&&window.IntersectionObserver){
+   new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.5;
+    if(visible)record();
+   },{threshold:[0,.5]}).observe(book);
+   document.addEventListener('visibilitychange',()=>{if(visible)record()});
+  }
+  document.addEventListener('pymtw-sample',({detail:{mode,turned,end}})=>{
+   if(!['family','bitcoin','bundle'].includes(mode))return;
+   active='sample-'+mode;
+   if(turned||visible)record(turned?'turn':null);
+   if(turned&&end)record('last');
+  });
+  window.pymtwReport=()=>skip()?undefined:ref+stamp()+(last?'|'+last:'');
+ }
  const links=new Map();
  const tag=()=>{
-  for(const [a,src] of links)if(a.isConnected)a.hash='via-'+src+stamp();
+  for(const [a,src] of links)if(a.isConnected)a.hash='via-'+src+stamp()+(a.classList.contains('sample')||src==='reset'?'-sample':'');
   if(via)for(const a of samples)a.hash='via-'+ref+stamp()+'-sample';
  };
  tag();
@@ -54,8 +77,9 @@
   for(const event of ['timeupdate','ended','pause'])document.addEventListener(event,progress,true);
  }
  const targets={
-  home:[['.plans .plan-link','home']],
-  'intro-tools':[['.plans .plan-link','directory']],
+  reset:[['#task a','reset']],
+  home:[['.plans .plan-link,.plans .sample','home']],
+  'intro-tools':[['.plans .plan-link,.plans .sample','directory']],
   'emergency-fund-runway':[['.results .next a','runway']],
   'bitcoin-retirement-drawdown':[['.results .next a','drawdown'],['a[data-binder-placement="drawdown-results"]','drawdown-guide']]
  }[film];

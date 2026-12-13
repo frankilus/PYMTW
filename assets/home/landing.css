@@ -267,3 +267,7 @@ html:has(#money-dialog[open]){overflow:hidden}
   .landing .button:hover{transform:translateY(-2px)}
  }
 }
+
+.binder-samples{display:flex;gap:0 1.5em;flex-wrap:wrap}
+.intro .reset-link{margin-inline-start:1.45em}
+@media(max-width:680px){.intro .reset-link{margin:0;display:flex;width:fit-content}}
