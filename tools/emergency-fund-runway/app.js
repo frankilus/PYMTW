@@ -7,7 +7,8 @@ PT.wizard(PT.$('#wiz'), function (v) {
     sentence: done ? 'You’ve reached your ' + t + '-month target of ' + PT.money(r.target) + '. Nice work.' : 'Your ' + t + '-month target is ' + PT.money(r.target) + '. You’re ' + PT.money(r.gap) + ' short' + (isFinite(r.monthsToGoal) ? ', and saving ' + PT.money(v.save) + ' a month gets you there by <b>' + PT.monthName(PT.addMonths(now, r.monthsToGoal), true) + '</b>.' : '. Even a small monthly amount will start closing the gap.'),
     stats: [['Target', PT.money(r.target)], ['Gap', PT.money(r.gap)], ['Time to goal', done ? 'Done' : PT.duration(r.monthsToGoal)]],
     chart: true,
-    next: done ? 'Keep it in a high-yield savings account, and send new savings toward investing or debt.' : 'Set up an automatic transfer of ' + PT.money(v.save) + ' to a separate high-yield savings account on payday.'
+    next: done ? 'Could someone you trust find the records for your household bills?' : 'Which recurring costs could you put toward your savings goal?',
+    nextLink: done ? ['Explore the Family Binder →', '../family-binder/'] : ['Review my subscriptions →', '../subscription-leak-finder/']
   });
   var n = Math.min(isFinite(r.monthsToGoal) ? r.monthsToGoal : 24, 120), pts = [];
   for (var m = 0; m <= Math.max(n, 6); m++) pts.push([m, Math.min(r.target, v.cash + v.save * m)]);

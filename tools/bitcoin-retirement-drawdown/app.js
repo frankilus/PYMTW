@@ -55,7 +55,7 @@ function render(v) {
     stats: [['Year-one sale at that level if bitcoin crashes', first.sold > 0 ? btc(first.sold) : 'None'], ['Your plan lasts in', lasting + ' of 5 scenarios'], ['RMDs start', 'Age ' + o.rmdStart]],
     chart: true,
     extra: '<div class="dd-scen" id="dd-scen">' + cards + '</div>' + zero + summary + pick,
-    next: 'Turn this into your written plan: how much you’ll sell, when and from where, plus what your family should do.',
+    next: 'If someone else had to follow your plan, where would they start?',
     nextLink: ['Turn this into your written plan →', '../bitcoin-household-plan/']
   });
   PT.lineChart(PT.$('#chart'), { title: 'Total savings by scenario, in today’s dollars',

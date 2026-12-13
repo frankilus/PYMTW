@@ -16,8 +16,8 @@ PT.wizard(form, function (v) {
       '<li><b>Read your severance agreement before signing.</b> Check the payment timing, any release of claims, non-compete terms, and the deadline. Ask HR about unused PTO and your final paycheck.</li>' +
       '<li><b>Trim the budget for now.</b> Pause subscriptions and extras. <a style="color:var(--accent);font-weight:600" href="../subscription-leak-finder/">Find recurring charges →</a></li>' +
       '<li><b>Call lenders before you miss a payment.</b> Many offer hardship programs. For federal student loans, ask about income-driven repayment.</li></ul><p class="hint" style="margin-top:12px">General education only. Rules vary by state, plan and employer. Check with your plan administrator, state agency or a professional.</p></div>',
-    next: inf ? 'Use this breathing room to build your emergency fund before your next role starts.' : 'File your unemployment claim today. Then compare COBRA with a Marketplace plan before the election deadline.',
-    nextLink: ['Emergency fund tool', '../emergency-fund-runway/']
+    next: inf ? 'How much could you set aside for unexpected bills?' : 'Which deadlines come first after a job loss?',
+    nextLink: inf ? ['Check my emergency fund →', '../emergency-fund-runway/'] : ['Open the job loss checklist →', '../guides/lost-my-job/checklist/']
   });
   var pts = r.points.map(function (p) { return [p[0], Math.max(0, p[1])]; });
   PT.lineChart(PT.$('#chart'), { title: 'Cash over time', series: [{ name: 'Cash remaining', color: '#0a7c55', points: pts, area: true }].concat(isFinite(cut.months) && cut.months < 120 ? [{ name: 'If you cut spending 15%', color: '#8a8a92', points: cut.points.map(function (p) { return [p[0], Math.max(0, p[1])]; }), dash: true, width: 2 }] : []),

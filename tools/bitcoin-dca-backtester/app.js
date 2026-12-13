@@ -15,8 +15,8 @@ PT.wizard(form, function (v) {
     stats: [['Bitcoin bought', b.units.toFixed(4) + ' BTC'], ['Average cost', PT.money(b.avgCost)], ['Lump sum on day one', PT.money(b.lumpValue)]],
     chart: true,
     extra: '<div class="card"><h3>The honest part</h3><p class="hint" style="margin:0">Bitcoin has had several drawdowns of more than 70%. DCA spreads out your timing risk but doesn’t remove price risk. A backtest shows what happened, not what will happen.</p></div>',
-    next: 'If you want to start a DCA plan, pick an amount you could keep buying through a 70% drop, and learn self-custody before your balance gets big.',
-    nextLink: ['PYMTW Bitcoin guides', 'https://pymtw.com/start-here.html']
+    next: 'What would a sharp price drop mean for your household?',
+    nextLink: ['Explore Bitcoin risk →', '/bitcoin/#evaluate']
   });
   var series = [{ name: 'Bitcoin DCA value', color: '#0a7c55', points: b.points.map(function (p, i) { return [i, p[2]]; }), area: true }, { name: 'Total invested', color: '#c3c3ca', points: b.points.map(function (p, i) { return [i, p[1]]; }), width: 2, dash: true }];
   if (x) series.splice(1, 0, { name: 'S&P 500 DCA value', color: '#3a3a3f', points: x.points.map(function (p, i) { return [i, p[2]]; }), width: 2 });
