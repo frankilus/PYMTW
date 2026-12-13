@@ -1,5 +1,5 @@
 from pathlib import Path
-import re,json,html,subprocess
+import re,json,html,subprocess,hashlib
 from urllib.parse import urlsplit,parse_qs
 R=Path(__file__).resolve().parents[1]
 import sys;sys.path.insert(0,str(Path(__file__).resolve().parent));from guard_baseline import SHIPPED,matches,reviewed,either
@@ -29,12 +29,14 @@ for slug in slugs:
  s=(R/f'tools/guides/{slug}/index.html').read_text();title=clean(re.search('<title>(.*?)</title>',s)[1]);desc=html.unescape(re.search('<meta name="description" content="(.*?)">',s)[1]);url='https://pymtw.com/tools/guides/'+slug+'/'
  assert len(title)<60 and len(desc)<155,(slug,len(title),len(desc))
  assert re.findall(r'<link rel="canonical" href="([^"]+)"',s)==[url]
- for key,v in [('og:title',title),('twitter:title',title),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image',f'https://pymtw.com/assets/og/scenes/tools-guides-{slug}.jpg'),('twitter:image',f'https://pymtw.com/assets/og/scenes/tools-guides-{slug}.jpg')]:assert html.unescape(re.search(r'<meta (?:property|name)="'+key+r'" content="([^"]+)"',s)[1])==v
+ image_path=f'assets/og/scenes/tools-guides-{slug}.jpg'
+ version='?v='+hashlib.sha256((R/image_path).read_bytes()).hexdigest()[:10]
+ for key,v in [('og:title',title),('twitter:title',title),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image','https://pymtw.com/'+image_path+version),('twitter:image','https://pymtw.com/'+image_path+version)]:assert html.unescape(re.search(r'<meta (?:property|name)="'+key+r'" content="([^"]+)"',s)[1])==v
  graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)[1])['@graph'];assert [x['@type'] for x in graph]==['BreadcrumbList','Article','FAQPage'];assert graph[1]['description']==desc
  share=html.unescape(re.search(r'href="(https://x.com/intent/post[^"]+)"',s)[1])
  params=parse_qs(urlsplit(share).query)
  assert params['text']==[graph[1]['headline']] and 'owning a car' not in params['text'][0]
- assert params['url']==[url]
+ assert params['url']==[url+version]
  # Exact allowed changes protect every figure, source, SEO tag, FAQ and calculator.
  before=subprocess.check_output(['git','show',base+':tools/guides/'+slug+'/index.html'],cwd=R,text=True)
  assert s==before or matches(f'tools/guides/{slug}/index.html',before),slug+' content change outside approved scope'

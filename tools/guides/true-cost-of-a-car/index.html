@@ -12,7 +12,7 @@
 <meta property="og:title" content="True Cost of Owning a Car in 2026: Calculator &amp; Breakdown">
 <meta property="og:description" content="AAA puts the average cost to own a new car at $12,863 a year. See where the money goes, run your own 5-year cost, and know what to ask before you sign.">
 <meta property="og:url" content="https://pymtw.com/tools/guides/true-cost-of-a-car/">
-<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-true-cost-of-a-car.jpg">
+<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-true-cost-of-a-car.jpg?v=469f2a9568">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PYMTW — The cost of owning a car · a suspension bridge at sunrise">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="True Cost of Owning a Car in 2026: Calculator &amp; Breakdown">
 <meta name="twitter:description" content="AAA puts the average cost to own a new car at $12,863 a year. See where the money goes, run your own 5-year cost, and know what to ask before you sign.">
-<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-true-cost-of-a-car.jpg">
+<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-true-cost-of-a-car.jpg?v=469f2a9568">
 <meta name="twitter:image:alt" content="PYMTW — The cost of owning a car · a suspension bridge at sunrise">
 <!-- /seo:head -->
 <meta name="theme-color" content="#fffbf6">
@@ -354,7 +354,7 @@ table.tiers td:nth-child(n+2),table.tiers th:nth-child(n+2){text-align:right}
       <a class="toolcard" href="../../emergency-fund-runway/"><div><small>Full tool · 30 sec</small><b>Keep a cushion for repairs: check your emergency fund</b></div><span class="go">Open →</span></a>
       <a class="toolcard" href="checklist/"><div><small>Next step · free printable</small><b>Get the printable checklist: 42 items, budget to signing</b></div><span class="go">Open →</span></a>
     </div></div>
-    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=The%20true%20cost%20of%20owning%20a%20car%3A%20it%E2%80%99s%20more%20than%20the%20payment&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Ftrue-cost-of-a-car%2F">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
+    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=The%20true%20cost%20of%20owning%20a%20car%3A%20it%E2%80%99s%20more%20than%20the%20payment&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Ftrue-cost-of-a-car%2F%3Fv%3D469f2a9568">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
   </section>
 
   <section class="sources">
@@ -467,7 +467,7 @@ table.tiers td:nth-child(n+2),table.tiers th:nth-child(n+2){text-align:right}
   PT.$$('#car-calc input[name="mode"]').forEach(function (el) { el.addEventListener('change', function () { preset(el.value); }); });
   PT.$$('#car-calc input:not([name="mode"]), #car-calc select').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
   run();
-  var url = 'https://pymtw.com/tools/guides/true-cost-of-a-car/', msgEl = $id('sh-msg'), nb = $id('sh-native');
+  var url = new URL(document.getElementById('sh-x').href).searchParams.get('url'), msgEl = $id('sh-msg'), nb = $id('sh-native');
   if (!navigator.share) nb.hidden = true;
   nb.onclick = function () { navigator.share({ title: document.title, url: url }).catch(function () {}); };
   $id('sh-copy').onclick = function () {

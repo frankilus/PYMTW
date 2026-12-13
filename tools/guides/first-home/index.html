@@ -12,7 +12,7 @@
 <meta property="og:title" content="First-Time Home Buyer Checklist: Costs, PMI &amp; Pre-Approval">
 <meta property="og:description" content="A step-by-step first-time buyer checklist: upfront cash, affordability, rates and credit, PMI, pre-approval, inspections, escrow and year-one costs.">
 <meta property="og:url" content="https://pymtw.com/tools/guides/first-home/">
-<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-first-home.jpg">
+<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-first-home.jpg?v=0d7f79edeb">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PYMTW — Buying your first home · a cottage in the hills">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="First-Time Home Buyer Checklist: Costs, PMI &amp; Pre-Approval">
 <meta name="twitter:description" content="A step-by-step first-time buyer checklist: upfront cash, affordability, rates and credit, PMI, pre-approval, inspections, escrow and year-one costs.">
-<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-first-home.jpg">
+<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-first-home.jpg?v=0d7f79edeb">
 <meta name="twitter:image:alt" content="PYMTW — Buying your first home · a cottage in the hills">
 <!-- /seo:head -->
 <meta name="theme-color" content="#fffbf6">
@@ -364,7 +364,7 @@
       <p class="src">Source: <a href="https://yourhome.fanniemae.com/buy/how-you-can-prepare-costs-homeownership" target="_blank" rel="noopener">Fannie Mae: Costs of homeownership</a></p>
     </div></div>
     <a class="toolcard" href="checklist/"><div><small>Next step · free printable</small><b>Get the printable checklist: tick off all six phases, from credit to keys</b></div><span class="go">Open →</span></a>
-    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Buying%20your%20first%20home%3A%20the%20checklist%20nobody%20hands%20you&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Ffirst-home%2F">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
+    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Buying%20your%20first%20home%3A%20the%20checklist%20nobody%20hands%20you&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Ffirst-home%2F%3Fv%3D0d7f79edeb">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
   </section>
 
   <section class="sources">
@@ -437,7 +437,7 @@
   ['c-price', 'c-dp', 'c-move', 'c-exp'].forEach(function (id) { document.getElementById(id).addEventListener('input', cash); });
   ['r-loan', 'r-a', 'r-b'].forEach(function (id) { document.getElementById(id).addEventListener('input', rate); });
   cash(); rate();
-  var url = 'https://pymtw.com/tools/guides/first-home/', msg = document.getElementById('sh-msg'), nb = document.getElementById('sh-native');
+  var url = new URL(document.getElementById('sh-x').href).searchParams.get('url'), msg = document.getElementById('sh-msg'), nb = document.getElementById('sh-native');
   if (!navigator.share) nb.hidden = true;
   nb.onclick = function () { navigator.share({ title: document.title, url: url }).catch(function () {}); };
   document.getElementById('sh-copy').onclick = function () {

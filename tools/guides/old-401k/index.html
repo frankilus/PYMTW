@@ -12,7 +12,7 @@
 <meta property="og:title" content="Old 401(k) Rollover After Leaving a Job: Options &amp; Rules">
 <meta property="og:description" content="Leaving a job? Compare 4 options for your old 401(k): stay put, new plan, IRA or Roth IRA, or cash out. See what cashing out really costs.">
 <meta property="og:url" content="https://pymtw.com/tools/guides/old-401k/">
-<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-old-401k.jpg">
+<meta property="og:image" content="https://pymtw.com/assets/og/scenes/tools-guides-old-401k.jpg?v=cefb97b792">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PYMTW — Your old 401(k) after a job change · a sailboat on a mountain lake">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Old 401(k) Rollover After Leaving a Job: Options &amp; Rules">
 <meta name="twitter:description" content="Leaving a job? Compare 4 options for your old 401(k): stay put, new plan, IRA or Roth IRA, or cash out. See what cashing out really costs.">
-<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-old-401k.jpg">
+<meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/tools-guides-old-401k.jpg?v=cefb97b792">
 <meta name="twitter:image:alt" content="PYMTW — Your old 401(k) after a job change · a sailboat on a mountain lake">
 <!-- /seo:head -->
 <meta name="theme-color" content="#fffbf6">
@@ -462,7 +462,7 @@ table.tiers tr.total td{font-weight:700;color:var(--ink);border-bottom:0}
       <a class="toolcard" href="checklist/"><div><small>Next step · free printable</small><b>Get the printable checklist: 41 items, decision to tax forms</b></div><span class="go">Open →</span></a>
       <a class="toolcard light" href="../lost-my-job/"><div><small>Guide · 5 min read</small><b>Just lost your job? The first 72 hours, 30 days and 90 days</b></div><span class="go">Open →</span></a>
     </div></div>
-    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Leaving%20a%20job%3A%20what%20to%20do%20with%20your%20old%20401(k)&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Fold-401k%2F">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
+    <div class="sharebar"><button type="button" class="btn accent" id="sh-native">↗ Share this guide</button><button type="button" class="btn ghost" id="sh-copy">Copy link</button><a class="btn ghost" id="sh-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Leaving%20a%20job%3A%20what%20to%20do%20with%20your%20old%20401(k)&amp;url=https%3A%2F%2Fpymtw.com%2Ftools%2Fguides%2Fold-401k%2F%3Fv%3Dcefb97b792">Post on X</a><p class="hint" id="sh-msg" aria-live="polite"></p></div>
   </section>
 
   <section class="sources">
@@ -552,7 +552,7 @@ table.tiers tr.total td{font-weight:700;color:var(--ink);border-bottom:0}
   }
   PT.$$('#k401-calc input, #k401-calc select').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
   run();
-  var url = 'https://pymtw.com/tools/guides/old-401k/', msgEl = $id('sh-msg'), nb = $id('sh-native');
+  var url = new URL(document.getElementById('sh-x').href).searchParams.get('url'), msgEl = $id('sh-msg'), nb = $id('sh-native');
   if (!navigator.share) nb.hidden = true;
   nb.onclick = function () { navigator.share({ title: document.title, url: url }).catch(function () {}); };
   $id('sh-copy').onclick = function () {
