@@ -25,7 +25,8 @@ PT.wizard(form, function () {
       '<li><b>Gyms and memberships:</b> some need a written notice or an in-person visit. Ask for a cancellation confirmation number.</li>' +
       '<li><b>Ask for a cheaper plan first.</b> Many services offer an ad-supported or annual plan, or a retention discount.</li>' +
       '<li><b>Still being charged?</b> Your card issuer can help you dispute charges after you’ve cancelled. Some banks can also block a merchant.</li></ul></div>',
-    next: 'Untick the charges you don’t need above, then cancel those this week. Put a reminder on your calendar 3 days before any yearly renewal.'
+    next: 'What could you do with the money you free up each month?',
+    nextLink: ['Explore my money timeline →','../money-timeline/']
   });
   function upd() { var cut = PT.$$('#subtbl input').filter(function (c) { return !c.checked; }).reduce(function (a, c) { return a + subs[c.dataset.i].annual; }, 0); PT.$('#savings').innerHTML = cut ? 'Cancelling the unticked ones saves <b style="color:var(--accent)">' + PT.money(cut) + ' a year</b>.' : 'Untick anything you’d cancel to see your savings.'; }
   PT.$$('#subtbl input').forEach(function (c) { c.onchange = upd; }); upd();

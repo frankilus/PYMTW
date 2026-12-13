@@ -1,0 +1,17 @@
+body a.lesson-open{display:inline-flex;align-items:center;gap:10px;background:#fffaf0;color:#133f33;font:650 15px/1.22 DMNav,Arial,sans-serif;border:1px solid #174a363b;padding:8px 15px 8px 9px;min-height:44px;border-radius:40px;text-decoration:none;margin:14px 0;white-space:nowrap;box-sizing:border-box;max-width:100%}
+body a.lesson-open:before{content:"▶";display:inline-grid;place-content:center;box-sizing:border-box;padding-left:2px;border-radius:50%;width:27px;height:27px;background:#174333;color:white;font:13px Arial}
+body a.lesson-open small{font:500 13px DMNav,Arial,sans-serif;opacity:.75}
+body a.lesson-open:hover{background:#f3e5ce;box-shadow:0 4px 18px #12412912}
+body a.lesson-open:focus-visible{outline:3px solid #c67932;outline-offset:3px}
+body:has(.lesson-player[open]){overflow:hidden}
+dialog.lesson-player{box-sizing:border-box;position:fixed;inset:0;margin:auto;background:#fdf9f0;border:0;color:#133e31;width:min(94vw,530px,calc(75dvh - 45px));max-height:94dvh;max-width:94vw;border-radius:18px;box-shadow:0 12px 45px #10281d42;padding:0;overflow:auto;font:600 14px/1.5 DMNav,Arial,sans-serif;text-align:left}
+dialog.lesson-player::backdrop{background:#06291fe0}
+dialog.lesson-player video{width:100%;display:block;aspect-ratio:4/5;background:#0f372c;height:auto;object-fit:contain}
+.lesson-player .lesson-head,.lesson-player .lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 14px}
+.lesson-player .lesson-head button{border:none;border-radius:32px;padding:0;width:40px;height:40px;cursor:pointer;background:#e9eee7;color:#103b31;font:400 27px Arial}
+.lesson-player .lesson-foot{padding-block:13px;align-items:baseline;flex-wrap:wrap}
+.lesson-player .lesson-foot a,.lesson-player summary{font:600 14px/1.4 DMNav,Arial,sans-serif;text-decoration:underline;color:#144333;cursor:pointer}
+.lesson-player details{border:0;background:none;margin:0;padding:0}
+.lesson-player details p{font:400 16px/1.55 DMNav,Arial,sans-serif;color:#143c2f;margin:12px 0}
+@media(max-height:470px){dialog.lesson-player{width:94vw}dialog.lesson-player video{height:62dvh}}
+@media print{body a.lesson-open,dialog.lesson-player{display:none!important}}

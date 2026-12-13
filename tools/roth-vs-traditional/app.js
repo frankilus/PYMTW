@@ -12,7 +12,8 @@ PT.wizard(PT.$('#wiz'), function (v) {
     stats: [['Roth, after tax', PT.money(roth)], ['Traditional, after tax', PT.money(tradNet)], ['Breakeven retirement rate', PT.pct(now)]],
     chart: true,
     extra: '<div class="card"><h3>Good to know</h3><ul class="checklist"><li><b>Breakeven rule:</b> if you expect a higher tax rate in retirement than ' + PT.pct(now) + ', Roth wins. If you expect a lower one, traditional wins.</li><li><b>Roth flexibility:</b> you can usually withdraw your contributions (not your earnings) at any time, and Roth IRAs have no required minimum distributions.</li><li><b>Employer match:</b> get the full match first, whichever account type you choose.</li><li><b>Not sure?</b> Many people split their contributions to hedge against future tax changes.</li><li>Roth IRA eligibility phases out at higher incomes, and contribution limits change every year. Check the IRS website for this year’s numbers.</li></ul></div>',
-    next: same ? 'Contribute to whichever account your plan makes easiest, and set it up as an automatic payroll or monthly contribution.' : 'Set your next contribution to ' + win + ', starting with any employer match.'
+    next: 'How much could fees change the balance you just compared?',
+    nextLink: ['Compare investment fees →','../fee-x-ray/']
   });
   PT.lineChart(PT.$('#chart'), { series: [{ name: 'Roth (after tax)', color: '#0a7c55', points: [[0, 0]].concat(pts.map(function (p) { return [p[0], p[1]]; })) }, { name: 'Traditional (after tax)', color: '#8a8a92', points: [[0, 0]].concat(pts.map(function (p) { return [p[0], p[2]]; })), dash: true }], xFmt: function (y) { return y ? 'Yr ' + y : 'Now'; } });
 });

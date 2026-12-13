@@ -27,8 +27,8 @@ PT.wizard(form, function (v) {
     extra: '<div class="card"><h3>Your spending, by category (per year)</h3><div id="bars"></div></div><div class="card"><h3>How each card type would do</h3><table class="tbl"><thead><tr><th>Card type</th><th class="n">Fee</th><th class="n">Net / yr</th></tr></thead><tbody>' +
       ranked.map(function (r) { return '<tr><td><b>' + r.c.name + '</b><br><small style="color:var(--ink-3)">' + r.c.blurb + '</small></td><td class="n">' + PT.money(r.c.fee) + '</td><td class="n">' + PT.money(r.s.net) + '</td></tr>'; }).join('') +
       '</tbody></table><p class="hint" style="margin-top:12px">These are generic card types, not specific products. Real cards have caps, sign-up bonuses, point values and approval rules that vary. Compare the current terms on the issuer’s site.</p></div>',
-    next: payFull ? 'Look for a card with this reward structure and no foreign transaction fees if you travel. Check the rewards cap and annual fee before you apply.' : 'Use the debt payoff planner to clear your balance. Then come back and pick a rewards card.',
-    nextLink: payFull ? null : ['Debt payoff planner', '../debt-payoff-planner/']
+    next: payFull ? 'Which recurring charges are hiding in this spending?' : 'How long could it take to pay off the balance?',
+    nextLink: payFull ? ['Review recurring charges →','../subscription-leak-finder/'] : ['Compare payoff plans →','../debt-payoff-planner/']
   });
   PT.barChart(PT.$('#chart'), { title: 'Net rewards per year, after annual fee', items: ranked.map(function (r, i) { return { label: r.c.name, value: r.s.net, color: i ? '#c3c3ca' : '#0a7c55' }; }) });
   PT.barChart(PT.$('#bars'), { items: PT.CATS.map(function (c) { return { label: c.name, value: spend[c.id] }; }).filter(function (x) { return x.value > 0; }).sort(function (a, b) { return b.value - a.value; }) });

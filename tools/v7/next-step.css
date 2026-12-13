@@ -37,3 +37,14 @@
   :is(.results,.pd-summary) .next a{font-size:14px;padding-inline:15px}
 }
 @media print{.pd-summary .next{display:none}}
+
+@media screen{
+.results .next:has(a[href*="home"]){--art:url('/tools/v7/guides/home-small.webp')}
+.results .next:has(a[href*="timeline"]){--art:url('/assets/home/horizon-small.webp')}
+.results .next:has(a[href*="401k"]){--art:url('/tools/v7/guides/career-small.webp')}
+.results .next:has(a[href*="fee-x-ray"]){--art:url('/tools/v7/guides/start-small.webp')}
+.results .next:has(a[href*="debt-payoff"]){--art:url('/tools/v7/guides/getting-started.webp')}
+.results .next:not(:has(a)){padding:26px}
+.results .next:not(:has(a))::before{content:none}
+.results .next:not(:has(a)) p{max-width:100%;font-size:21px;line-height:1.35}
+}

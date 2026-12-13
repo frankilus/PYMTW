@@ -20,7 +20,8 @@ PT.wizard(form, function (v) {
     stats: [['Weighted expense ratio', PT.pct(wer, 2)], ['Advisor fee', PT.pct(v.advisor, 2)], ['Fees this year', PT.money(total * fee)]],
     chart: true,
     extra: '<div class="card"><h3>Your funds, by yearly cost</h3><div id="bars"></div></div>',
-    next: 'Check whether your plan or brokerage offers a low-cost index fund for each of your highest-fee holdings. If you pay an advisor, ask exactly what the fee covers.'
+    next: 'Where do these fees appear on your retirement statement?',
+    nextLink: ['Explore a 401(k) statement →','../explain-my-401k/']
   });
   PT.lineChart(PT.$('#chart'), { series: [{ name: 'With no fees', color: '#8a8a92', points: r.points.map(function (p) { return [p[0], p[1]]; }), dash: true, width: 2 }, { name: 'With your fees', color: '#0a7c55', points: r.points.map(function (p) { return [p[0], p[2]]; }), area: true }], xFmt: function (y) { return y ? 'Yr ' + y : 'Now'; } });
   PT.barChart(PT.$('#bars'), { items: fs.map(function (f) { return { label: f.name + ' · ' + PT.pct(f.er, 2), value: f.bal * f.er }; }).concat(v.advisor ? [{ label: 'Advisor · ' + PT.pct(v.advisor, 2), value: total * v.advisor, color: '#b4541a' }] : []).sort(function (a, b) { return b.value - a.value; }), fmt: function (x) { return PT.money(x) + '/yr'; } });

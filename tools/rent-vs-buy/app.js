@@ -8,7 +8,8 @@ PT.wizard(PT.$('#wiz'), function (v) {
     stats: [['Mortgage (P&I)', PT.money(r.pmt) + '/mo'], ['Cash to close', PT.money(r.down + r.closing)], ['Home value, yr ' + v.years, PT.money(last.home)]],
     chart: true,
     extra: '<div class="card"><h3>True monthly cost of owning, year one</h3><div id="bars"></div><p class="hint" style="margin-top:8px">Principal builds equity, so it isn’t lost money. Interest, tax, insurance, maintenance and PMI are. We don’t include the mortgage interest tax deduction, because most households take the standard deduction.</p></div>',
-    next: r.breakeven && r.breakeven <= v.years ? 'Before you shop, get a preapproval and a real property tax and insurance quote. Then rerun this with those numbers.' : 'Keep renting for now and invest your would-be down payment. Rerun this if you expect to stay longer.'
+    next: r.breakeven && r.breakeven <= v.years ? 'What cash would you need before you get the keys?' : 'Which costs could change the monthly comparison?',
+    nextLink: r.breakeven && r.breakeven <= v.years ? ['Open the home buying checklist →','../guides/first-home/checklist/'] : ['Estimate ownership costs →','../guides/true-cost-of-owning-a-home/']
   });
   PT.lineChart(PT.$('#chart'), { series: [{ name: 'Net worth if you buy', color: '#0a7c55', points: [[0, r.down * 0 + (v.price * (1 - v.sellPct) - (v.price - r.down))]].concat(r.years.map(function (y, i) { return [i + 1, y.buyerNW]; })) }, { name: 'Net worth if you rent and invest', color: '#8a8a92', points: [[0, r.down + r.closing]].concat(r.years.map(function (y, i) { return [i + 1, y.renterNW]; })), dash: true }],
     xFmt: function (y) { return y ? 'Yr ' + y : 'Now'; }, markers: r.breakeven ? [{ x: r.breakeven, y: r.years[r.breakeven - 1].buyerNW, label: 'Breakeven' }] : [] });
