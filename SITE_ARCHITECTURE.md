@@ -90,12 +90,10 @@ The assessment scores answers into these three profiles and routes each to a fre
 - Assessment result → free resource + paid offer matched to profile.
 - Footer links all trust/legal pages site-wide.
 
-## Bitcoin Household Plan: binder paywall (Stripe, ON since 2026-11-04)
+## Household binders
 
-`/tools/bitcoin-household-plan/` is free to build. A one-time $29 Stripe purchase unlocks "Print or save as PDF". Lemon Squeezy rejected the PYMTW store on 2026-10-31, so its checkout and license keys are gone; Frank approved Stripe on 2026-11-04. Every page that describes the plan says the plan is free and the printable binder is $29. The answers file and the calendar reminder stay free. The flag lives in `tools/bitcoin-household-plan/config.js` (`HHP_CONFIG.paywall`), with the Stripe Payment Link URL (`checkoutUrl`).
+The Family Financial Binder ($39) and Bitcoin Household Plan ($29) are one-time purchases. Both together cost $49. A verified individual purchase counts toward the bundle.
 
-- **Stripe (live account "Put Your Money to Work"):** product `prod_VZQcKe29mE74J6` "Bitcoin Household Plan: Binder Export", price `price_1UYHl5RQVuoOLRg85NcBD5gB` ($29.00 USD, one-time), Payment Link `plink_1UYHlARQVuoOLRg8M2JwN1ZO` (https://buy.stripe.com/bJe6oJfJqgLo0wq3U86EU03), quantity fixed at 1, no promotion codes. After payment it redirects to `https://pymtw.com/tools/bitcoin-household-plan/?unlock=1&session_id={CHECKOUT_SESSION_ID}`.
-- **CSP:** unchanged and strict: `connect-src 'none'`, `script-src 'self'`, `frame-src 'none'`, `form-action 'none'`. The Buy button is a plain top-level link to buy.stripe.com that opens a new tab, so no Stripe script, iframe or fetch is needed. The page makes no requests.
-- **Unlocked state (honor system):** when the page loads with `?unlock=1&session_id=cs_...`, `app.js` stores `{v:1, session, at}` in `localStorage["pymtw-hhp-unlock-v1"]` on that device and strips the query. The site is static with no server, so the session id is **not** verified with Stripe; anyone who knows the URL pattern can unlock. Do not describe it as verified. "Remove the unlock from this device" clears it. "Erase everything" keeps it.
-- **Tests:** `tests/bitcoin-household-plan-paywall.cjs` and `tests/bitcoin-household-plan-browser.cjs` assert the flag ships ON with Stripe.
-- **To turn it off:** change `enabled: true,` to `enabled: false,` in `config.js`, update those assertions, and restore the "free" wording.
+The public tools URLs retain their share cards and direct visitors to the separate PYMTW household storefront. The Bitcoin page also lets returning customers download drafts locally and verify previous purchases. It only transfers a purchase reference when the visitor requests verification.
+
+Stripe Checkout, ownership checks, private editor files and print tools run in the separate deployment. Keep private editors and all credentials out of this repository. Review the public prices, sample links, share metadata and legal copy with each pricing change.

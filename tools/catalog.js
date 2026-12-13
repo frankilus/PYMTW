@@ -417,7 +417,7 @@ var PT_CATS = [
     "v7icon": "file",
     "name": "Bitcoin Household Plan",
     "featured": "For Bitcoin-owning households",
-    "desc": "Write down why you hold Bitcoin, where it is and what your family should do, then print one binder. The plan is free; the printable binder is $29. Never asks for secrets.",
+    "desc": "Write down why you hold Bitcoin, where it is and what your family should do, then print one binder. $29 once, including print and PDF export. Never asks for secrets.",
     "time": "20 min",
     "live": true,
     "kw": [
@@ -454,7 +454,7 @@ var PT_CATS = [
  * from the directory, or from the no-JavaScript list in tools/index.html.
  */
 var PT_GUIDES = [
- {"slug":"family-binder","kind":"guide","v7icon":"heart","name":"Family Financial Binder","desc":"Organize bills, benefits and records for someone you trust.","kw":["family binder","family finances","emergency binder","household documents","spouse","executor","insurance"]},
+ {"slug":"family-binder","kind":"guide","v7icon":"heart","name":"Family Financial Binder","desc":"Organize bills, benefits and records for someone you trust. $39 once, including a printable PDF.","kw":["family binder","family finances","emergency binder","household documents","spouse","executor","insurance"]},
  {"slug": "checkup", "kind": "start", "v7icon": "check", "name": "2-minute money checkup", "desc": "Answer a few quick questions and get a short list of what to look at first.", "kw": ["checkup", "check up", "where do i start", "not sure", "beginner", "getting started", "overwhelmed", "financial health", "money health", "quiz", "priorities", "first steps"]},
  {"slug": "guides/lost-my-job", "kind": "guide", "v7icon": "route", "name": "Just lost your job?", "desc": "What to do this week and next month: unemployment, severance, health coverage and your runway.", "kw": ["lost my job", "lost job", "laid off", "layoff", "fired", "unemployed", "unemployment", "severance", "cobra", "health insurance", "job loss", "final paycheck"]},
  {"slug": "guides/lost-my-job/checklist", "kind": "guide", "v7icon": "route", "name": "Printable lost-my-job checklist", "desc": "Four phases from the first 72 hours to day 90: unemployment, severance, health coverage, your 401(k) and the job search. Tick items off, then print.", "kw": ["lost my job checklist", "job loss checklist", "layoff checklist", "laid off checklist", "unemployment checklist", "severance checklist", "printable checklist", "printable", "checklist", "pdf", "cobra deadline", "what to do after a layoff", "90 days"]},

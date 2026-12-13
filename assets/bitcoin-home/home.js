@@ -67,7 +67,7 @@ const paths = {
       ],
       [
         "Bitcoin Household Plan",
-        "Help your family find records and contacts. Free to build, with a one-time $29 fee to print or save a PDF.",
+        "Help your family find records and contacts. $29 once, including print and PDF export.",
         "tools/bitcoin-household-plan/"
       ]
     ]
