@@ -140,13 +140,17 @@ fieldset.step{min-width:0}.row2{grid-template-columns:repeat(2,minmax(0,1fr))}@m
 <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/brand/pymtw-icon.ico?v=20261021" sizes="16x16 32x32 48x48" type="image/x-icon"><link rel="icon" href="/assets/brand/pymtw-icon.svg?v=20261021" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/pymtw-icon-180.png?v=20261021">
 <link rel="stylesheet" href="/assets/brand/site-header.css?v=20261111">
+<link rel="stylesheet" href="/tools/v7/illustrated.css">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo pymtw-brand" href="/" title="PYMTW · Put Your Money To Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"><span class="pymtw-brand-words"><span class="pymtw-brand-name">PYMTW</span><span class="pymtw-brand-tagline">Put Your Money to Work</span></span></a>
-  <div class="nav-links"><a href="../#tools">All tools</a><a href="https://pymtw.com/">pymtw.com ↗</a></div>
+  <div class="nav-links"><a href="../#tools">All money tools</a></div>
 </div></nav>
-<header class="tool-hero"><div class="narrow"><div class="eyebrow">✍️ New · Debt</div><h1>Before you sign, <em>see the real cost.</em></h1><p class="sub">Enter the key terms of a loan, card offer, lease or pay-later plan. We show the true total and flag the things people miss.</p><p class="direct-answer">The true cost of a loan is everything you will pay over its life, including interest and fees, not just the monthly payment. Enter the key terms of a loan, card offer, lease or pay-later plan and this tool shows the total and flags common traps.</p><div class="privacy">Runs entirely in your browser. Nothing is uploaded.</div></div></header>
+<header class="tool-hero"><div class="narrow"><div class="tool-scene scene-bridge">
+  <picture><source media="(max-width: 850px)" srcset="/assets/bitcoin-home/bridge-small.webp"><img src="/assets/bitcoin-home/bridge.webp" alt="" fetchpriority="high"></picture>
+  <div class="scene-copy"><div class="eyebrow">Debt</div><h1>Before you sign, <em>see the real cost.</em></h1><p class="sub">Enter the key terms of a loan, card offer, lease or pay-later plan. We show the true total and flag the things people miss.</p></div>
+</div><details class="tool-explainer"><summary>How it works</summary><p class="direct-answer">The true cost of a loan is everything you will pay over its life, including interest and fees, not just the monthly payment. Enter the key terms of a loan, card offer, lease or pay-later plan and this tool shows the total and flags common traps.</p></details><div class="privacy">Runs entirely in your browser. Nothing is uploaded.</div></div></header>
 <main class="narrow"><form class="wizard" id="wiz" novalidate><div class="progress"><i></i></div>
 <fieldset class="step"><legend>What are you about to sign?</legend><p class="hint">Pick the closest match.</p><div class="dealtypes"><label><input type="radio" name="dtype" value="car" checked><span><i>🚗</i>Car loan</span></label><label><input type="radio" name="dtype" value="personal"><span><i>💵</i>Personal loan</span></label><label><input type="radio" name="dtype" value="card"><span><i>💳</i>Credit card or balance transfer</span></label><label><input type="radio" name="dtype" value="carlease"><span><i>🔑</i>Car lease</span></label><label><input type="radio" name="dtype" value="aptlease"><span><i>🏢</i>Apartment lease</span></label><label><input type="radio" name="dtype" value="bnpl"><span><i>🛍️</i>Buy now, pay later</span></label></div></fieldset>
 <fieldset class="step"><legend>Have the offer text? Paste it here.</legend><p class="hint">Optional. We look for APR, term, amount, fees and promo dates, and you confirm everything on the next step. The text stays on your device.</p>

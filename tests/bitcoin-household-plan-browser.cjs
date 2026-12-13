@@ -99,6 +99,8 @@ for(const f of ['index.html','app.js','binder.js','safety.js','config.js'])asser
  assert.ok(!text.includes('abandon ability')&&!text.includes('xprv9s'),'binder has no secrets');
  // print shows only the binder, with page breaks before each section
  await page.emulateMedia({media:'print'});
+ await page.locator('#binder .binder-art').evaluate(img=>img.decode());
+ if(process.env.BINDER_PROOF)await page.pdf({path:process.env.BINDER_PROOF,format:'Letter'});
  assert.equal(await page.locator('nav').first().isVisible(),false);assert.equal(await page.locator('.flow').isVisible(),false);
  assert.ok(await page.locator('#binder-wrap').isVisible());
  assert.equal(await page.locator('.b-section').first().evaluate(e=>getComputedStyle(e).breakBefore),'page');

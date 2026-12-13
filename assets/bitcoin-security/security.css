@@ -102,3 +102,5 @@ summary::-webkit-details-marker{display:none}.ownership-card summary::marker{con
 @media(max-width:720px){.security-hero .intro br{display:initial}.control-note{display:block}.control-note svg{width:210px;max-width:100%;margin:10px 0}.control-note h2{font-size:29px;margin:8px 0 16px}.control-note .citations{display:inline-flex}}
 /* Keep the rotated disclosure marker from stretching to the summary height. */
 .disclosure{align-self:start;justify-self:end;width:20px;height:24px;line-height:1;text-align:center;transform-origin:center}
+
+@media print{.security-print-art{display:block;width:100%;height:60pt;object-fit:cover;object-position:center 58%;margin-bottom:12pt}}

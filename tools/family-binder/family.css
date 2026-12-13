@@ -95,7 +95,7 @@ h2{font-size:clamp(35px,3.24vw,51px)}
 .spread dt{font-weight:600}
 .spread dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .spread li{margin:8px 0;list-style-type:square}
-.spread>p:first-child{color:var(--rust);font-size:12px;text-transform:uppercase;font-weight:650;letter-spacing:.1em;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.spread>p:first-of-type{color:var(--rust);font-size:12px;text-transform:uppercase;font-weight:650;letter-spacing:.1em;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:26px}
 .spread>p:last-child{color:var(--muted);font-size:14px;margin-top:32px}
 #purchase{background:var(--paper);color:var(--ink);width:min(94%,530px);padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:18px}
 #purchase h2{margin-bottom:18px}
@@ -181,7 +181,7 @@ h2{font-size:clamp(35px,3.24vw,51px)}
  main,#review,#output{display:block;width:auto;max-width:none;margin:0;padding:0}
  .spread{break-before:page;padding:0;border:0;box-shadow:none}
  .spread:first-child{break-before:auto}
- .spread>p:first-child{color:#1f4d3a;letter-spacing:1px;font:bold 9pt Arial,sans-serif;padding-bottom:10pt;margin-bottom:14pt}
+ .spread>p:first-of-type{color:#1f4d3a;letter-spacing:1px;font:bold 9pt Arial,sans-serif;padding-bottom:10pt;margin-bottom:14pt}
  .spread h2{font-size:25pt}
  .spread h3{color:#1f4d3a;margin-top:18pt;font-size:17pt;break-after:avoid}
  .spread dl div{grid-template-columns:36% 1fr;padding-block:7pt}
