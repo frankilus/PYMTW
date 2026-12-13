@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-13": {
+    "Morning": [
+      {
+        "id": "producer-prices",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Tuesday’s price report won’t tell you what groceries cost",
+        "summary": "On December 15, the Bureau of Labor Statistics will release November’s Producer Price Index. It tracks prices producers receive, not what shoppers pay at checkout.",
+        "takeaway": "Before changing your grocery budget, compare the cost of the same basket on two recent receipts. A change in producer prices may never reach your store.",
+        "source": "Bureau of Labor Statistics",
+        "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+        "thread": "ppi-nov-2026",
+        "extraSource": "PPI methodology",
+        "extraUrl": "https://www.bls.gov/ppi/"
+      },
+      {
+        "id": "wallet-fees",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Moved bitcoin between your own wallets? Check the fee",
+        "summary": "The IRS distinguishes a transfer between wallets you control from a fee paid in bitcoin. The transfer alone generally doesn’t require a yes on the federal digital asset question, but paying the fee in bitcoin does.",
+        "takeaway": "As you gather year-end records, match each withdrawal to its deposit and record the fee separately. A yes answer alone doesn’t mean you owe tax.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/filing/digital-assets",
+        "thread": "bitcoin-transfer-fees"
+      },
+      {
+        "id": "estimated-tax",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "January has a tax deadline for some side earners",
+        "summary": "For calendar-year taxpayers who pay federal estimated income tax, the final regular installment for 2026 is generally due January 15, 2027.",
+        "takeaway": "If you earned extra income this year, use the IRS worksheet to compare your expected tax with withholding and payments already made before spending your December surplus.",
+        "source": "IRS Form 1040-ES",
+        "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
+        "thread": "estimated-tax-2026"
+      }
+    ]
+  },
   "2026-12-12": {
     "Morning": [
       {
