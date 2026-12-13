@@ -48,14 +48,17 @@
       }
       const elapsed = firstSample && (now - firstSample.time) / 1000;
       const rate = elapsed > 0.8 ? (end - firstSample.end) / elapsed : 1.5;
-      const target = Math.max(5, video.duration * (1 - 0.75 * rate));
+      const target = Math.max(6, video.duration * (1 - 0.7 * rate));
       // Some browsers only preload metadata until play is requested.
-      if (end >= target || end >= video.duration - 0.1 || now - lastChange > 2500) {
+      // Let a busy first page load settle before falling back to native playback.
+      const idle = video.networkState === video.NETWORK_IDLE || (video.readyState >= 1 && end < 0.5);
+      const stopped = now - lastChange > (idle ? 2500 : 10000);
+      if (end >= target || end >= video.duration - 0.1 || stopped) {
         message('');
         play(current);
         return;
       }
-      if (now - start > 600) message('Buffering for smooth playback…');
+      if (status.hidden && now - start > 600) message('Buffering for smooth playback…');
       bufferTimer = setTimeout(check, 150);
     }
     check();
