@@ -120,6 +120,7 @@
 <link rel="stylesheet" href="/assets/brand/navigation.css"><script defer src="/assets/brand/navigation.js"></script>
 <link rel="stylesheet" href="/assets/home/landing.css">
 <link rel="stylesheet" href="v7/directory.css?v=8c307f9818b0">
+<link rel="stylesheet" href="/assets/walkthroughs/player.css?v=a7c743f186f4">
 </head>
 <body class="landing" id="top">
 <a class="skip-link" href="#moments">Skip to tools</a>
@@ -143,7 +144,9 @@
       <img src="v7/lighthouse.webp" width="2048" height="683" alt="" fetchpriority="high">
     </picture>
     <div class="container">
-      <p class="rubric">Calculators &amp; guides</p>
+      <div class="watch-row"><p class="rubric">Calculators &amp; guides</p>
+        <a href="/assets/walkthroughs/tools-mobile.mp4" data-hd="/assets/walkthroughs/tools.mp4?v=27813369712a" id="watch-intro" aria-label="Watch intro, 35 seconds"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z"/></svg>Watch intro <span class="runtime">0:35</span></a>
+      </div>
       <h1 id="opening-title">Money <em>Tools</em></h1>
       <p class="tools-intro">Explore your options with real numbers. <br>No account needed.</p>
       <div id="tool-topics"><form id="directory-search" role="search" aria-label="Tools and guides" hidden>
@@ -241,5 +244,20 @@
 
 <script src="catalog.js?v=20261212" defer></script><script src="v7/home.js?v=0ad760179e12" defer></script>
 <script src="/assets/site-analytics.js" defer></script>
+<dialog id="intro-player" aria-labelledby="intro-title">
+  <div class="film-head">
+    <h2 id="intro-title">Money <em>Tools</em></h2>
+    <button type="button" aria-label="Close video" id="close-film" autofocus>×</button>
+  </div>
+  <video controls playsinline preload="none" data-poster="/assets/walkthroughs/tools-poster.jpg" aria-labelledby="intro-title" width="1280" height="720">
+    <track kind="captions" srclang="en" label="English" data-src="/assets/walkthroughs/tools.vtt?v=2bc6e2f80f72">
+  </video>
+  <div class="film-status" role="status" hidden><span></span><a class="film-direct" href="/assets/walkthroughs/tools-mobile.mp4" target="_blank" rel="noopener">Open video ↗</a></div>
+  <div class="film-foot">
+    <details><summary>Transcript</summary><p id="intro-transcript">Here’s a question. If your paycheck stopped tomorrow, how long would your savings last? Type that into Money Tools. Open the emergency fund calculator and enter your savings and monthly expenses. With twelve thousand dollars saved and three thousand a month in expenses, that’s four months. Now change one number and see what happens. You can also explore a paycheck, compare loans, or plan for a first home. Start with the question on your mind.</p></details>
+    <a href="/assets/walkthroughs/tools.mp4?v=27813369712a" download>Download MP4 ↓</a>
+  </div>
+</dialog>
+<script src="/assets/bitcoin-home/intro.js?v=93767ab1818c" defer></script>
 </body>
 </html>
