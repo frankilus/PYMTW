@@ -1,0 +1,38 @@
+/* The same intro link and duration on each illustrated landing page. */
+#watch-intro {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:50px;
+  padding:10px 21px 10px 18px;
+  border-radius:40px;
+  background:#17372e;
+  color:white;
+  font:650 15px/1.5 DMNav,Arial,sans-serif;
+  white-space:nowrap;
+  text-decoration:none;
+}
+#watch-intro svg { width:18px; height:18px; fill:#ffe1a5; stroke:none }
+#watch-intro .runtime {
+  font-size:14px;
+  font-weight:450;
+  font-variant-numeric:tabular-nums;
+  border-left:1px solid #ffffff48;
+  padding-left:10px;
+  color:#ffebc6;
+}
+#watch-intro:hover { background:#194d3d }
+#watch-intro:focus-visible { outline:3px solid #a9480d; outline-offset:4px }
+@media (prefers-reduced-motion:no-preference) {
+  #watch-intro { transition:background .25s,transform .25s }
+  #watch-intro:hover { transform:translateY(-2px) }
+}
+@media (max-width:700px) {
+  #watch-intro { padding:8px 15px 8px 13px; font-size:14px; gap:7px; min-height:46px }
+  #watch-intro .runtime { font-size:13px; padding-left:7px }
+}
+@media (max-width:370px) {
+  #watch-intro { padding-inline:11px; font-size:13px }
+}
+@media print { #watch-intro { display:none } }
