@@ -8,7 +8,7 @@ t=html.unescape(re.search('<title>(.*?)</title>',s)[1]);d=html.unescape(re.searc
 assert 0<len(t)<=70 and 'COBRA vs. Marketplace' in t,t;assert 0<len(d)<=160,d
 assert f'<link rel="canonical" href="{URL}">' in s and f'<meta property="og:url" content="{URL}">' in s and 'severance' not in s[:s.index('<style>')].lower()
 for a in ['property="og:title"','name="twitter:title"','property="og:description"','name="twitter:description"','name="twitter:card"','property="og:image"']:assert re.search(r'<meta '+a+r' content="[^"]+"',s),a
-assert (R/'tools/og/guides.png').exists() and 'https://pymtw.com/tools/og/guides.png' in s
+assert (R/'assets/og/scenes/tools-guides-lost-my-job-cobra-vs-marketplace.jpg').exists() and 'https://pymtw.com/assets/og/scenes/tools-guides-lost-my-job-cobra-vs-marketplace.jpg' in s
 assert s.count('<script src="/assets/site-analytics.js" defer></script>')==1 and 'goatcounter.com/count' not in s and 'gc.zgo.at' not in s
 assert '../../../tools.js' in s and 'PT.track(name, title)' in s
 for ev in ["track('print-click'","track('item-checked'","track('questions-copied'","track('nl-success-shown'","track('field-filled'"]:assert ev in s,ev
