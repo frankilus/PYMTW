@@ -39,6 +39,46 @@ const briefHistory = {
         "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
         "thread": "estimated-tax-2026"
       }
+    ],
+    "Closing": [
+      {
+        "id": "sunday-order",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Friday’s last price isn’t a promise for Monday",
+        "summary": "The NYSE is closed today, Sunday. Its regular session opens Monday at 9:30 a.m. Eastern. A market order waiting for the open can fill at a different price from Friday’s close.",
+        "takeaway": "If you have a maximum price in mind, a buy limit order sets that ceiling. The trade may never happen.",
+        "source": "Investor.gov",
+        "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders",
+        "thread": "order-types",
+        "extraUrl": "https://www.nyse.com/trade/hours-calendars",
+        "extraSource": "NYSE"
+      },
+      {
+        "id": "missing-basis",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Sold bitcoin after moving it to an exchange? Save the original receipt",
+        "summary": "For 2026 sales, a broker generally doesn’t have to report what you paid for bitcoin you transferred in. Your Form 1099-DA may show the sale proceeds without the purchase cost.",
+        "takeaway": "Match the sale to your original purchase records before year-end. A blank cost field doesn’t mean the entire sale was profit.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/instructions/i1099da",
+        "thread": "bitcoin-transfer-fees"
+      },
+      {
+        "id": "payroll-check",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "A December paycheck can help you plan January’s withholding",
+        "summary": "The IRS withholding estimator lets employees check how much federal income tax is coming out of their pay and download a completed W-4 for their employer.",
+        "takeaway": "If your income changed, save your final pay statement and check again with your first January paycheck. A change meant for the last weeks of one year may not fit a full year.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/individuals/tax-withholding-estimator",
+        "thread": "estimated-tax-2026"
+      }
     ]
   },
   "2026-12-12": {
