@@ -10,7 +10,7 @@
   const direct = modal.querySelector('.film-direct');
   if (!status || !direct) return;
 
-  let timer, attempt = 0;
+  let timer, bufferTimer, attempt = 0;
   function message(text) {
     clearTimeout(timer);
     status.hidden = !text;
@@ -23,7 +23,46 @@
       if (modal.open) message('Still loading? Try opening the video directly.');
     }, 4000);
   }
+  function play(current) {
+    pending();
+    video.play()?.catch(error => {
+      if (!modal.open || current !== attempt || error.name === 'AbortError') return;
+      if (video.error) failed();
+      else message('Tap the play button or open the video directly.');
+    });
+  }
+
+  // On desktop, take a short head start. On slower connections, estimate
+  // how much more of the film we need before we can finish in one pass.
+  function prepare(current) {
+    const start = performance.now();
+    let lastChange = start, lastEnd = 0, firstSample;
+    function check() {
+      if (!modal.open || current !== attempt || video.error || !video.paused) return;
+      const now = performance.now();
+      const end = video.buffered.length ? video.buffered.end(0) : 0;
+      if (end > lastEnd) {
+        if (!firstSample) firstSample = { time: now, end };
+        lastChange = now;
+        lastEnd = end;
+      }
+      const elapsed = firstSample && (now - firstSample.time) / 1000;
+      const rate = elapsed > 0.8 ? (end - firstSample.end) / elapsed : 1.5;
+      const target = Math.max(5, video.duration * (1 - 0.75 * rate));
+      // Some browsers only preload metadata until play is requested.
+      if (end >= target || end >= video.duration - 0.1 || now - lastChange > 2500) {
+        message('');
+        play(current);
+        return;
+      }
+      if (now - start > 600) message('Buffering for smooth playback…');
+      bufferTimer = setTimeout(check, 150);
+    }
+    check();
+  }
+
   function failed() {
+    clearTimeout(bufferTimer);
     if (!modal.open) return;
     message('Playback failed. Try the other file or read the transcript.');
     direct.href = video.src === open.href ? open.dataset.hd : open.href;
@@ -37,34 +76,37 @@
     message('');
     direct.href = open.href;
     if (!video.hasAttribute('src') || video.error) {
-      const network = navigator.connection;
       const mobile = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
-      const compact = mobile || network?.saveData || ['slow-2g','2g','3g'].includes(network?.effectiveType);
       video.poster = video.dataset.poster;
       video.preload = 'auto';
-      video.src = compact ? open.href : open.dataset.hd;
+      video.src = mobile ? open.href : (open.dataset.stream || open.href);
       track.src = track.dataset.src;
       video.load();
     }
     if (video.ended) video.currentTime = 0;
-    pending();
-    // Keep play inside the tap event, before any network or asynchronous work.
-    video.play()?.catch(() => {
-      if (!modal.open || current !== attempt) return;
-      if (video.error) failed();
-      else message('Tap the play button or open the video directly.');
-    });
+    if (video.getAttribute('src') === open.dataset.stream && video.currentTime === 0 && video.readyState < 4) {
+      // Keep the initial request inside the user gesture for Safari.
+      video.play()?.catch(() => {});
+      video.pause();
+      prepare(current);
+    } else {
+      play(current);
+    }
+  });
+  video.addEventListener('play', () => {
+    if (!video.paused) clearTimeout(bufferTimer);
   });
   video.addEventListener('waiting', pending);
   video.addEventListener('playing', () => message(''));
   video.addEventListener('error', failed);
-  direct.addEventListener('click', () => video.pause());
+  direct.addEventListener('click', () => { clearTimeout(bufferTimer); video.pause(); });
   modal.querySelector('#close-film').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => {
     if (event.target === modal) modal.close();
   });
   modal.addEventListener('close', () => {
     ++attempt;
+    clearTimeout(bufferTimer);
     video.pause();
     message('');
     transcript.open = false;
