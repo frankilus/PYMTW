@@ -71,6 +71,27 @@
       ${item.extraUrl ? `<a class="citation" href="${item.extraUrl}">${item.extraSource} ↗</a>` : ''}</div></article>`;
   }
 
+  function featuredTool() {
+    const titles = display.map(s => s.headline).join(' ');
+    const tool = active === 'Bitcoin'
+      ? /fee|tax/i.test(titles)
+        ? ['bitcoin-tax-lot-cleanup', 'Bitcoin Tax Lot Cleanup', 'See what to check in your transaction records.']
+        : ['bitcoin-dca-backtester', 'Bitcoin DCA Backtester', 'Explore how a recurring purchase would have fared over time.']
+      : /health/i.test(titles)
+        ? ['guides/lost-my-job/cobra-vs-marketplace', 'COBRA vs. Marketplace', 'Changing jobs? Compare two ways to keep health coverage.']
+      : /mortgage|rent\b/i.test(titles)
+        ? ['rent-vs-buy', 'Rent vs. Buy', 'Compare housing costs over the years you plan to stay.']
+      : /savings|grocery|groceries/i.test(titles)
+        ? ['emergency-fund-runway', 'Emergency Fund Runway', 'See how long your savings could cover your monthly essentials.']
+        : ['checkup', '2-minute Money Checkup', 'Find one practical step to take with your money this week.'];
+    return `<aside class="brief-feature" aria-label="Featured tool"><div>
+      <small>Free tool</small><h2>${tool[1]}</h2><p>${tool[2]}</p>
+      <a href="/tools/${tool[0]}/">Explore ${tool[1]} →</a></div>
+      <img loading="lazy" src="${active === 'Bitcoin' ? '/assets/bitcoin-home/bridge-small.webp' : '/tools/v7/lighthouse-small.webp'}" alt=""></aside>
+      <div class="brief-end"><div><strong>The Long Game</strong><p>Personal finance on Tuesdays. Bitcoin on Fridays.</p></div>
+      <a href="https://pymtw.beehiiv.com/subscribe">Subscribe free ↗</a></div>`;
+  }
+
   const filtered = (full ? stories : latest).filter(item => active === 'All' || item.topic === active);
   const display = full ? filtered : filtered.slice(0, bitcoin ? 2 : 3);
   const tabs = topics.filter(topic => topic === "All" || stories.some(item => item.topic === topic)).map(topic => {
@@ -91,7 +112,7 @@
       <span>${edition} edition · ${morning ? '8 a.m.' : '4:30 p.m.'} ET</span></div>` : ''}
     ${display.map(story).join('')}
     ${full && !morning ? '<a class="morning-link" href="?edition=morning">Read the morning stories →</a>' : ''}
-    ${full ? '<div class="brief-end"><strong>You’re caught up.</strong><a href="https://pymtw.beehiiv.com/subscribe">Subscribe to The Long Game →</a></div>' : ''}`;
+    ${full && !archive ? featuredTool() : ''}`;
   if (full) {
     if (archive) brief.innerHTML = `<div class="brief-head"><div><div class="dateline">The Daily Brief</div>
       <h1>Story <em>archive</em></h1></div><a class="read-brief" href="/brief/">Latest edition →</a></div>`;
