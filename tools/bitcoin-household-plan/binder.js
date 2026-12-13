@@ -285,7 +285,7 @@
     var s = sanitize(state); today = today || new Date();
     var prepared = parseDate(s.owner.prepared) || today, next = nextReview(s.review, today);
     var who = s.owner.household.trim() || s.owner.name.trim();
-    var cover = '<section class="b-cover" id="b-cover"><p class="b-brand">PYMTW · Put Your Money to Work</p><div class="b-cover-main"><p class="b-kicker">Household Bitcoin Plan</p><h1>' + (who ? esc(who) : 'Our household') + '</h1><p class="b-cover-sub">Our Bitcoin, written down calmly: why we hold it, where it is, and what to do.</p></div>' +
+    var cover = '<section class="b-cover" id="b-cover"><img class="binder-art" src="/assets/bitcoin-home/bridge-small.webp" alt=""><p class="b-brand">PYMTW · Put Your Money to Work</p><div class="b-cover-main"><p class="b-kicker">Household Bitcoin Plan</p><h1>' + (who ? esc(who) : 'Our household') + '</h1><p class="b-cover-sub">Our Bitcoin, written down calmly: why we hold it, where it is, and what to do.</p></div>' +
       '<dl class="b-cover-meta">' + row('Prepared', esc(longDate(prepared))) + row('Next review', next ? esc(longDate(next)) : 'Not set') + '</dl>' +
       '<p class="b-cover-safe"><strong>This binder contains no passwords, PINs, recovery words or private keys.</strong> Keep it that way. Store it somewhere private, like your will.</p>' +
       '<ol class="b-toc"><li><span>1</span>My Bitcoin policy</li><li><span>2</span>Letter to my executor &amp; family</li><li><span>3</span>Wallet &amp; account inventory</li><li><span>4</span>Yearly review checklist</li><li><span>5</span>Records &amp; cost basis</li></ol></section>';

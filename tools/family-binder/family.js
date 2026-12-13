@@ -104,6 +104,11 @@
     $('output').replaceChildren();
     for(let page=0;page<3;page++){
       const sheet=make('article','');sheet.className='spread';
+      const art=make('img','');
+      art.alt='';art.src='cottage-small.webp';art.className='binder-art';
+      const signature=make('div','');signature.className='binder-signature';
+      signature.append(art,make('strong','PYMTW'),make('span','Put Your Money to Work'));
+      sheet.append(signature);
       sheet.append(make('p','Family Financial Binder · '+(example?'Fictional example':'Private')+' · '+(page+1)+' / 3'));
       sheet.append(make('h2',example?'The Taylor family':draft[0][0].trim()||'Household records'));
       for(let i=page*2;i<page*2+2;i++){
