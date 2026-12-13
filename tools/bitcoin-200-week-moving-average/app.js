@@ -151,7 +151,7 @@ function shareInfo(){
  return {title:title,period:day(series.dates[bounds[0]])+' – '+day(series.dates[bounds[1]]),url:'https://pymtw.com/tools/bitcoin-200-week-moving-average/'};
 }
 $('#wm-copy').onclick=async function(){
- var info=shareInfo(),text='PYMTW, '+info.title+', '+info.period+'. '+asof()+' '+info.url;
+ var info=shareInfo(),text='PYMTW, '+info.title+', '+info.period+'. '+asof()+' '+PT.shareURL(info.url);
  try{await navigator.clipboard.writeText(text);$('#wm-share-status').textContent='Chart citation copied.';}catch(err){$('#wm-share-status').textContent=text;}
 };
 $('#wm-download').onclick=async function(){

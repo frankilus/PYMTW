@@ -3,7 +3,7 @@
 // Static files are intentional: crawlers need neither script execution nor an image service.
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright');
+const {createHash} = require('node:crypto');
 const assert = require('node:assert/strict');
 process.chdir(path.join(__dirname, '..'));
 const origin = 'https://pymtw.com';
@@ -42,6 +42,29 @@ em{color:#20523f}
 .cover h1{display:none}
 </style><img id="art"><img id="book"><div id="brand"><img src="assets/brand/pymtw-icon.svg">PYMTW</div><h1><span></span><em></em></h1>`;
 const esc = s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+// A page and its preview image get the same stable version. The canonical
+// and og:url stay clean. Run with --links-only after replacing existing JPEGs.
+const revision = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,10);
+function updateLinks(src,route,filename) {
+  const guide=src.includes('id="sh-x"'), chart=src.includes('id="wm-copy"');
+  const app=route.slice(1)+'app.js';
+  const result=route.startsWith('/tools/') && fs.existsSync(app) &&
+    /PT\.shareButton|share:\s*\[/.test(fs.readFileSync(app,'utf8'));
+  if(!guide && !chart && !result) return src;
+  const suffix='?v='+revision(filename);
+  src=src.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+"/g,
+    (_,prefix)=>prefix+origin+'/'+filename+suffix+'"');
+  if(guide) {
+    const link=encodeURIComponent(origin+route+suffix);
+    src=src.replace(/(id="sh-x"[^>]*href="https:\/\/x\.com\/intent\/post\?[^"]*&amp;url=)[^"]+"/,
+      (_,prefix)=>prefix+link+'"');
+    assert(src.includes('url='+link+'"'),route);
+  }
+  if(result || chart) src=src.replace(/src="\.\.\/tools\.js(?:\?[^"]*)?"/,
+    'src="../tools.js?v='+revision('tools/tools.js')+'"');
+  if(chart) src=src.replace(/src="app\.js(?:\?[^"]*)?"/,'src="app.js?v='+revision(app)+'"');
+  return src;
+}
 function update(route,scene,first,last,filename) {
   const file=route.slice(1)+(route.endsWith('/')?'index.html':'');
   const src=fs.readFileSync(file,'utf8');
@@ -68,10 +91,21 @@ function update(route,scene,first,last,filename) {
   head=head.replace(pattern,(all,k)=>Object.hasOwn(data,k)?tag(k,data[k]):all);
   const extra=Object.keys(data).filter(k=>!Object.hasOwn(fields,k)).map(k=>tag(k,data[k]));
   if(extra.length)head=head.trimEnd()+'\n'+extra.join('\n')+'\n';
-  return [file,head+src.slice(end)];
+  return [file,updateLinks(head+src.slice(end),route,filename)];
 }
 (async()=>{
   const out='assets/og/scenes';
+  const imagePath=route=>out+'/'+(route.slice(1).replace(/(\.html|\/)$/,'').replaceAll('/','-')||'home')+'.jpg';
+  if(process.argv.includes('--links-only')) {
+    for(const [route] of rows) {
+      const file=route.slice(1)+(route.endsWith('/')?'index.html':'');
+      const src=fs.readFileSync(file,'utf8');
+      const updated=updateLinks(src,route,imagePath(route));
+      if(src!==updated) fs.writeFileSync(file,updated);
+    }
+    return;
+  }
+  const {chromium} = require('playwright');
   fs.mkdirSync(out,{recursive:true});
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pymtw-share-'));
   const temp=path.join(dir,'layout.html');
@@ -82,8 +116,7 @@ function update(route,scene,first,last,filename) {
     const page=await browser.newPage({viewport:{width:1200,height:630}});
     await page.goto(pathToFileURL(temp).href);
     for (const [route,scene,first,last] of rows) {
-      const name=(route.slice(1).replace(/(\.html|\/)$/,'').replaceAll('/','-')||'home');
-      const filename=out+'/'+name+'.jpg';
+      const filename=imagePath(route);
       assert(!names.has(filename),filename);
       names.add(filename);
       const metrics=await page.evaluate(async({scene,first,last,scenes})=>{

@@ -375,8 +375,14 @@ PT.SHARE = {
   'money-timeline': function (s) { var L = ['emergency fund', 'debt-free', 'home down payment', 'college fund', 'retirement target']; return L.indexOf(s.first) > -1 && /^\d{4}$/.test(String(s.year)) ? 'My money timeline: ' + s.first + ' by ' + s.year : 'I mapped my money timeline'; },
   'checkup': function (s) { return s.count ? 'I found my top ' + Math.min(5, s.count) + ' money ' + (Math.min(5, s.count) === 1 ? 'blind spot' : 'blind spots') : 'My money checkup: no blind spots found'; }
 };
+// Only include the artwork revision. Never forward the visitor's query or fragment.
+PT.shareURL = function (url) {
+  var image = document.querySelector && document.querySelector('meta[property="og:image"]');
+  var revision = image && image.content.match(/\?v=[0-9a-f]{10}$/);
+  return revision ? url + revision[0] : url;
+};
 PT.shareCopy = function (slug, s) {
-  var headline = PT.SHARE[slug](s), url = 'https://pymtw.com/tools/' + slug + '/';
+  var headline = PT.SHARE[slug](s), url = PT.shareURL('https://pymtw.com/tools/' + slug + '/');
   return { headline: headline, tool: TOOL_NAMES[slug], url: url, text: headline + '. Figured out in 60 seconds with the free ' + TOOL_NAMES[slug] + ' from PYMTW Tools.' };
 };
 PT.xIntent = function (c) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(c.text) + '&url=' + encodeURIComponent(c.url); };

@@ -40,7 +40,12 @@ for file in root.rglob('*.html'):
     for k in ('og:title','og:type','og:site_name','og:description','twitter:title','twitter:description','og:image:alt'):
         assert len(tags[k]) == 1 and tags[k][0].strip(), (route,k,tags[k])
     assert tags['og:url'] == [origin+route], route
-    assert tags['og:image'] == tags['twitter:image'] == [origin+'/'+path], route
+    source = file.read_text()
+    app = file.with_name('app.js')
+    sharing = ('id="sh-x"' in source or 'id="wm-copy"' in source or
+               (app.exists() and re.search(r'PT\.shareButton|share:\s*\[', app.read_text())))
+    suffix = '?v='+sha256((root/path).read_bytes()).hexdigest()[:10] if sharing else ''
+    assert tags['og:image'] == tags['twitter:image'] == [origin+'/'+path+suffix], route
     assert tags['og:image:alt'] == tags['twitter:image:alt'], route
     assert tags['og:image:width'] == ['1200'] and tags['og:image:height'] == ['630'], route
     assert tags['og:image:type'] == ['image/jpeg'] and tags['twitter:card'] == ['summary_large_image'],route
