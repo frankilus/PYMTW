@@ -8,7 +8,7 @@ t=html.unescape(re.search('<title>(.*?)</title>',s)[1]);d=html.unescape(re.searc
 assert 0<len(t)<=60,t;assert 0<len(d)<=155,d
 assert f'<link rel="canonical" href="{URL}">' in s
 for a in ['property="og:title"','name="twitter:title"']:assert html.unescape(re.search(r'<meta '+a+r' content="([^"]+)"',s)[1])==t
-assert s.count('https://pymtw.com/tools/og/guides.png')>=2 and f'<meta property="og:url" content="{URL}">' in s
+assert s.count('https://pymtw.com/assets/og/scenes/tools-guides-old-401k.jpg')>=2 and f'<meta property="og:url" content="{URL}">' in s
 for font in ['dm-sans-latin','fraunces-normal','fraunces-italic']:assert s.count(f'rel="preload" href="/assets/fonts/{font}.woff2" as="font" type="font/woff2" crossorigin')==1
 assert s.count('<script src="/assets/site-analytics.js" defer></script>')==1 and 'goatcounter.com/count' not in s and 'gc.zgo.at' not in s
 # schema
@@ -35,7 +35,9 @@ for h in re.findall(r'href="(\.\./[^"#]*)"',s):assert (p.parent/h).resolve().joi
 # wiring
 assert re.search(re.escape(f'<url><loc>{URL}</loc><lastmod>')+r'20\d\d-\d\d-\d\d'+re.escape('</lastmod><changefreq>monthly</changefreq></url>'),(R/'tools/sitemap.xml').read_text())  # lastmod tracks the page's real last change
 llms=(R/'tools/llms.txt').read_text();sec=llms.split('## Guides')[1].split('\n## ')[0];assert f'({URL})' in sec
-assert "slug: 'guides/old-401k'" in (R/'tools/router.js').read_text() and "slug:'guides/old-401k'" in (R/'tools/v7/home.js').read_text()
+assert "slug: 'guides/old-401k'" in (R/'tools/router.js').read_text()
+assert '"slug": "guides/old-401k", "kind": "guide"' in (R/'tools/catalog.js').read_text()
+assert 'window.PT_GUIDES' in (R/'tools/v7/home.js').read_text()
 home=(R/'tools/index.html').read_text();grid=re.search(r'<div class="life-guides-grid">(.*?)</section>',home,re.S)[1]
 assert grid.count('class="life-guide-choice')==6 and 'href="/tools/guides/old-401k/"' in grid and 'href="/tools/guides/lost-my-job/"' in grid
 assert 'href="../old-401k/"' in (R/'tools/guides/lost-my-job/index.html').read_text()

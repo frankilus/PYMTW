@@ -29,7 +29,7 @@ for slug in slugs:
  s=(R/f'tools/guides/{slug}/index.html').read_text();title=clean(re.search('<title>(.*?)</title>',s)[1]);desc=html.unescape(re.search('<meta name="description" content="(.*?)">',s)[1]);url='https://pymtw.com/tools/guides/'+slug+'/'
  assert len(title)<60 and len(desc)<155,(slug,len(title),len(desc))
  assert re.findall(r'<link rel="canonical" href="([^"]+)"',s)==[url]
- for key,v in [('og:title',title),('twitter:title',title),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image','https://pymtw.com/tools/og/guides.png'),('twitter:image','https://pymtw.com/tools/og/guides.png')]:assert html.unescape(re.search(r'<meta (?:property|name)="'+key+r'" content="([^"]+)"',s)[1])==v
+ for key,v in [('og:title',title),('twitter:title',title),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image',f'https://pymtw.com/assets/og/scenes/tools-guides-{slug}.jpg'),('twitter:image',f'https://pymtw.com/assets/og/scenes/tools-guides-{slug}.jpg')]:assert html.unescape(re.search(r'<meta (?:property|name)="'+key+r'" content="([^"]+)"',s)[1])==v
  graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)[1])['@graph'];assert [x['@type'] for x in graph]==['BreadcrumbList','Article','FAQPage'];assert graph[1]['description']==desc
  share=html.unescape(re.search(r'href="(https://x.com/intent/post[^"]+)"',s)[1])
  params=parse_qs(urlsplit(share).query)
