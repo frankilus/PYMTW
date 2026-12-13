@@ -3,7 +3,7 @@
 (() => {
   const el=id=>document.getElementById(id);
   const section = location.hash === '#sample-title' ? '#sample' : location.hash;
-  if (['#sample', '#restore', '#options'].includes(section)) el('continue').hash=section;
+  if (/^#via-(home|directory|runway|drawdown|drawdown-guide)(-video)?$/.test(section) || ['#sample', '#restore', '#options'].includes(section)) el('continue').hash=section;
   let previous, draft;
   try {
     previous=JSON.parse(localStorage.getItem('pymtw-hhp-unlock-v1')||'null');
