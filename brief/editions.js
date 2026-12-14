@@ -39,6 +39,48 @@ const briefHistory = {
         "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/",
         "thread": "deferred-interest"
       }
+    ],
+    "Closing": [
+      {
+        "id": "bill-maturities",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Monday’s Treasury auctions put a price on waiting until June",
+        "summary": "The 13-week bill sold at an annualized investment rate of 4.387%, versus 4.600% for the 26-week bill. They mature March 18 and June 17, respectively.",
+        "takeaway": "Saving for an April tax bill? The March bill matures in time. Getting cash from the June bill in April would mean selling early at the going price.",
+        "source": "Treasury · 13 weeks",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261214_1.pdf",
+        "thread": "treasury-dec14",
+        "extraSource": "Treasury · 26 weeks",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261214_2.pdf"
+      },
+      {
+        "id": "bitcoin-hour",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin slipped below $46,500 heading into 4 p.m.",
+        "summary": "On Coinbase, bitcoin traded as high as $47,262 during the 10 a.m. Eastern hour. The last trade before 4 p.m. was about $46,479.",
+        "takeaway": "Bitcoin keeps trading after stocks close. When comparing a portfolio balance with a headline, check the time and exchange on both.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-14T14:00:00Z&amp;end=2026-12-14T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "doctor-network",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Before Tuesday’s enrollment cutoff, look up your doctor by plan",
+        "summary": "December 15 is the HealthCare.gov deadline to choose a plan for January 1 coverage. Each plan’s provider directory lists the doctors and hospitals in its network.",
+        "takeaway": "Search for your doctor and preferred hospital under the exact plan name. If either listing is unclear, call the insurer before enrolling.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/using-marketplace-coverage/getting-medical-care/",
+        "thread": "marketplace-2027",
+        "extraSource": "Deadline",
+        "extraUrl": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/"
+      }
     ]
   },
   "2026-12-13": {
