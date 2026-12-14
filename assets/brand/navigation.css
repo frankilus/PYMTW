@@ -26,3 +26,5 @@
 body.pymtw-page .pytop~main.pymtw-main{padding-top:0}
 @media(min-width:1001px){.pytop .pylinks .pyextra{display:none}}
 @media(min-width:1001px) and (max-width:1130px){.pytop .pylinks{gap:14px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:12px}}
+
+@media(min-width:1001px) and (max-width:1180px){.pytop .pylinks{gap:12px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:11px}}
