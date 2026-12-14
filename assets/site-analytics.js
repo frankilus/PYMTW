@@ -1,8 +1,24 @@
-/* Cookieless page counts and fixed outbound event names only.
+/* Page counts, a local visit date and fixed event names only.
    Never inspect forms, calculator output, search text, URL queries or fragments. */
 (function () {
   'use strict';
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  function countVisit() {
+    if (document.visibilityState !== 'visible' || !['pymtw.com','www.pymtw.com'].includes(location.hostname)) return;
+    try {
+      const key='pymtw.lastVisitUTC',today=new Date().toISOString().slice(0,10);
+      const previous=localStorage.getItem(key);
+      if (previous===today) return;
+      localStorage.setItem(key,today);
+      const stage=previous && previous<today ? 'return_browser' : 'new_browser';
+      fetch('https://pymtw-household.vercel.app/signals',{
+        method:'POST',body:'traffic|'+stage,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
+      }).catch(()=>{});
+    } catch (_) { /* No local storage, no repeat-visit estimate. */ }
+  }
+  countVisit();
+  window.addEventListener('pageshow',countVisit);
+  document.addEventListener('visibilitychange',countVisit);
   const counter = window.goatcounter = window.goatcounter || {};
   const pagePath = location.pathname;
   counter.path = function () { return pagePath; };
