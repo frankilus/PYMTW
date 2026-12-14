@@ -8,6 +8,8 @@
     ['Money Timeline','Put a date on one goal','Choose one savings goal. Move the monthly contribution slider and see how the finish date changes.','Choose a date to check your progress.','money-timeline','home'],
     ['Family Binder','Leave a starting point for someone else','Turn through the fictional binder. Think of one person who would need to know where your important documents are kept.','Tell that person where to find the folder. Keep passwords and private keys out of it.','family-binder/#sample','binder']
   ];
+  const fromCheckup = location.hash === '#from-checkup';
+  if (fromCheckup) tasks[0][2] = 'You’ve taken the checkup. Choose one thing from your results to work on this week.';
   const $ = id => document.getElementById(id);
   const key = 'pymtw-reset-v1';
   const done = new Set();
@@ -54,6 +56,7 @@
       $('task').innerHTML='<div class="copy"><span class="label">Day 0'+day+' · '+name+'</span><h2 id="title">'+title+'</h2><p>'+description+'</p><p class="action">'+action+'</p>'+
         (day===7?'<p class="fine">The sample is free. The full binder is an optional paid product.</p>':'')+
         '<div class="actions"><a target="_blank" rel="noopener" href="/tools/'+path+(day===7?'':'/')+'">'+(day===7?'Look inside the binder':'Open '+name)+' ↗</a><button id="finish">'+(done.has(day)?'Undo completion':'Mark day done ✓')+'</button></div></div><img alt="" src="'+src+'">';
+      if (fromCheckup && day === 1) $('task').querySelector('.actions a').remove();
       $('finish').onclick=()=>{
         if(done.has(day))done.delete(day);
         else {done.add(day);day=remaining().find(n=>n>day)||remaining()[0]||8;}
