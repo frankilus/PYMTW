@@ -9,6 +9,9 @@ Pages marked "coming soon" describe tools that are not yet functional.
 - [PYMTW Tools](https://pymtw.com/tools/): PYMTW Tools is a free set of plain-English personal finance calculators and guides from Put Your Money to Work.
 - [2-minute money checkup](https://pymtw.com/tools/checkup/): The money checkup is a short quiz that finds common gaps in your finances, such as a thin emergency fund or high-interest debt, and gives you a prioritized list of what to look at first.
 
+- [Money Personality Quiz](https://pymtw.com/tools/money-personality/) uses 18 choices to explore motivations, decision styles and habits. Answers stay in the browser.
+- [7-Day Money Reset](https://pymtw.com/tools/money-reset/) offers one free money tool each day for a week.
+
 ## Guides
 
 - [Just lost your job? What to do](https://pymtw.com/tools/guides/lost-my-job/): After losing your job, file for unemployment right away, work out how many months your money will last, review your severance and final paycheck, and choose health coverage (COBRA or a Marketplace plan) within the 60-day window.
