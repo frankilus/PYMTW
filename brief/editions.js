@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-14": {
+    "Morning": [
+      {
+        "id": "plan-cost",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Before tomorrow’s health plan deadline, compare a full year of costs",
+        "summary": "Tuesday, December 15 is the HealthCare.gov cutoff for January 1 coverage. A lower monthly premium can come with a higher deductible.",
+        "takeaway": "Compare a routine year and a year with a hospital stay. For the second, add 12 monthly premiums to each plan’s out-of-pocket limit for covered in-network care.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+        "thread": "marketplace-2027",
+        "extraSource": "Plan costs",
+        "extraUrl": "https://www.healthcare.gov/choose-a-plan/your-total-costs/"
+      },
+      {
+        "id": "atm-warning",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "A caller wants you to protect your savings at a Bitcoin ATM. Hang up.",
+        "summary": "The FTC warns that scammers posing as officials tell people to withdraw cash and scan a QR code at a Bitcoin ATM. The money goes to the scammer.",
+        "takeaway": "If a fraud alert interrupts your holiday shopping, call the number on your bank card. Don’t use the number in the alert.",
+        "source": "FTC",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/did-someone-send-you-bitcoin-atm-its-scam",
+        "thread": "atm-scams"
+      },
+      {
+        "id": "holiday-interest",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Two words to watch at checkout: “if paid”",
+        "summary": "A holiday offer promising no interest if paid in full can charge interest going back to the purchase date if you leave a balance when the promotion ends.",
+        "takeaway": "Check the payoff date before accepting. Divide the purchase price by the number of payments you can make before then. The monthly minimum may fall short.",
+        "source": "CFPB",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/",
+        "thread": "deferred-interest"
+      }
+    ]
+  },
   "2026-12-13": {
     "Morning": [
       {
