@@ -14,7 +14,7 @@
  link.addEventListener('click',e=>{
   if(e.metaKey||e.altKey||e.shiftKey||e.ctrlKey)return;
   e.preventDefault();
-  const src=link.href.replace(/\.mp4$/,'');
+  const src=link.href.replace(/\.mp4(?:\?.*)?$/,'');
   video.poster=src+'.jpg';
   video.src=link.href;
   const track=document.createElement('track');track.kind='captions';track.src=src+'.vtt';track.srclang='en';track.label='English';video.append(track);
