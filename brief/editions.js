@@ -39,6 +39,46 @@ const briefHistory = {
         "extraSource": "BLS methodology",
         "extraUrl": "https://www.bls.gov/ppi/"
       }
+    ],
+    "Closing": [
+      {
+        "id": "producer-split",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Producer prices slipped, but services got more expensive",
+        "summary": "U.S. producer prices fell 0.1% in November after seasonal adjustment. Goods fell 1.4% while services rose 0.5%.",
+        "takeaway": "If a contractor raises a quote, ask for separate prices for materials and labor. The national average tells you little about which part of your bill changed.",
+        "source": "Bureau of Labor Statistics",
+        "url": "https://www.bls.gov/news.release/ppi.nr0.htm",
+        "thread": "ppi-nov-2026"
+      },
+      {
+        "id": "bitcoin-afternoon",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin dipped below $45,000 and recovered by 4 p.m.",
+        "summary": "On Coinbase, bitcoin fell as low as $44,582 between 7 a.m. and 4 p.m. Eastern. The last trade before 4 p.m. was $45,364, barely above the morning’s $45,307.",
+        "takeaway": "Bitcoin trades around the clock. A nearly flat workday can still include a sharp dip. Check the time window before comparing two price alerts.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-15T11:00:00Z&amp;end=2026-12-15T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "premium-confirmation",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Picked a health plan today? Check who gets the first payment",
+        "summary": "Today is the HealthCare.gov enrollment deadline for January 1 coverage. Your first premium goes directly to the insurer, and coverage depends on payment.",
+        "takeaway": "Check the due date on your insurer’s bill. If you already paid and see no confirmation, call the insurer to verify both enrollment and payment.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/apply-and-enroll/complete-your-enrollment/",
+        "thread": "marketplace-2027",
+        "extraSource": "Enrollment dates",
+        "extraUrl": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/"
+      }
     ]
   },
   "2026-12-14": {
