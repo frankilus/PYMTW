@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-15": {
+    "Morning": [
+      {
+        "id": "coverage-start",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "One day can move your coverage from January to February",
+        "summary": "Today is the HealthCare.gov cutoff for January 1 coverage. Enroll December 16 through January 15 and coverage starts February 1 instead. Both start dates require paying the first premium.",
+        "takeaway": "If your current coverage ends December 31, check the effective date before you finish enrolling. A February start could leave January uncovered. State exchanges may have different deadlines.",
+        "source": "HealthCare.gov",
+        "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+        "thread": "marketplace-2027"
+      },
+      {
+        "id": "overnight-bitcoin",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin fell 2.5% between Monday afternoon and Tuesday morning",
+        "summary": "On Coinbase, the last trade before 7 a.m. Eastern was $45,307, down from $46,479 just before 4 p.m. Monday. Both prices are rounded.",
+        "takeaway": "That decline covers 15 hours. A 24-hour change on your app starts from a different price, so the percentages can disagree even on the same exchange.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-14T20:00:00Z&amp;end=2026-12-15T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "ppi-preview",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "November’s producer prices are due at 8:30 a.m. Eastern",
+        "summary": "The Bureau of Labor Statistics is scheduled to report what U.S. producers received for goods and services in November. The headline covers both.",
+        "takeaway": "If a supplier cites the overall index to justify a price increase, ask which category matches your purchase and what happened to that specific price.",
+        "source": "BLS calendar",
+        "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+        "thread": "ppi-nov-2026",
+        "extraSource": "BLS methodology",
+        "extraUrl": "https://www.bls.gov/ppi/"
+      }
+    ]
+  },
   "2026-12-14": {
     "Morning": [
       {
