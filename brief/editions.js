@@ -37,6 +37,44 @@ const briefHistory = {
         "url": "https://www.federalreserve.gov/releases/h15/",
         "thread": "prime-dec-2026"
       }
+    ],
+    "Closing": [
+      {
+        "id": "deposit-delay",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Still waiting for today’s Social Security deposit?",
+        "summary": "If your electronic payment was due today and hasn’t appeared, Social Security says to contact your bank first. The bank may still be posting the deposit.",
+        "takeaway": "Ask whether the bank can see a pending payment. If it still can’t account for the deposit, report the missing payment to Social Security at 1-800-772-1213.",
+        "source": "Social Security Administration",
+        "url": "https://www.ssa.gov/faqs/en/questions/KA-02423.html",
+        "thread": "ssa-december-2026"
+      },
+      {
+        "id": "bitcoin-rebound",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin recovered most of a $1,465 slide",
+        "summary": "Bitcoin traded at $43,915 just before 7 a.m. Eastern on Coinbase, touched $42,450 and climbed back to $43,767 just before 4 p.m.",
+        "takeaway": "The two snapshots show a drop of just 0.34%. If a price alert interrupted your day, check the intraday low before dismissing it as a mistake.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-16T11:00:00Z&amp;end=2026-12-16T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "treasury-gap",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "How much extra yield does a decade offer?",
+        "summary": "Wednesday’s Treasury yield was 4.90% for ten years and 4.69% for one year. The gap widened to 0.21 percentage points from 0.17 on Tuesday.",
+        "takeaway": "If you need the cash next year, check the maturity date. Selling a ten-year note early means accepting the market price at the time, which could be less than you paid.",
+        "source": "U.S. Treasury",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612",
+        "thread": "treasury-curve-dec16"
+      }
     ]
   },
   "2026-12-15": {
