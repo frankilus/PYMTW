@@ -112,3 +112,6 @@ html:has(#intro-player[open]){overflow:hidden}
 .landing .pytop a[aria-label="My account"]{white-space:nowrap;font-weight:660}
 .landing .pytop a[aria-label="My account"] svg{vertical-align:-3px;margin-right:5px}
 @media(max-width:365px){.landing .pytop a.my-mobile svg{width:15px;margin-right:3px}}
+.landing .road-start{margin:12px 0 0;text-align:center;color:#56675c;font-size:16px}
+.road-start a{font-weight:670;color:#154a3a;text-underline-offset:4px}
+@media(max-width:700px){.landing .road-start{text-align:left;font-size:15px}}
