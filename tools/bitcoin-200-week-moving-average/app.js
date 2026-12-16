@@ -18,6 +18,7 @@ function rangeLabel(z){return z.lo===0?'Below '+z.hi+'×':!isFinite(z.hi)?z.lo+'
 function asof(){
  var date=day(WMA.parseDay(data.updated||data.latest.date));
  var line=liveInfo?'Coinbase snapshot fetched '+liveInfo+'; history as of '+date+'.':'Saved daily price and history as of '+date+'. Live quote unavailable.';
+ if(data.provisionalFrom)line+=' From '+day(WMA.parseDay(data.provisionalFrom))+', prices use provisional Coinbase and Kraken UTC opens.';
  var age=(Date.now()-WMA.parseDay(data.updated))/86400000;
  return line+(age>4?' History is more than three days old; interpret the reading cautiously.':'');
 }
@@ -169,7 +170,7 @@ $('#wm-download').onclick=async function(){
   ctx.font='20px Arial';ctx.fillText(info.period+'  ·  Log scale',48,128);
   ctx.drawImage(img,48,150,1100,h);var y=h+182;
   ctx.fillText(legend,48,y,1100);ctx.font='17px Arial';
-  ctx.fillText(foot,48,y+33,1100);ctx.fillText('Sources: Blockchain.com historical prices; Coinbase when available. Historical context, not a trading signal.',48,y+61,1100);
+  ctx.fillText(foot,48,y+33,1100);ctx.fillText('Sources: Blockchain.com, Coinbase and Kraken. See the chart methodology for provisional prices.',48,y+61,1100);
   ctx.fillText(info.url,48,y+91);
   var link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download='PYMTW-bitcoin-'+view+'-'+data.updated+'.png';link.click();$('#wm-share-status').textContent='Chart ready to download.';
  }catch(err){$('#wm-share-status').textContent='Download unavailable. Use Copy chart citation to share the source.';}finally{URL.revokeObjectURL(url);}
