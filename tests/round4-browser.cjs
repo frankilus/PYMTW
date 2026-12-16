@@ -11,10 +11,10 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8778';
   const allowedTiny={'/programs.html':new Set(['Bitcoin\n/Private consultations','Bitcoin','/','01 / THE FOUNDATIONS','02 / CUSTODY & SECURITY','03 / YOUR HOUSEHOLD']),'/tools/':new Set(['Privacy first'])};
   assert.deepEqual(tiny.filter(e=>!(allowedTiny[route]||new Set()).has(e.text)),[],route+' tiny text at '+width);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route+' overflow');
  }
- await p.goto(base+'/tools/');assert.equal((await p.locator('#newsletter-title').innerText()).replace(/\s+/g,' '),'Smarter money decisions. A longer perspective.');assert.equal(await p.locator('#newsletter a.newsletter-subscribe-link').getAttribute('href'),'https://pymtw.beehiiv.com/subscribe');
+ await p.goto(base+'/tools/');assert.equal((await p.locator('#newsletter-title').innerText()).replace(/\s+/g,' '),'The Long Game'); /* 2026-12-16: Dec 12 Money Tools redesign heading */assert.equal(await p.locator('#newsletter a.newsletter-subscribe-link').getAttribute('href'),'https://pymtw.beehiiv.com/subscribe');
  
  if(process.env.SCREENSHOT_DIR&&width!==320){await p.locator('#newsletter').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'round4-newsletter-'+width+'.png')});}
- await p.goto(base+'/bitcoin/');assert.equal(await p.locator('#newsletter-title').innerText(),'Personal finance Tuesdays. Bitcoin Fridays.');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await p.goto(base+'/bitcoin/');assert.equal(await p.locator('#newsletter-title').innerText(),'The Long Game'); /* 2026-12-16: Dec 12 /bitcoin/ redesign heading */assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.goto(base+'/tools/emergency-fund-runway/');assert.ok((await p.locator('footer .brand a').boundingBox()).height>=24);assert.equal(await p.locator('footer .brand a').getAttribute('href'),'https://pymtw.com/');
  await p.goto(base+'/tools/paycheck-decoder/');for(const a of await p.locator('.pd-import .pd-mini a[download]').all()){assert.ok((await a.boundingBox()).height>=24);const url=new URL(await a.getAttribute('href'),p.url()).href;assert.equal((await p.request.get(url)).status(),200);}
  assert.equal(await p.locator('#paycheck-newsletter-title').textContent(),'Personal finance Tuesdays. Bitcoin Fridays.');

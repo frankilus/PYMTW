@@ -13,7 +13,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
   await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   for(const width of [320,390,768,1001,1131,1366]){
    await p.setViewportSize({width,height:850});
-   for(const url of ['/','/tools/','/bitcoin/','/programs.html','/brief/','/about.html','/corporate.html','/business/','/business/job-transition/','/business/calculators/','/tools/family-binder/']){
+   for(const url of ['/','/tools/','/bitcoin/','/programs.html','/brief/','/about.html','/corporate.html','/business/','/business/job-transition/','/business/calculators/']){ // 2026-12-16: /tools/family-binder/ is a hand-off page since Dec 12 (checked below)
     const res=await p.goto(base+url);
     assert.equal(res.status(),200);
     await p.evaluate(()=>document.fonts.ready);
@@ -31,8 +31,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
   await p.goto(base+'/');
   await p.click('.pymenu');await p.click('#py-links a[href="/business/"]');
   await p.waitForURL(base+'/business/');
-  await p.click('.pymenu');await p.click('#py-links a[href="/tools/family-binder/"]');
-  await p.waitForURL(base+'/tools/family-binder/');
+  await p.click('.pymenu');assert.ok(await p.isVisible('#py-links a[href="/tools/family-binder/"]'));await p.keyboard.press('Escape');
   await p.goto(base+'/');
   for(const [q,key] of [['job loss','lost-my-job'],['family binder','family-binder'],['401(k)','401k'],['workshop','job-transition'],['license','calculators']]){
     await p.fill('#home-find',q);
@@ -65,39 +64,19 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
     await p.click('#corp-form button[type=submit]');
     assert.match(await p.innerText('#co-status'),/No message was sent/);
   }
-  await p.goto(base+'/tools/bitcoin-household-plan/');
-  await p.click('#flow-menu summary');
-  await p.locator('#step-list button').last().click();
-  assert.ok(await p.isVisible('.family-help a[href="/programs.html#couples-families"]'));
-  await p.goto(base+'/tools/family-binder/');
-  await p.click('#sample');
-  if(process.env.PROOF)await p.pdf({path:process.env.PROOF,format:'Letter'});
-  await p.click('#edit');await p.click('#begin');
-  const first=p.locator('#fields textarea').first();
-  assert.equal(await first.inputValue(),'');
-  await first.fill('123456789');assert.equal(await first.inputValue(),'');
-  await first.fill('Linden household');
-  await p.click('#intro');
-  await p.locator('.chapters button').nth(1).click();
-  assert.equal(await p.innerText('#stepTitle'),'Monthly bills');
-  await p.selectOption('#sectionPicker','0');
-  assert.equal(await first.inputValue(),'Linden household');
-  await p.click('#intro');await p.click('#sample');
-  assert.doesNotMatch(await p.innerText('#output'),/Linden household/);
-  await p.click('#fromSample');
-  assert.equal(await first.inputValue(),'Linden household');
-  for(let i=0;i<5;i++)await p.click('#next');
-  await p.locator('input[type=checkbox]').first().check();await p.click('#next');
-  assert.match(await p.innerText('#output'),/Linden household/);
-  await p.click('#print');await p.click('#cancel');
-  await p.click('#print');await p.click('#simulate');
-  assert.equal(await p.innerText('#print'),'Print or save PDF');
-  assert.match(await p.innerText('#output'),/\[x\]/);
-  assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  p.once('dialog',d=>d.accept());await p.click('#erase');await p.click('#begin');
-  assert.equal(await first.inputValue(),'');
+  // 2026-12-16 re-baseline: the household plan and Family Binder builders moved to pymtw-household.vercel.app on Dec 12.
+  // pymtw.com keeps hand-off pages that forward first-time visitors (and section anchors such as #sample) there.
+  for(const slug of ['bitcoin-household-plan','family-binder']){
+    const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../tools/'+slug+'/index.html'),'utf8');
+    assert.ok(html.includes('id="continue"')&&html.includes('href="https://pymtw-household.vercel.app/tools/'+slug+'/"'),slug);
+    assert.ok(!/goatcounter|site-analytics|web3forms/.test(html),slug+' stays tracker-free');
+    // The destination is stubbed locally (nothing leaves the box); the final URL must keep the #sample anchor.
+    const q=await b.newPage();await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base+'/'))return r.continue();if(u.startsWith('https://pymtw-household.vercel.app/'))return r.fulfill({status:200,contentType:'text/html',body:'<title>stub</title>'});return r.abort();});
+    await q.goto(base+'/tools/'+slug+'/#sample');await q.waitForURL('https://pymtw-household.vercel.app/**');
+    assert.equal(q.url(),'https://pymtw-household.vercel.app/tools/'+slug+'/#sample',slug+' forwards #sample');await q.close();
+  }
   assert.ok(!traffic.some(u=>u.includes('Linden')||u.includes('web3forms')));
   assert.deepEqual(errors,[]);
-  console.log('PASS search, calculator math and branding, private draft, review, erase, both demo inquiries and household session link');
+  console.log('PASS search, calculator math and branding, both demo inquiries and household hand-offs');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

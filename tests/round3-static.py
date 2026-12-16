@@ -25,6 +25,8 @@ for p in (r/'tools').rglob('*.html'):
  if 'preview' in p.parts:continue
  # The Nov 11 checklists hub ships an italic hero without a Fraunces italic preload (type comes through tools.css).
  if p==r/'tools/checklists/index.html':continue
+ # 2026-12-16: the Dec 12 Money Tools redesign sets its headings in system Georgia (landing.css --heading-font), not Fraunces.
+ if p==r/'tools/index.html':continue
  s=p.read_text();h=re.search(r'<h1\b[^>]*>(.*?)</h1>',s,re.S)
  if h and re.search(r'<em\b|<i\b',h[1]):
   assert s.count('rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin')==1,p

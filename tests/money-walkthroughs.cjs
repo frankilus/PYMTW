@@ -3,7 +3,7 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8782';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true});try{
- for(const [slug,duration] of [['tools',35],['tools/family-binder',32]]){
+ for(const [slug,duration] of [['tools',35]]){ // 2026-12-16: /tools/family-binder/ became a hand-off page (Dec 12); its film lives on pymtw-household.vercel.app
  for(const [width,height] of [[1440,910],[390,844],[320,730],[768,820],[844,390],[1001,880]]){
  const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});p.setDefaultTimeout(6500);
  let errors=[],media=[];

@@ -18,7 +18,9 @@ assert vis
 vis_text=re.sub(r'<[^>]+>','',vis.group(1))
 assert vis_text==ans[0],(vis_text,ans[0])
 for t in (vis_text,ans[0]):
-    assert '$29' in t and 'one-time $29' in t and 'free to build' in t,t
+    # 2026-12-16 re-baseline: since the Dec 12 paid-binder launch the whole plan is a one-time $29 purchase
+    # (no longer 'free to build'); the FAQ states the price and that printing/PDF are included.
+    assert '$29' in t and 'costs $29' in t and 'Printing and PDF export are included' in t,t
     assert 'free Bitcoin household plan' not in t and not re.search(r'free[^.]*binder',t,re.I),t
     assert not re.search(r'guarantee|refund|limited time|only \d+ left',t,re.I),t
 assert 'href="/tools/bitcoin-household-plan/">Bitcoin household plan</a>' in vis.group(1)
@@ -27,7 +29,7 @@ h=(R/'tools/index.html').read_text(); js=(R/'tools/v7/home.js').read_text()
 assert h.count('data-binder-placement=')==1
 assert '<a class="plan-link plan-feature-link" href="/tools/bitcoin-household-plan/" data-binder-placement="tools-home-feature">' in h
 assert 'v7/home.js?v='+hashlib.sha256(js.encode()).hexdigest()[:12] in h,'home.js cache-buster matches content'
-assert 'one-time $29' in h and 'buy.stripe.com' not in h
+assert '$29 once' in h and 'buy.stripe.com' not in h  # 2026-12-16: Dec 12 redesign wording 'Guided plan and printable PDF · $29 once'
 for t in ["a[data-binder-placement]","navigator.doNotTrack==='1'","window.doNotTrack==='1'","navigator.globalPrivacyControl","typeof window.goatcounter?.count==='function'","/binder-click'","event:true","referrer:''"]:
     assert t in js,t
 print('binder price clarity ok: tax-lot FAQ ($29, visible == JSON-LD), tools-home-feature placement')

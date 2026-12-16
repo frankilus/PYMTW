@@ -48,5 +48,6 @@ async function play(route, duration) {
     await browser.close();
   }
 }
-Promise.all([play('/bitcoin/',35),play('/tools/',35),play('/tools/family-binder/',32)])
+// 2026-12-16: /tools/family-binder/ is a hand-off page since Dec 12 (no intro film on pymtw.com).
+Promise.all([play('/bitcoin/',35),play('/tools/',35)])
   .catch(e => {console.error(e);process.exitCode=1;});

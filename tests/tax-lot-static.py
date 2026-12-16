@@ -21,7 +21,9 @@ for file in p.glob('*.js'):
  text=file.read_text()
  for term in ['localStorage','sessionStorage','indexedDB','fetch(', 'XMLHttpRequest', 'sendBeacon','document.cookie','site-analytics']:
   assert term not in text,(file,term)
-for source in re.findall(r'<script[^>]*src="([^"]+)"',s):assert source in ['core.js','app.js']
+# 2026-12-16: the Dec 13 walkthrough player (/assets/lessons/play.js, no storage or network calls) was added to the page.
+assert 'localStorage' not in (r/'assets/lessons/play.js').read_text() and 'fetch(' not in (r/'assets/lessons/play.js').read_text()
+for source in re.findall(r'<script[^>]*src="([^"]+)"',s):assert source in ['core.js','app.js','/assets/lessons/play.js']
 # Validate exact approved launch edits rather than exempting entire catalog files.
 def old(name,ref=base):return subprocess.check_output(['git','show',ref+':'+name],cwd=r,text=True)
 # Launch copy and sitemap URL are already on the shipped baseline.

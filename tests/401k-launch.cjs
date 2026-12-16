@@ -10,7 +10,7 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8775';
    await page.setViewportSize({width,height:950});
    await page.goto(base+'/tools/');
    await chooseToolTopic(page,'all');
-   assert.equal(await page.locator('a.directory-tool:not(.is-external)').count(),33); // 17 calculators + checkup + 15 guides (incl. first-home, lost-my-job, car and old-401k checklists, the severance review sheet and the COBRA vs. Marketplace checklist)
+   assert.equal(await page.locator('a.directory-tool:not(.is-external)').count(),35); // 2026-12-16: 35 = 17 calculators + checkup + Money Personality quiz + 7-Day Money Reset + 15 guides (incl. first-home, lost-my-job, car and old-401k checklists, the severance review sheet and the COBRA vs. Marketplace checklist)
    assert.ok(!(await page.locator('main').innerText()).match(/coming soon|planned/i));
    const card=page.locator('a.directory-tool[href="./explain-my-401k/"]');
    assert.equal(await card.count(),1);

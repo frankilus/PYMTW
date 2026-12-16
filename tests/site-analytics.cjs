@@ -1,8 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=fs.readFileSync(require('node:path').join(__dirname,'../assets/site-analytics.js'),'utf8');
 function setup(dnt=false){const scripts=[],sends=[];let click;
-const window={location:{pathname:'/tools/',search:'?salary=SECRET',hash:'#SECRET'},navigator:{doNotTrack:dnt?'1':'0'},requestIdleCallback:fn=>fn()};
-const document={title:'Money Tools',querySelector:()=>null,addEventListener:(name,fn)=>{click=fn;},createElement:()=>({dataset:{}}),head:{appendChild(s){scripts.push(s);const c=window.goatcounter;assert.equal(c.no_onload,true);assert.equal(c.no_events,true);
+// 2026-12-16: the Dec 13 daily-return counter registers pageshow/visibilitychange listeners; it only runs on pymtw.com hosts.
+const window={location:{pathname:'/tools/',search:'?salary=SECRET',hash:'#SECRET'},navigator:{doNotTrack:dnt?'1':'0'},requestIdleCallback:fn=>fn(),addEventListener:()=>{}};
+const document={title:'Money Tools',querySelector:()=>null,addEventListener:(name,fn)=>{if(name==='click')click=fn;},createElement:()=>({dataset:{}}),head:{appendChild(s){scripts.push(s);const c=window.goatcounter;assert.equal(c.no_onload,true);assert.equal(c.no_events,true);
 // Emulate the provider's documented get_data API and its current extra query field.
 c.get_data=vars=>({p:vars?.path||c.path(),r:'https://example.com/?SECRET',q:window.location.search,t:vars?.title||c.title,e:!!vars?.event});c.count=vars=>sends.push(c.get_data(vars));s.onload();}}};
 vm.runInNewContext(code,{window,navigator:window.navigator,location:window.location,document,URL,requestIdleCallback:window.requestIdleCallback,setTimeout:fn=>fn()});

@@ -30,7 +30,7 @@ assert 'localStorage.getItem' in js and 'localStorage.setItem' not in js and 're
 for bad in ['fetch(','XMLHttpRequest','sendBeacon','document.cookie','<form','<iframe','embed.beehiiv','pymtwtools.beehiiv.com']:assert bad not in s,bad
 assert s.count('href="https://pymtw.beehiiv.com/subscribe"')==1 and 'No email or sign-up needed' in s
 tj=(R/'tools/tools.js').read_text();assert "PT.track('nl-click'" in tj and 'a[href*="beehiiv.com"]' in tj
-cat=(R/'tools/catalog.js').read_text();assert '"slug": "checklists"' in cat and re.search(r'"id": "guides".*?"slugs": \["checkup", "checklists"',cat)
+cat=(R/'tools/catalog.js').read_text();assert '"slug": "checklists"' in cat and re.search(r'"id": "guides".*?"slugs": \["checkup", "money-personality", "money-reset", "family-binder", "checklists"',cat)  # 2026-12-16: quiz, 7-Day Reset and Family Binder joined the guides group (Dec 12-13)
 assert "slug: 'checklists'" in (R/'tools/router.js').read_text()
 assert '<li><a href="/tools/checklists/">All printable checklists</a></li>' in (R/'tools/index.html').read_text()
 assert f'<loc>{URL}</loc>' in (R/'tools/sitemap.xml').read_text() and f'({URL})' in (R/'tools/llms.txt').read_text()

@@ -84,7 +84,9 @@ for tool in ('paycheck-decoder', 'explain-my-401k', 'bitcoin-tax-lot-cleanup', '
     name = 'tools/' + tool + '/index.html'
     current = (ROOT / name).read_bytes()
     expected = subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT)
-    if tool == 'bitcoin-household-plan':
+    # 2026-12-16: since the Dec 12 hand-off the household plan page no longer carries the print offer or the
+    # invitation (both moved to pymtw-household.vercel.app); it is then pinned to SHIPPED as-is.
+    if tool == 'bitcoin-household-plan' and b'    <p class="small">In the print window' in expected:
         # The preview adds exactly one static invitation after the print offer.
         before_print = b'    <p class="small">In the print window'
         invitation = '''    <aside class="family-help"><h3>Want to walk through this together?</h3>

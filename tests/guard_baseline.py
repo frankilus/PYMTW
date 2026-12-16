@@ -16,7 +16,10 @@ REVIEWED='117a2a7c8b71ff429acf2bdbca6da0b1b10a23d3'  # main after PR #37 (2026-1
 # 2026-12-07: moved to the severance-runway FAQ commit (adds 'How long will my severance last?').
 # 2026-12-09: moved to the binder price-clarity + /tools/ home placement commit (tools-home-feature, tax-lot FAQ $29).
 # 2026-12-10: moved to the /tools/ footer wordmark contrast fix.
-SHIPPED='1271196b9583b37667fd22075d87ccc8a2d7262f'
+# 2026-12-16: moved to shipped main after the Dec 12-15 owner redesign (home page, Money Tools,
+# household binder hand-off, My PYMTW, quiz, 7-Day Reset, 2027 goals, Daily Brief) went live, incl. 371bb48
+# (Dec 16: Wealth Journey link, free membership and guest-draft disclosures).
+SHIPPED='371bb48d5e17fa55a5ce215d87edac2338efc059'
 # Data files rewritten by approved scheduled jobs (the daily Bitcoin weekly-price refresh,
 # PR #97). Scope guards skip them so each refresh commit doesn't turn the suite red;
 # their contents are still checked by tests/bitcoin-200-week-moving-average-core.cjs.
@@ -325,3 +328,13 @@ THIS_PR_TESTS|={'tests/guard-baseline.cjs','tests/bitcoin-homepage.cjs','tests/b
 THIS_PR_TESTS|={'tests/guard_baseline.py','tests/bitcoin-browser.cjs','tests/bitcoin-static.py','tests/car-checklist-browser.cjs','tests/lost-my-job-checklist-browser.cjs','tests/printables-success-subscribe-browser.cjs'}
 # 2026-11-25: bitcoin-homepage and bitcoin-learning-structure guards accept the scheduled Long Game issue-link refresh on index.html.
 THIS_PR_TESTS|={'tests/bitcoin-homepage.cjs','tests/bitcoin-learning-structure.py'}
+# 2026-12-16: /tools/family-binder/ and /tools/bitcoin-household-plan/ became hand-off pages (Dec 12) that forward
+# to pymtw-household.vercel.app. Their section anchors (#sample, #options, #restore, #via-...) live on the
+# destination, so local anchor checks accept a fragment only when the page's forwarding script passes it along.
+def handoff_forwards(target,fragment):
+ target=Path(target)
+ try:text=target.read_text()
+ except OSError:return False
+ if 'id="continue"' not in text or 'https://pymtw-household.vercel.app/' not in text:return False
+ js=' '.join(p.read_text() for p in target.parent.glob('*.js'))
+ return ("'#"+fragment+"'") in js or (fragment.startswith('via-') and '#via-(' in js)

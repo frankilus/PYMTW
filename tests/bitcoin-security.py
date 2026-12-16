@@ -41,8 +41,9 @@ for href in page.links:
         p=Page();p.feed(target.read_text());assert unquote(u.fragment) in p.ids,href
     checked+=1
 home=(ROOT/'bitcoin/index.html').read_text()
-assert 'Own bitcoin? Start with a security plan' in home
-assert 'href="/bitcoin/security/" class="path" id="protect"' in home
+# 2026-12-16 re-baseline: the Dec 12 /bitcoin/ redesign dropped the 'Own bitcoin? Start with a security plan' CTA;
+# the Protect path card still leads to the security guide.
+assert re.search(r'<a href="/bitcoin/security/" class="path" id="protect"[^>]*>',home)
 assert 'bitcoin/security/' in (ROOT/'assets/bitcoin-home/home.js').read_text()
 assert '"href": "/bitcoin/security/"' in (ROOT/'pymtw.js').read_text()
 assert 'https://pymtw.com/bitcoin/security/' in (ROOT/'sitemap.xml').read_text()
@@ -54,7 +55,8 @@ for slug in ('paycheck-decoder','explain-my-401k','bitcoin-tax-lot-cleanup','bit
     if slug in ('bitcoin-tax-lot-cleanup','bitcoin-household-plan'):
         # Approved 2026-11-04 (Household Plan paywall ON with Stripe): Lemon Squeezy is gone; still analytics-free.
         assert b'lemonsqueezy' not in current.lower(),'Lemon Squeezy copy back: '+slug
-        if slug=='bitcoin-household-plan': assert b'https://buy.stripe.com/bJe6oJfJqgLo0wq3U86EU03' in current,'Stripe buy link missing'
+        # 2026-12-16: since Dec 12 checkout lives on pymtw-household.vercel.app; this page is the hand-off.
+        if slug=='bitcoin-household-plan': assert b'https://pymtw-household.vercel.app/tools/bitcoin-household-plan/' in current and b'buy.stripe.com' not in current,'household hand-off link missing'
         assert not re.search(r'<script[^>]+(?:analytics|googletagmanager)',current.decode(),re.I)
     else:
         assert current==baseline,'Private tool changed: '+slug

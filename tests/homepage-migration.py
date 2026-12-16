@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import subprocess, re, xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
-import sys;sys.path.insert(0,str(Path(__file__).resolve().parent));from guard_baseline import matches,reviewed,SHIPPED
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parent));from guard_baseline import matches,reviewed,SHIPPED,handoff_forwards
 historical = '95a2e842cd69f2fdd885be011fd87e49e9601f77'  # original pre-move homepage, for the move story only
 def original(name):
     return subprocess.check_output(['git', 'show', historical + ':' + name], cwd=root)
@@ -51,7 +51,7 @@ for name in ['index.html','bitcoin/index.html']:
         if target.is_dir(): target=target/'index.html'
         assert target.exists(), (name, ref)
         if u.fragment and target.suffix == '.html':
-            assert unquote(u.fragment) in Page(target.read_text()).ids, (name, ref, 'missing anchor')
+            assert unquote(u.fragment) in Page(target.read_text()).ids or handoff_forwards(target, unquote(u.fragment)), (name, ref, 'missing anchor')
         checked+=1
 home=(root/'index.html').read_text()
 assert 'noindex' not in home and 'new-section' not in home and 'class="review' not in home

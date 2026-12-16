@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import subprocess, os, re
 root=Path(__file__).resolve().parents[1]
-import sys;sys.path.insert(0,str(Path(__file__).resolve().parent));from guard_baseline import SHIPPED,matches,reviewed
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parent));from guard_baseline import SHIPPED,matches,reviewed,handoff_forwards
 base=SHIPPED  # shipped main 2026-11-16 (c8380d9, COBRA vs. Marketplace checklist); still flags later accidental changes
 paths=subprocess.check_output(['git','ls-tree','-r','--name-only',base],cwd=root,text=True).splitlines()
 for name in paths:
@@ -39,7 +39,7 @@ for page in files:
    if target==root/'bitcoin/index.html' and fragment not in Page(target.read_text()).ids:
     legacy_source=(root/'assets/bitcoin-home/home.js').read_text()
     assert '"'+fragment+'"' in legacy_source and fragment in Page((root/'bitcoin/explore/index.html').read_text()).ids,(page.name,ref,'missing legacy target')
-   else:assert fragment in Page(target.read_text()).ids,(page.name,ref,'anchor')
+   else:assert fragment in Page(target.read_text()).ids or handoff_forwards(target,fragment),(page.name,ref,'anchor')
   count+=1
  for attrs,code in re.findall(r'<script([^>]*)>(.*?)</script>',s,re.S):
   if 'src=' in attrs or 'application/ld+json' in attrs:continue

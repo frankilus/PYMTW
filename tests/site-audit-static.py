@@ -17,6 +17,9 @@ files=[p for p in r.rglob('*.html') if not any(x in p.parts for x in ['.git','pr
 count=0
 for p in files:
  text=p.read_text();page=Page(text)
+ # 2026-12-16: business/calculators/widget.html (Dec 12) is a noindex iframe body for partner embeds, not a page.
+ if p==r/'business/calculators/widget.html':
+  assert page.noindex and 'connect-src \'none\'' in text,p;continue
  assert len(page.description)==1,(p,'description')
  if p.name!='404.html':
   assert len(page.canonical)==1,(p,'canonical')

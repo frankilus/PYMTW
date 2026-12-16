@@ -1,8 +1,11 @@
 const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.PREVIEW_URL||'http://127.0.0.1:8769';
+// 2026-12-16: since Dec 12 inquiry-forms.js never submits on 127.0.0.1/localhost ("Preview only"). The provider
+// success/failure paths are exercised on a non-local alias of the same server; the provider stays intercepted below.
+const formBase=base.replace(/\/\/(127\.0\.0\.1|localhost)(?=[:/])/,'//pymtw-preview.test');
 (async()=>{
- const browser=await chromium.launch({headless:true,channel:'chrome'});
+ const browser=await chromium.launch({headless:true,channel:'chrome',args:['--host-resolver-rules=MAP pymtw-preview.test 127.0.0.1']});
  const page=await browser.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
  let outcome='success',requests=[];
  await page.route('**/*',async route=>{
@@ -13,7 +16,7 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8769';
    if(outcome==='pending')return; // held for timeout check; no real request is sent
    return route.fulfill({status:outcome==='http'?500:200,contentType:'application/json',body:outcome==='malformed'?'not-json':JSON.stringify({success:outcome==='success'||outcome==='http'})});
   }
-  if(req.url().startsWith(base))return route.continue();
+  if(req.url().startsWith(base)||req.url().startsWith(formBase))return route.continue();
   return route.abort(); // test never submits to providers or loads tracking
  });
  for(const width of [320,390,768,1280]){
@@ -36,8 +39,11 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8769';
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/programs.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#nav-toggle').count(),0);
- assert.ok(await page.locator('header.shell.header nav[aria-label="Main"]').isVisible());
- assert.ok(await page.locator('header.shell.header nav[aria-label="Main"] a').count()>=4);
+ // 2026-12-16: the Dec 12 redesign moved programs.html to the shared PYMTW header (header.pytop with the .pymenu drawer).
+ assert.ok(await page.locator('header.pytop').isVisible());
+ await page.click('.pymenu');assert.equal(await page.locator('.pymenu').getAttribute('aria-expanded'),'true');
+ assert.ok(await page.locator('#py-links a:visible').count()>=4);
+ await page.keyboard.press('Escape');assert.ok(await page.locator('#py-links').isHidden());
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  console.log('Mobile menus passed');
  await page.setViewportSize({width:1280,height:900});await page.goto(base+'/dca.html',{waitUntil:'domcontentloaded'});
@@ -50,16 +56,18 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:8769';
  // /digital-credit.html no longer has an inquiry form (intentionally removed 2026-11-17).
  await page.goto(base+'/digital-credit.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('form[data-inquiry-form]').count(),0,'/digital-credit.html inquiry form was intentionally removed');
+ // Local preview guard: the form says it will not send, and submitting sends nothing.
+ {await page.goto(base+'/programs.html',{waitUntil:'domcontentloaded'});const form=page.locator('form[data-inquiry-form]');await form.locator('input[type=email]').fill('test@example.invalid');for(const required of await form.locator('textarea[required], input[type=text][required]').all())await required.fill('Test inquiry details');const n=requests.length;await form.locator('button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('form[data-inquiry-form] [role=status]').textContent.includes('No message was sent'));assert.equal(requests.length,n,'local preview must not send');}
  const forms=['/programs.html','/membership.html','/corporate.html','/about.html','/book/','/workshop-professionals.html','/workshop-self-custody.html','/workshop-family.html'];
  for(const path of forms){
-  await page.goto(base+path,{waitUntil:'domcontentloaded'});const form=page.locator('form[data-inquiry-form]');assert.equal(await form.count(),1,path);
+  await page.goto(formBase+path,{waitUntil:'domcontentloaded'});const form=page.locator('form[data-inquiry-form]');assert.equal(await form.count(),1,path);
   await form.locator('input[type=email]').fill('test@example.invalid');
   for(const required of await form.locator('textarea[required], input[type=text][required]').all())await required.fill('Test inquiry details');
   outcome='success';await form.locator('button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('form[data-inquiry-form] [role=status]').textContent.includes('accepted your request'));
   assert.equal(await form.locator('input[type=email]').inputValue(),'');
  }
  console.log('Eight inquiry forms passed provider-acceptance checks');
- await page.goto(base+'/corporate.html',{waitUntil:'domcontentloaded'});const form=page.locator('form[data-inquiry-form]');
+ await page.goto(formBase+'/corporate.html',{waitUntil:'domcontentloaded'});const form=page.locator('form[data-inquiry-form]');
  const before=requests.length;await form.locator('button[type=submit]').click();assert.equal(requests.length,before,'invalid form sent');
  await page.locator('#co-email').fill('test@example.invalid');await page.locator('#co-org').fill('Test organization');await page.locator('#co-notes').fill('Test timing and goals');
  for(const failure of ['http','rejected','malformed','network','pending']){

@@ -35,7 +35,7 @@ book=(r/'book/index.html').read_text();assert 'numberOfPages' not in book and 'f
 assert 'assets/home/book-cover-960.webp' in book
 # 2026-10-26: Frank took the Starter Kit off sale. Its checkout stays blank and no page may link to Stripe.
 assert re.search(r'"starter-kit":\s*"([^"]*)"',(r/'pymtw-config.js').read_text())[1]==''
-kit=(r/'starter-kit.html').read_text();assert 'buy.stripe.com' not in kit and 'data-checkout' not in kit and '$29' not in kit.replace('$29 to print the binder','') # the only $29 is the Household Plan binder, never the retired kit
+kit=(r/'starter-kit.html').read_text();assert 'buy.stripe.com' not in kit and 'data-checkout' not in kit and '$29' not in kit.replace('$29 to print the binder','').replace('$29 once, including the printable binder','').replace('A single payment of $29 includes printing','') # 2026-12-16: wording updated with the paid-binder launch; the only $29 is the Household Plan binder, never the retired kit
 assert 'Direct Amazon link · not an affiliate link' in (r/'bitcoin/explore/index.html').read_text()
 assert (r/'favicon.ico').read_bytes()[:4]==b'\x00\x00\x01\x00'
 assert (r/'assets/og/pymtw.png').read_bytes()[16:24]==(1200).to_bytes(4,'big')+(630).to_bytes(4,'big')
@@ -48,8 +48,9 @@ for n in files:
  either(seo,n,old(n).decode()) # e.g. the reviewed tax-lot launch removed its preview noindex
  # PR #37 replaced the 2026-10-18 favicon with the reviewed /assets/brand icon set.
  # The Nov 11 checklists hub (9430efd) ships without a favicon link; do not fail the hub for that, and do not add one from this test PR.
- if n!='tools/checklists/index.html':
-  assert 'favicon.ico?v=pymtw-20261018' in s or '/assets/brand/pymtw-icon.ico?v=20261021' in s,n
+ # 2026-12-16: pages added Dec 11-15 (Daily Brief, business, hand-offs, quiz, reset) link the brand SVG icon; the widget is an iframe body.
+ if n not in ('tools/checklists/index.html','business/calculators/widget.html'):
+  assert 'favicon.ico?v=pymtw-20261018' in s or '/assets/brand/pymtw-icon.ico?v=20261021' in s or '<link rel="icon" href="/assets/brand/pymtw-icon.svg' in s,n
  if 'content="noindex"' not in s:assert 'property="og:image"' in s,n
 # Privacy-policy prose stays unchanged despite new favicon/share tags in its head.
 assert (r/'legal.html').read_text().split('<body')[1]==old('legal.html').decode().split('<body')[1] or matches('legal.html',b'')
