@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-16": {
+    "Morning": [
+      {
+        "id": "dec16-benefits",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Whose Social Security payment is due today?",
+        "summary": "December 16 is the third Wednesday. On Social Security’s regular Wednesday schedule, today is payday when the worker whose record determines the benefit was born on the 11th through the 20th of any month.",
+        "takeaway": "Before timing a bill around a deposit, check which schedule applies. People who also receive SSI or began receiving Social Security before May 1997 follow a different calendar.",
+        "source": "Social Security Administration",
+        "url": "https://www.ssa.gov/pubs/EN-05-10031-2026.pdf",
+        "thread": "ssa-december-2026"
+      },
+      {
+        "id": "btc-dec16-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin slid below $44,000 overnight",
+        "summary": "On Coinbase, bitcoin traded at $43,915 just before 7 a.m. Eastern, down 3.2% from $45,364 just before 4 p.m. Tuesday.",
+        "takeaway": "If you count bitcoin toward a near-term expense, recalculate the dollar shortfall. A 3.2% drop takes about $160 off a $5,000 holding.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-15T20:00:00Z&amp;end=2026-12-16T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "dec16-prime",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A higher prime rate could show up on your next bill",
+        "summary": "The Federal Reserve’s December 15 report shows the bank prime rate rose from 7% on December 9 to 7.25% on December 10 and held there through Monday.",
+        "takeaway": "Check whether your credit line tracks prime and when it resets. If the full increase applies, a steady $10,000 balance would cost about $25 more in interest over a year.",
+        "source": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/releases/h15/",
+        "thread": "prime-dec-2026"
+      }
+    ]
+  },
   "2026-12-15": {
     "Morning": [
       {
