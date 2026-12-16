@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   update:
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,6 +27,7 @@ jobs:
       - name: Rebuild tools/bitcoin-200-week-moving-average/data/weekly.json
         run: python3 .github/scripts/update-btc-weekly.py
       - name: Commit if changed
+        id: commit
         run: |
           if git diff --quiet -- tools/bitcoin-200-week-moving-average/data/weekly.json; then
             echo "No new data."; exit 0
@@ -34,3 +37,18 @@ jobs:
           git add tools/bitcoin-200-week-moving-average/data/weekly.json
           git commit -m "Update bitcoin weekly price data"
           git push
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: update
+    if: github.ref == 'refs/heads/main' && (needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    permissions:
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request Pages build for branch-published price history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
