@@ -38,6 +38,8 @@
 }
 [data-brief] .brief-head h1 {font-size:clamp(46px,6vw,78px)}
 .brief-head em {color:#ffce8b}
+/* Keep the italic title on the same line box while fonts resolve. */
+main[data-brief="full"] .brief-head h1 em {vertical-align:top;line-height:inherit}
 .dateline {font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:#f6e5be}
 [data-brief] .read-brief,.brief-head nav {background:#fffaf0;color:var(--pine);border-radius:30px}
 [data-brief] .read-brief {padding:13px 21px;font-size:14px;font-weight:600}
