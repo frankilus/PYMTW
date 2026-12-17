@@ -2138,20 +2138,20 @@ a.resource-card {
 }
 
 /* --- Scrollbar --- */
-::-webkit-scrollbar {
+:not(html, body)::-webkit-scrollbar {
   width: 8px;
 }
 
-::-webkit-scrollbar-track {
+:not(html, body)::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 
-::-webkit-scrollbar-thumb {
+:not(html, body)::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+:not(html, body)::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 

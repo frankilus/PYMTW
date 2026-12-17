@@ -34,7 +34,7 @@ body.pymtw-page #site-header, body.bitcoin-with-price #site-header, .navbar { to
 }
 /* Keep the alignment independent of older custom scrollbar and touch-target rules. */
 html { scrollbar-gutter:stable; }
-::-webkit-scrollbar { width:15px; }
+:not(html, body)::-webkit-scrollbar { width:15px; }
 .pymtw-brand.pymtw-brand { min-height:44px; }
 header.shell.header { height:77px; min-height:77px; }
 @media(max-width:768px) {

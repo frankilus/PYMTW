@@ -1,14 +1,6 @@
 (() => {
   const menu = document.querySelector('.pymenu');
   const topbar = menu.closest('.pytop');
-  const links = topbar.querySelector('.pylinks');
-  if (links && !links.querySelector('.my-pymtw')) {
-    const account = document.createElement('a');
-    account.href = 'https://pymtw-household.vercel.app/my/';
-    account.className = 'my-pymtw';
-    account.textContent = 'My PYMTW';
-    links.insertBefore(account, links.querySelector('.pycontact'));
-  }
   const setOpen = open => {
     menu.setAttribute('aria-expanded', String(open));
     menu.textContent = open ? 'Close' : 'Menu';

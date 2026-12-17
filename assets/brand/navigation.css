@@ -28,3 +28,90 @@ body.pymtw-page .pytop~main.pymtw-main{padding-top:0}
 @media(min-width:1001px) and (max-width:1130px){.pytop .pylinks{gap:14px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:12px}}
 
 @media(min-width:1001px) and (max-width:1180px){.pytop .pylinks{gap:12px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:11px}}
+
+/* Reserve the account entry in the first paint on every public page. */
+html:has(.pytop){scrollbar-gutter:auto}
+body .pytop .pyrow .pylinks a{font-weight:600}
+body .pytop .pyrow .pylinks .my-pymtw,
+body .pytop .pyrow .my-mobile{font-weight:660;white-space:nowrap;align-items:center;gap:5px}
+body .pytop .pyrow .my-mobile{display:none;font:660 14px/1.3 DMNav,Arial,sans-serif;color:#123e34;text-decoration:none;letter-spacing:0;min-height:44px;margin:0 18px 0 auto}
+body .pytop .pyrow :is(.my-pymtw,.my-mobile) svg{margin:0;flex:none}
+body .pytop .pyrow a.pymtw-brand{color:#123e34;font:730 21px/1.06 DMNav,Arial,sans-serif;letter-spacing:-.045em;gap:9px}
+@media(min-width:1001px) and (max-width:1240px){
+ body .pytop .pyrow a.pymtw-brand{font-size:17px}
+}
+@media(min-width:1001px) and (max-width:1080px){
+ body .pytop .pyrow .pylinks a{font-size:13.5px}
+}
+@media(max-width:1000px){
+ body .pytop .pyrow .my-mobile{display:inline-flex}
+ body .pytop .pyrow .pylinks .my-pymtw{display:none}
+}
+@media(max-width:740px){
+ body .pytop .pyrow{padding:0 4%;min-height:65px}
+ body .pytop .pyrow .my-mobile{font-size:13px;margin-right:14px}
+ body .pytop .pyrow a.pymtw-brand{font-size:16px;max-width:47%;line-height:1.04;white-space:normal;gap:6px}
+}
+@media(max-width:365px){
+ body .pytop .pyrow .my-mobile{font-size:12px;margin-right:8px;gap:3px}
+ body .pytop .pyrow .my-mobile svg{width:15px}
+ body .pytop .pyrow a.pymtw-brand{font-size:14px}
+}
+@media(max-width:740px){
+ body .pytop .pyrow .pymenu.ready{font-size:13px;gap:5px}
+ body .pytop .pyrow .pymenu.ready:after{box-sizing:border-box}
+ body .pytop .pyrow a.pymtw-brand{max-width:min(47%,calc(100% - 165px))}
+}
+@media(max-width:365px){
+ body .pytop .pyrow a.pymtw-brand{max-width:calc(100% - 155px)}
+}
+@media(min-width:1001px) and (max-width:1240px){
+ body .pytop .pyrow .pylinks .pycontact{padding-inline:10px}
+}
+@media(min-width:1001px) and (max-width:1080px){
+ body .pytop .pyrow .pylinks .pycontact{padding-inline:7px}
+}
+@media(min-width:1001px) and (max-width:1240px){
+ body .pytop .pyrow{padding-inline:16px;gap:10px}
+}
+@media(max-width:365px){
+ body .pytop .pyrow a.my-mobile svg{width:15px;margin:0}
+}
+/* Isolate the shared header from calculator, guide and dashboard styles. */
+html body .pytop{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;text-align:left;line-height:normal;background:#fcfbf7;border:0;border-bottom:1px solid #dedfd7}
+body .pytop .pyrow .pylinks{height:auto;border-radius:0;box-shadow:none;max-width:none;min-height:0;flex-wrap:nowrap}
+body .pytop .pyrow a,body .pytop .pyrow button{box-shadow:none;text-transform:none;transform:none;opacity:1;transition:none;white-space:nowrap}
+body .pytop .pyrow .pylinks a{flex:none;border-radius:0}
+body .pytop .pyrow a.pymtw-brand{white-space:normal;min-width:0;justify-content:flex-start;text-align:left}
+body .pytop .pyrow .pymtw-brand img{flex:none;display:block;width:35px;max-width:none;border-radius:10px;height:auto;margin:0}
+body .pytop .pyrow button.pymenu{border:0;margin:0;padding:0;min-width:0;height:44px}
+body .pytop .pyrow .my-mobile svg,body .pytop .pyrow .my-pymtw svg{height:18px;flex:none}
+@media(min-width:1001px){
+ body .pytop .pyrow .pylinks a.pycontact{background:#17372e;color:white;border:1px solid #17372e;border-radius:28px}
+ body .pytop .pyrow .pylinks a.pycontact:hover{background:#245b47}
+}
+@media(max-width:740px){
+ body .pytop .pyrow .pymtw-brand img{width:28px;border-radius:8px}
+}
+@media(max-width:365px){
+ body .pytop .pyrow a.pymtw-brand{max-width:calc(100% - 161px)}
+}
+.pytop .pyrow .pylinks a:before,.pytop .pyrow .pymenu:before{display:none}
+html body .pytop:has(.pymenu[aria-expanded=true]){max-height:95dvh;overflow-y:auto}
+body .pytop .pyrow a:focus-visible,body .pytop .pyrow button:focus-visible{outline:3px solid #a9480d;outline-offset:3px}
+@media print{body .pytop{display:none!important}}
+html:root{scrollbar-gutter:auto}
+@media(min-width:1241px){
+ body .pytop .pyrow .pylinks{gap:18px}
+}
+@media(min-width:1001px) and (max-width:1240px){
+ body .pytop .pyrow .pylinks{gap:clamp(10px,1.25vw,16px)}
+}
+@media(min-width:1001px) and (max-width:1080px){
+ body .pytop .pyrow .pylinks{gap:8px}
+}
+body .pytop .pyrow a.pymtw-brand{text-wrap:balance}
+body .pytop .pyrow .my-pymtw svg,body .pytop .pyrow .my-mobile svg{width:18px;stroke-width:1.8}
+@media(max-width:365px){
+ body .pytop .pyrow a.my-mobile svg{width:15px}
+}

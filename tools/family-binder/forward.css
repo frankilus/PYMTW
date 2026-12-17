@@ -1,0 +1,8 @@
+/* Show the fallback link if automatic navigation is slow or unavailable. */
+body{background:#fcfbf7;color:#17372e;font:1rem/1.5 system-ui,sans-serif;text-align:center;padding:12vh 1rem}
+a{color:inherit;text-underline-offset:.2em}
+@media (scripting:enabled){
+  main{animation:show-link 0s 1.5s backwards}
+  main:focus-within{animation:none}
+  @keyframes show-link{from{visibility:hidden}to{visibility:visible}}
+}
