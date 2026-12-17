@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Explore Bitcoin education and free money tools. Choose your next step.">
 <meta name="twitter:image:alt" content="PYMTW — Your money, in perspective. · a sailboat on a mountain lake">
 <script defer src="/assets/measure-v1.js?v=sample2" data-film="home"></script>
-<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js" defer></script><link rel="stylesheet" href="/payday/paths.css"><link rel="stylesheet" href="/payday/welcome.css?v=2ca0bb0d2c"><script defer src="/payday/welcome.js?v=76e6e633f4"></script></head>
+<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js?v=goals27" defer></script><link rel="stylesheet" href="/payday/paths.css"><link rel="stylesheet" href="/payday/welcome.css?v=2ca0bb0d2c"><script defer src="/payday/welcome.js?v=76e6e633f4"></script><link rel="stylesheet" href="/campaign/dashboard.css"></head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="pytop"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">Put Your Money to Work</a>
@@ -51,7 +51,7 @@
     <div class="container">
       <div class="intro">
         <h1 id="hero-title">Make the most of <em>what you earn.</em></h1>
-        <p class="deck">Our free tools and short lessons help you save, invest, and understand Bitcoin.</p>
+        <p class="deck">Learn to save, invest and understand Bitcoin. Track your goals in <a href="#goals">your free dashboard</a>.</p>
         <a id="watch-intro" href="/payday/story/mobile.mp4" data-stream="/payday/story/web.mp4" data-hd="/payday/story/web.mp4" aria-label="Watch our story, Did I Grow? 2 minutes 50 seconds" aria-haspopup="dialog" aria-controls="intro-player">
           <span class="story-still"><img src="/payday/story/family.jpg" width="448" height="252" alt=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg></span>
           <span class="story-invite">Watch our story <span class="runtime">2:50</span></span>
@@ -110,18 +110,28 @@
       </div>
     </div>
   </dialog>
-  <section id="goals" class="container year-feature " aria-labelledby="year-title">
-  <div class="year-panel">
-   <img class="year-view" alt="" src="/campaign/ridge.svg" width="820" height="400">
-   <div class="year-copy">
-    <p class="rubric">Financial goals</p>
-    <h2 id="year-title">What matters most<br><em>to you in 2027?</em></h2>
-    <p class="year-lead">Save more, pay down debt or get closer to a home of your own. Choose your goals and track your progress each month.</p>
-    <a class="year-cta" href="https://pymtw-household.vercel.app/my/?goals">Choose my 2027 goals <span aria-hidden="true">→</span></a>
-    <span class="year-note">No account needed</span>
-   </div>
+  <section class="container dashboard-invite home-invite" id="goals" aria-labelledby="dashboard-title">
+  <div class="invite-art">
+    <div class="invite-copy">
+      <p class="invite-label">Your financial goals</p>
+      <h2 id="dashboard-title">What will your money <br><em>do for you<span data-goal-year> in 2027</span>?</em></h2>
+      <p class="invite-description">Build a cushion, pay down debt or save for a home. Choose what matters to you and see how much to set aside each month.</p>
+      <p class="invite-benefit">A free My PYMTW account keeps your goals, budget and net worth together in one dashboard, across devices.</p>
+      <div class="invite-actions">
+        <a class="invite-create" href="https://pymtw-household.vercel.app/my/?goals"><span>Choose my <span data-goal-year>2027 </span>goals →</span></a>
+        <a href="https://pymtw-household.vercel.app/dashboard/?sample">Explore a sample dashboard</a>
+      </div>
+    </div>
+    <div class="invite-example">
+      <div class="invite-row"><strong>My goals</strong><small>Example</small></div>
+      <div class="invite-row"><span>Emergency fund</span><b>$750 of $1,000</b></div>
+      <progress value="750" max="1000" aria-label="Emergency fund">75%</progress>
+      <div class="invite-row"><span>Home down payment</span><b>$8,000 of $20,000</b></div>
+      <progress value="8000" max="20000" aria-label="Home down payment">40%</progress>
+
+    </div>
   </div>
- </section>
+</section>
   <section class="chapter container" id="situations" aria-labelledby="situations-title">
     <span id="directory"></span>
     <div class="chapter-head">

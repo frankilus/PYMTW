@@ -1,4 +1,9 @@
 (() => {
+ if (new Date().getFullYear() > 2027) {
+   document.querySelectorAll('[data-goal-year]').forEach(label => label.remove());
+ }
+ const goals = document.querySelector('.invite-goals');
+ if (goals && new Date().getFullYear() > 2027) goals.textContent = 'Choose my goals →';
  const now = new Date(), panel = document.querySelector('.year-feature');
  if (!panel || now < new Date(2027,2,1)) return;
  if (now.getFullYear()>2027){panel.hidden=true;return}
