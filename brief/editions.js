@@ -37,6 +37,44 @@ const briefHistory = {
         "url": "https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products",
         "thread": "ftc-delayed-orders"
       }
+    ],
+    "Closing": [
+      {
+        "id": "mortgage-payment",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "This week’s mortgage rate drop saves about $16 a month on a $300,000 loan",
+        "summary": "Freddie Mac’s December 17 survey put the average 30-year fixed rate at 7.15%, down from 7.23% last week.",
+        "takeaway": "On a hypothetical $300,000 loan, monthly principal and interest fall from about $2,042 to $2,026. Compare upfront fees alongside the payment. Taxes and insurance are excluded.",
+        "source": "Freddie Mac",
+        "url": "https://www.freddiemac.com/pmms",
+        "thread": "mortgage-dec17"
+      },
+      {
+        "id": "btc-dec17-afternoon",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin crossed $46,000 after its overnight rally",
+        "summary": "On Coinbase, bitcoin traded at $46,062 just before 4 p.m. Eastern, up 0.78% from $45,706 just before 7 a.m.",
+        "takeaway": "Most of the gain since Wednesday afternoon came overnight. Check the starting time on a price chart before assuming you missed a big move during the workday.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-17T11:00:00Z&amp;end=2026-12-17T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "priority-options",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Missed today’s Ground Advantage pickup? Check Friday’s options",
+        "summary": "For expected delivery before Christmas within the lower 48 states, USPS recommends mailing by Friday, December 18 for Priority Mail or Saturday, December 19 for Priority Mail Express.",
+        "takeaway": "Check the last acceptance time at your local branch before paying for Express. Friday’s standard Priority Mail option may still work for your destination.",
+        "source": "U.S. Postal Service",
+        "url": "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
+        "thread": "usps-holiday-2026"
+      }
     ]
   },
   "2026-12-16": {
