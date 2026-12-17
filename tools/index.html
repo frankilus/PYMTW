@@ -124,7 +124,7 @@
 <link rel="stylesheet" href="/assets/walkthroughs/intro-button.css?v=a4fd35a884f5">
 <meta property="og:image:type" content="image/jpeg">
 <script defer src="/assets/measure-v1.js?v=sample2" data-film="intro-tools"></script>
-<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js" defer></script></head>
+<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js?v=goals27" defer></script><link rel="stylesheet" href="/campaign/dashboard.css"></head>
 <body class="landing" id="top">
 <a class="skip-link" href="#moments">Skip to tools</a>
 
@@ -168,18 +168,27 @@
       </a>
     </div>
   </section>
-  <section id="goals" class="container year-feature compact" aria-labelledby="year-title">
-  <div class="year-panel">
-   <img class="year-view" alt="" src="/campaign/ridge.svg" width="820" height="400">
-   <div class="year-copy">
-    <p class="rubric">Goal tracker</p>
-    <h2 id="year-title">Your 2027 <em>goals</em></h2>
-    <p class="year-lead">Choose up to two goals and track your progress each month.</p>
-    <a class="year-cta" href="https://pymtw-household.vercel.app/my/?goals">Choose my 2027 goals <span aria-hidden="true">→</span></a>
-    <span class="year-note">No account needed</span>
-   </div>
+  <section class="container dashboard-invite tools-invite" id="goals" aria-labelledby="dashboard-title">
+  <div class="invite-art">
+    <div class="invite-copy">
+      <p class="invite-label">My PYMTW · Free personal dashboard</p>
+      <h2 id="dashboard-title">Track your progress <em>in one place.</em></h2>
+      <p class="invite-description">Bring your goals, budget and net worth together. A free account saves the numbers you enter and syncs them across devices.</p>
+      <div class="invite-actions">
+        <a class="invite-create" href="https://pymtw-household.vercel.app/my/?from=tools">Create my free account →</a>
+        <a href="https://pymtw-household.vercel.app/dashboard/?sample">Explore a sample dashboard</a>
+      </div>
+    </div>
+    <div class="invite-example">
+      <div class="invite-row"><strong>My goals</strong><small>Example</small></div>
+      <div class="invite-row"><span>Emergency fund</span><b>$750 of $1,000</b></div>
+      <progress value="750" max="1000" aria-label="Emergency fund">75%</progress>
+      <div class="invite-row"><span>Home down payment</span><b>$8,000 of $20,000</b></div>
+      <progress value="8000" max="20000" aria-label="Home down payment">40%</progress>
+      <a href="https://pymtw-household.vercel.app/my/?goals" class="invite-goals">Choose my 2027 goals →</a>
+    </div>
   </div>
- </section>
+</section>
   <section class="tool-directory container" id="moments" aria-label="Tool directory">
     <div class="directory-layout" hidden>
       <div class="filters">
