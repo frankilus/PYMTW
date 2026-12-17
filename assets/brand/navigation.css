@@ -115,3 +115,22 @@ body .pytop .pyrow .my-pymtw svg,body .pytop .pyrow .my-mobile svg{width:18px;st
 @media(max-width:365px){
  body .pytop .pyrow a.my-mobile svg{width:15px}
 }
+
+body footer.py-footer {box-sizing:border-box; position:static; display:block; width:100%; max-width:none; margin:0; padding:36px max(5%,calc((100% - 1120px)/2)) 22px; background:#f6f4ec; border:0; border-top:1px solid #d5dbcf; color:#244838; text-align:left; font:400 15px/1.5 DMNav,Arial,sans-serif}
+.py-footer .py-footer-inner {display:flex; justify-content:space-between; align-items:start; gap:30px}
+.py-footer .py-footer-nav {display:grid;grid-template-columns:repeat(2,minmax(112px,1fr));gap:0 30px}
+body .py-footer a {position:static;color:#224a37;font:600 14px/1.4 DMNav,Arial,sans-serif; text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+body .py-footer a:hover {text-decoration:underline}
+body .py-footer .py-signature {font-size:18px;gap:8px}
+body .py-footer p {font:inherit;color:inherit;margin:6px 0}
+.py-footer .py-fine {border-top:1px solid #d5dbcf;padding-top:14px;margin-top:20px;font-size:13px}
+@media(max-width:650px){.py-footer .py-footer-inner{display:grid;gap:14px}.py-footer .py-footer-nav{gap:0 15px}}
+@media print{body footer.py-footer{display:none}}
+body #btc-price-bar {position:static;inset:auto;z-index:auto}
+body.bitcoin-with-price .trust-bar {margin-top:0}
+@media(scripting:enabled) and (max-width:1000px){body .pytop .pymenu[aria-expanded=false]+.pylinks{display:none}}
+
+body main.py-loading:empty{min-height:75vh}
+@media(scripting:enabled) and (max-width:1000px){body .pytop .pyrow .pymenu:not(.ready){display:inline-flex;align-items:center;font-size:13px;gap:5px}body .pytop .pyrow .pymenu:not(.ready)::after{content:"";width:14px;height:6px;border-block:2px solid currentColor;box-sizing:border-box}}
+
+.py-footer .py-resources{margin-top:8px}.py-footer .py-resources summary{cursor:pointer;padding:5px 0;font-weight:600}.py-footer .py-resources a{margin-right:1em}

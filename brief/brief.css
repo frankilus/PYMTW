@@ -132,3 +132,5 @@
  .brief-feature {padding-bottom:138px}
  .brief-feature img {width:100%;height:132px;mask-image:linear-gradient(transparent,#000 45%)}
 }
+
+main[data-brief="full"]{min-height:85vh}

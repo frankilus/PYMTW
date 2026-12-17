@@ -27,5 +27,7 @@
     el('purchase').value=receipt;
   } else if(!draft&&!previous&&!args.has('restore')&&!args.has('unlock')&&el('storage').hidden){
     location.replace(el('continue').href);
+    return;
   }
+  document.documentElement.classList.add('restore');
 })();
