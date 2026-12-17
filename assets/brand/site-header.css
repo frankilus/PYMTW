@@ -68,3 +68,43 @@ header.shell.header { height:77px; min-height:77px; }
 /* The parent homepage shares the same first-row logo baseline. */
 .site-header { padding-top:14px; }
 @media(max-width:768px) { .site-header { padding-top:12px; } }
+
+/* Match the homepage wordmark. Keep footer and product branding separate. */
+@font-face{font-family:PYWordmark;src:url('/assets/fonts/dm-sans-latin.woff2') format('woff2');font-display:swap}
+:is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){
+  color:#123e34;gap:9px;font:730 21px/1.06 PYWordmark,Arial,sans-serif;
+  letter-spacing:-.045em;text-transform:none;text-align:left;white-space:normal;
+}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-name{display:none}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-tagline{
+  display:block;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;white-space:normal
+}
+:is(header,nav,#site-header) .pymtw-brand.pymtw-brand .pymtw-brand-words{
+  display:block;white-space:normal;min-width:0
+}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-icon{width:35px;height:auto;border-radius:10px}
+@media(min-width:1001px) and (max-width:1240px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:17px}
+  .pytop .pyrow{padding-inline:16px;gap:10px}
+  .pytop .pyrow .pylinks{gap:clamp(10px,1.25vw,16px)}
+  .pytop .pyrow .pylinks a{font-size:14px}
+  .pytop .pyrow .pylinks a.pycontact{padding-inline:10px}
+}
+@media(max-width:740px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:16px;line-height:1.04;max-width:47%;gap:6px}
+  :is(header,nav,#site-header) .pymtw-brand .pymtw-brand-icon{width:28px;border-radius:8px}
+}
+@media(max-width:365px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:14px}
+}
+@media(min-width:1241px){
+  .pytop .pyrow .pylinks{gap:18px}
+}
+@media(min-width:1001px) and (max-width:1080px){
+  body .pytop .pyrow .pylinks{gap:8px}
+  body .pytop .pyrow .pylinks .pycontact{padding-inline:7px}
+}
+@media(max-width:740px){
+  :is(header,nav,#site-header) .pymtw-brand,
+  :is(header,nav,#site-header) .pymtw-brand .pymtw-brand-tagline{text-wrap:balance}
+}
