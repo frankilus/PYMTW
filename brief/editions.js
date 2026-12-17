@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-17": {
+    "Morning": [
+      {
+        "id": "holiday-mail",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Mailing a gift? Today is the recommended cutoff for Ground Advantage",
+        "summary": "For expected delivery before December 25 within the lower 48 states, USPS recommends sending Ground Advantage packages and First-Class Mail by today, December 17. The Priority Mail recommendation is December 18.",
+        "takeaway": "Check your local post office’s last collection time before paying extra for faster shipping. These dates are estimates, so allow for delays.",
+        "source": "U.S. Postal Service",
+        "url": "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
+        "thread": "usps-holiday-2026"
+      },
+      {
+        "id": "btc-dec17-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin rebounded 4.4% overnight",
+        "summary": "On Coinbase, bitcoin rose from $43,767 just before 4 p.m. Eastern Wednesday to $45,706 just before 7 a.m. Thursday.",
+        "takeaway": "A $5,000 holding gained about $221 over those 15 hours before fees. If your app shows a different return, check whether it starts the clock 24 hours ago.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-16T20:00:00Z&amp;end=2026-12-17T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "late-gift",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "The seller moved your ship date. Do you have to wait?",
+        "summary": "The FTC says that if an online seller can’t ship on time, it must give you a choice. You can agree to wait or cancel for a full refund.",
+        "takeaway": "Before buying a replacement gift, check whether the seller has already shipped the original. If it hasn’t and you cancel because of the delay, save the cancellation confirmation.",
+        "source": "Federal Trade Commission",
+        "url": "https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products",
+        "thread": "ftc-delayed-orders"
+      }
+    ]
+  },
   "2026-12-16": {
     "Morning": [
       {
