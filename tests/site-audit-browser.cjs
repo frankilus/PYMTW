@@ -7,7 +7,7 @@ const catalog=require('../tools/catalog.js').flatMap(c=>c.tools);
 for(const width of [320,390,1280]){await p.setViewportSize({width,height:900});
  for(const slug of [...catalog.map(t=>t.slug),'checkup','guides/first-home','guides/lost-my-job','guides/true-cost-of-a-car','guides/true-cost-of-a-baby','guides/true-cost-of-owning-a-home','guides/true-cost-of-a-wedding']){
   // 2026-12-16: since Dec 12 these two URLs are hand-off pages that forward first-time visitors to pymtw-household.vercel.app.
-  if(['bitcoin-household-plan','family-binder'].includes(slug)){const h=fs.readFileSync(path.join(__dirname,'../tools/'+slug+'/index.html'),'utf8');assert.ok(h.includes('id="continue"')&&h.includes('href="https://pymtw-household.vercel.app/tools/'+slug+'/"'),slug+' hand-off');assert.ok(!/goatcounter|site-analytics/.test(h),slug+' tracker-free');continue;}
+  if(['bitcoin-household-plan','family-binder'].includes(slug)){const h=fs.readFileSync(path.join(__dirname,'../tools/'+slug+'/index.html'),'utf8');assert.ok(h.includes('id="continue"')&&h.includes('href="https://app.pymtw.com/tools/'+slug+'/"'),slug+' hand-off');assert.ok(!/goatcounter|site-analytics/.test(h),slug+' tracker-free');continue;}
   await p.goto(base+'/tools/'+slug+'/');await p.evaluate(()=>document.fonts.ready);
   assert.ok(await p.evaluate(()=>document.fonts.check('500 24px Fraunces')&&document.fonts.check('400 16px "DM Sans"')),slug+' fonts');
   // Include every wizard step, not just the first screen.

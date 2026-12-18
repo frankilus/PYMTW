@@ -68,12 +68,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
   // pymtw.com keeps hand-off pages that forward first-time visitors (and section anchors such as #sample) there.
   for(const slug of ['bitcoin-household-plan','family-binder']){
     const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../tools/'+slug+'/index.html'),'utf8');
-    assert.ok(html.includes('id="continue"')&&html.includes('href="https://pymtw-household.vercel.app/tools/'+slug+'/"'),slug);
+    assert.ok(html.includes('id="continue"')&&html.includes('href="https://app.pymtw.com/tools/'+slug+'/"'),slug);
     assert.ok(!/goatcounter|site-analytics|web3forms/.test(html),slug+' stays tracker-free');
     // The destination is stubbed locally (nothing leaves the box); the final URL must keep the #sample anchor.
-    const q=await b.newPage();await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base+'/'))return r.continue();if(u.startsWith('https://pymtw-household.vercel.app/'))return r.fulfill({status:200,contentType:'text/html',body:'<title>stub</title>'});return r.abort();});
-    await q.goto(base+'/tools/'+slug+'/#sample');await q.waitForURL('https://pymtw-household.vercel.app/**');
-    assert.equal(q.url(),'https://pymtw-household.vercel.app/tools/'+slug+'/#sample',slug+' forwards #sample');await q.close();
+    const q=await b.newPage();await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base+'/'))return r.continue();if(u.startsWith('https://app.pymtw.com/'))return r.fulfill({status:200,contentType:'text/html',body:'<title>stub</title>'});return r.abort();});
+    await q.goto(base+'/tools/'+slug+'/#sample');await q.waitForURL('https://app.pymtw.com/**');
+    assert.equal(q.url(),'https://app.pymtw.com/tools/'+slug+'/#sample',slug+' forwards #sample');await q.close();
   }
   assert.ok(!traffic.some(u=>u.includes('Linden')||u.includes('web3forms')));
   assert.deepEqual(errors,[]);

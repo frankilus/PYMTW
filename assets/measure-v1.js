@@ -3,7 +3,7 @@
  'use strict';
  const meta=document.currentScript.dataset;
  const store=meta.store,film=store?(store==='family'?'intro-family':null):meta.film;
- const shop='https://pymtw-household.vercel.app';
+ const shop='https://app.pymtw.com';
  const site=location.origin;
  if(store?site!==shop:!['https://pymtw.com','https://www.pymtw.com'].includes(site))return;
  const via=store&&/^#via-(home|directory|runway|drawdown|drawdown-guide|reset)(-video)?(-sample)?$/.exec(location.hash);

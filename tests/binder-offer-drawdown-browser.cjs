@@ -15,7 +15,7 @@ assert.equal((dd.match(/data-binder-placement=/g)||[]).length,2);
 assert.ok(dd.includes('A one-time payment of $29 includes the guided plan, printing and PDF export.'));
 for(const t of ['Your Bitcoin policy','A letter to your executor and family','A wallet and account inventory','A yearly review checklist'])assert.ok(dd.includes(t),t);
 assert.ok(dd.includes('first safe steps'));
-assert.ok(legal.includes('id="payments"'));assert.ok(transfer.includes("'#sample'")&&hhp.includes('href="https://pymtw-household.vercel.app/tools/bitcoin-household-plan/"'),'hand-off forwards #sample');
+assert.ok(legal.includes('id="payments"'));assert.ok(transfer.includes("'#sample'")&&hhp.includes('href="https://app.pymtw.com/tools/bitcoin-household-plan/"'),'hand-off forwards #sample');
 assert.ok(hhp.includes("connect-src 'none'")&&!/goatcounter|site-analytics|tools\.js/.test(hhp),'Household Plan page stays tracker-free');
 assert.ok(!/buy\.stripe\.com/.test(dd),'the card links to the free tool, not straight to checkout');
 assert.ok(!/guarantee|refund|limited time|only \d+ left/i.test(dd.split('id="dd-binder"')[1].split('</aside>')[0]),'no invented guarantee, refund or scarcity');

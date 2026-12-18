@@ -335,6 +335,6 @@ def handoff_forwards(target,fragment):
  target=Path(target)
  try:text=target.read_text()
  except OSError:return False
- if 'id="continue"' not in text or 'https://pymtw-household.vercel.app/' not in text:return False
+ if 'id="continue"' not in text or 'https://app.pymtw.com/' not in text:return False
  js=' '.join(p.read_text() for p in target.parent.glob('*.js'))
  return ("'#"+fragment+"'") in js or (fragment.startswith('via-') and '#via-(' in js)

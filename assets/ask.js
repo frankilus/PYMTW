@@ -2,7 +2,7 @@
 (()=>{
 if(document.querySelector('pymtw-ask')||window.top!==window.self)return
 const page=location.pathname.replace(/index[.]html$/,'')
-const web='https://pymtw.com',shop='https://pymtw-household.vercel.app'
+const web='https://pymtw.com',shop='https://app.pymtw.com'
 const guides=[
 ['/bitcoin/','#understand','Which Bitcoin path should I take?','Start with Understand for the basics. Evaluate helps you weigh trade-offs. Protect covers access and recovery if you already hold bitcoin.','path stage start begin choose understand'],
 ['/bitcoin/','#evaluate','How can I weigh the trade-offs?','Evaluate links to a money checkup, an exchange guide and a recurring purchase example. Start with the checkup if you are unsure how Bitcoin fits alongside other goals.','evaluate risks risk weigh'],
@@ -179,7 +179,7 @@ q('form').onsubmit=e=>{
  if(rank[0]?.[1])show(rank[0][0])
  else reply.textContent='I couldn’t find a clear match. Try one of the suggested questions, or ask about a budget, a goal or Bitcoin.'
 }
-const api='https://pymtw-household.vercel.app/api/ask'
+const api='https://app.pymtw.com/api/ask'
 const liveAI=[web,'https://www.pymtw.com',shop].includes(location.origin)
 const localOnly=page.startsWith('/library/')||['/tools/bitcoin-tax-lot-cleanup/','/tools/paycheck-decoder/','/tools/explain-my-401k/'].includes(page)
 if(liveAI&&!localOnly){

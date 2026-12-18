@@ -56,7 +56,7 @@ for slug in ('paycheck-decoder','explain-my-401k','bitcoin-tax-lot-cleanup','bit
         # Approved 2026-11-04 (Household Plan paywall ON with Stripe): Lemon Squeezy is gone; still analytics-free.
         assert b'lemonsqueezy' not in current.lower(),'Lemon Squeezy copy back: '+slug
         # 2026-12-16: since Dec 12 checkout lives on pymtw-household.vercel.app; this page is the hand-off.
-        if slug=='bitcoin-household-plan': assert b'https://pymtw-household.vercel.app/tools/bitcoin-household-plan/' in current and b'buy.stripe.com' not in current,'household hand-off link missing'
+        if slug=='bitcoin-household-plan': assert b'https://app.pymtw.com/tools/bitcoin-household-plan/' in current and b'buy.stripe.com' not in current,'household hand-off link missing'
         assert not re.search(r'<script[^>]+(?:analytics|googletagmanager)',current.decode(),re.I)
     else:
         assert current==baseline,'Private tool changed: '+slug

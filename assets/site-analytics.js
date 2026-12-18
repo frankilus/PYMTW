@@ -11,7 +11,7 @@
       if (previous===today) return;
       localStorage.setItem(key,today);
       const stage=previous && previous<today ? 'return_browser' : 'new_browser';
-      fetch('https://pymtw-household.vercel.app/signals',{
+      fetch('https://app.pymtw.com/signals',{
         method:'POST',body:'traffic|'+stage,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
       }).catch(()=>{});
     } catch (_) { /* No local storage, no repeat-visit estimate. */ }
