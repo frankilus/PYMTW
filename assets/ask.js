@@ -181,7 +181,7 @@ q('form').onsubmit=e=>{
 }
 const api='https://pymtw-household.vercel.app/api/ask'
 const liveAI=[web,'https://www.pymtw.com',shop].includes(location.origin)
-const localOnly=page.startsWith('/library/')||page==='/tools/bitcoin-tax-lot-cleanup/'
+const localOnly=page.startsWith('/library/')||['/tools/bitcoin-tax-lot-cleanup/','/tools/paycheck-decoder/','/tools/explain-my-401k/'].includes(page)
 if(liveAI&&!localOnly){
  const send=q('#send'),form=q('form')
  const toggle=document.createElement('button'),note=q('small')
