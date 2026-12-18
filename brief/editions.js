@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-18": {
+    "Morning": [
+      {
+        "id": "six-week-bill",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A six-week Treasury bill would miss a February 1 rent payment",
+        "summary": "The Treasury announced Thursday that its next six-week bill will be issued December 24 and mature February 4. Noncompetitive bids close Tuesday, December 22 at 11 a.m. Eastern.",
+        "takeaway": "If you’re setting aside rent, compare the maturity date with the day your landlord draws the money. This bill pays out three days after February begins.",
+        "source": "U.S. Treasury",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261217_1.pdf",
+        "thread": "treasury-six-week-dec22"
+      },
+      {
+        "id": "btc-dec18-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin fell back below Thursday morning’s price",
+        "summary": "Bitcoin traded at $44,477 on Coinbase just before 7 a.m. Eastern Friday, down 3.44% from $46,062 just before 4 p.m. Thursday. That put it below Thursday morning’s $45,706.",
+        "takeaway": "If you’re reviewing your week, compare your balance at the same time each day. Thursday afternoon to Friday morning covers only 15 hours.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-17T20:00:00Z&amp;end=2026-12-18T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "gift-card-check",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Before you load a gift card, turn it over",
+        "summary": "Shopping for a last-minute gift this weekend? The FTC warns that someone can copy a card’s number and PIN on the rack, then drain the balance after checkout.",
+        "takeaway": "Look for a scratched panel or missing sticker. Flag damaged cards to the cashier and keep the receipt so you can report a missing balance to the issuer.",
+        "source": "Federal Trade Commission",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them",
+        "thread": "gift-card-rack"
+      }
+    ]
+  },
   "2026-12-17": {
     "Morning": [
       {
