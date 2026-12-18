@@ -7,7 +7,7 @@
     button.type = 'button';
     button.textContent = help.textContent;
     button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', 'Guidance — open Ask PYMTW');
+    button.setAttribute('aria-label', 'AI guidance — open Ask PYMTW');
     button.onclick = () => {
       launcher.click();
       widget.querySelector('dialog[open]')?.addEventListener('close', () => button.focus({preventScroll:true}), {once:true});
