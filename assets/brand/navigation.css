@@ -134,3 +134,11 @@ body main.py-loading:empty{min-height:75vh}
 @media(scripting:enabled) and (max-width:1000px){body .pytop .pyrow .pymenu:not(.ready){display:inline-flex;align-items:center;font-size:13px;gap:5px}body .pytop .pyrow .pymenu:not(.ready)::after{content:"";width:14px;height:6px;border-block:2px solid currentColor;box-sizing:border-box}}
 
 .py-footer .py-resources{margin-top:8px}.py-footer .py-resources summary{cursor:pointer;padding:5px 0;font-weight:600}.py-footer .py-resources a{margin-right:1em}
+
+/* Give the wordmark a wider break than the spaces between destinations. */
+@media(min-width:1241px){
+ body .pytop .pyrow{max-width:1256px;column-gap:48px}
+}
+@media(min-width:1241px) and (max-width:1279px){
+ body .pytop .pyrow a.pymtw-brand{font-size:20px}
+}
