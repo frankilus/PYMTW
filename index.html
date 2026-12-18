@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Explore Bitcoin education and free money tools. Choose your next step.">
 <meta name="twitter:image:alt" content="PYMTW — Your money, in perspective. · a sailboat on a mountain lake">
 <script defer src="/assets/measure-v1.js?v=sample2" data-film="home"></script>
-<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js?v=goals27" defer></script><link rel="stylesheet" href="/payday/paths.css"><link rel="stylesheet" href="/payday/welcome.css?v=2ca0bb0d2c"><script defer src="/payday/welcome.js?v=76e6e633f4"></script><link rel="stylesheet" href="/campaign/dashboard.css"><link rel="stylesheet" href="/campaign/start.css"></head>
+<link rel="stylesheet" href="/campaign/goals.css"><script src="/campaign/season.js" defer></script><link rel="stylesheet" href="/payday/paths.css"><link rel="stylesheet" href="/payday/welcome.css?v=2ca0bb0d2c"><script defer src="/payday/welcome.js?v=dashboard1"></script><link rel="stylesheet" href="/campaign/dashboard.css"><link rel="stylesheet" href="/campaign/start.css?v=dashboard1"></head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="pytop"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">Put Your Money to Work</a>
@@ -51,17 +51,19 @@
     <div class="container">
       <div class="intro">
         <h1 id="hero-title">Make the most of <em>what you earn.</em></h1>
-        <p class="deck">Get a clear next step for your money. Track your goals in <a href="#goals">your free dashboard</a> as you go.</p>
+        <p class="deck">Answer five questions to get a free money plan built around your goals.</p>
         <div class="launch">
           <a class="start-plan" href="https://pymtw-household.vercel.app/dashboard/roadmap.html?from=home">Find my starting point <span aria-hidden="true">→</span></a>
-          <span>5 questions · About 2 minutes · No email needed</span>
+          <a class="peek-plan" aria-haspopup="dialog" aria-controls="maya-plan" href="https://pymtw-household.vercel.app/dashboard/roadmap.html?example=maya" aria-label="See an example plan">See example</a>
         </div>
+        <p class="start-note">About 2 minutes · No email or bank connection</p>
+
+      </div>
+    </div>
         <a id="watch-intro" href="/payday/story/mobile.mp4" data-stream="/payday/story/web.mp4" data-hd="/payday/story/web.mp4" aria-label="Watch our story, Did I Grow? 2 minutes 50 seconds" aria-haspopup="dialog" aria-controls="intro-player">
           <span class="story-still"><img src="/payday/story/family.jpg" width="448" height="252" alt=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg></span>
           <span class="story-invite">Watch our story <span class="runtime">2:50</span></span>
         </a>
-      </div>
-    </div>
   </section>
   <section class="start-here" aria-label="Starting points">
     <div class="container">
@@ -71,16 +73,7 @@
       </div>
     </div>
   </section>
-  <div class="fast-lane"><div class="container">
-    <div class="quick-find" role="search" hidden>
-        <label for="home-find" class="sr-only">Find tools, guides and services</label>
-        <div class="quick-input"><input type="search" id="home-find" autocomplete="off" maxlength="100" placeholder="Search tools and guides…"><button aria-label="Search" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button></div>
-        <div class="quick-results" hidden><p role="status"></p><div></div></div>
-      </div>
-
-        
     <div class="check-prompt"><a class="start-check" id="open-check" href="/tools/checkup/"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2-minute money checkup <span aria-hidden="true">→</span></a></div>
-  </div></div>
   <dialog id="intro-player" aria-labelledby="intro-title">
  <div class="film-head">
   <h2 id="intro-title">Did I Grow?</h2>
@@ -123,7 +116,7 @@
       <p class="invite-benefit">A free My PYMTW account keeps your goals, budget and net worth together in one dashboard, across devices.</p>
       <div class="invite-actions">
         <a class="invite-create" href="https://pymtw-household.vercel.app/my/?goals"><span>Choose my <span data-goal-year>2027 </span>goals →</span></a>
-        <a href="https://pymtw-household.vercel.app/dashboard/?sample">Explore a sample dashboard</a>
+        <a aria-haspopup="dialog" aria-controls="dashboard-demo" href="https://pymtw-household.vercel.app/dashboard/?sample">Explore a sample dashboard</a>
       </div>
     </div>
     <div class="invite-example">
@@ -145,29 +138,34 @@
     <div class="topics">
       <a class="topic" href="/tools/paycheck-decoder/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 9h6M9 13h4"/></svg>
-        <div><h3>Understand my paycheck</h3><p>See where your earnings go.</p></div><span aria-hidden="true">→</span>
+        <div><h3>Where did my pay go?</h3><p>See where your earnings go.</p></div><span aria-hidden="true">→</span>
       </a>
       <a class="topic" href="/tools/guides/lost-my-job/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/></svg>
-        <div><h3>Navigate a job loss</h3><p>Estimate how long your savings could last.</p></div><span aria-hidden="true">→</span>
+        <div><h3>What if I lose my job?</h3><p>Estimate how long your savings could last.</p></div><span aria-hidden="true">→</span>
       </a>
       <a class="topic" href="/tools/fee-x-ray/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m5 4V9m5 8V5"/></svg>
-        <div><h3>Check investment fees</h3><p>Compare the long-term cost of fees.</p></div><span aria-hidden="true">→</span>
+        <div><h3>What am I paying in fees?</h3><p>Compare the long-term cost of fees.</p></div><span aria-hidden="true">→</span>
       </a>
       <a class="topic" href="/tools/guides/first-home/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>
-        <div><h3>Plan for a first home</h3><p>Count the costs beyond the mortgage.</p></div><span aria-hidden="true">→</span>
+        <div><h3>Can I afford a home?</h3><p>Count the costs beyond the mortgage.</p></div><span aria-hidden="true">→</span>
       </a>
       <a class="topic" href="/tools/guides/old-401k/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18L12 3 3 9ZM6 12v6m6-6v6m6-6v6M3 21h18"/></svg>
-        <div><h3>Review an old 401(k)</h3><p>Compare your options after leaving a job.</p></div><span aria-hidden="true">→</span>
+        <div><h3>What about my old 401(k)?</h3><p>Compare your options after leaving a job.</p></div><span aria-hidden="true">→</span>
       </a>
       <a class="topic" href="/bitcoin/">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h6a3 3 0 1 1 0 6H8m0 0h7a3 3 0 1 1 0 6H8m1-12v12m2-15v3m3-3v3m-3 12v3m3-3v3"/></svg>
-        <div><h3>Explore Bitcoin</h3><p>Learn the basics, risks and responsibilities.</p></div><span aria-hidden="true">→</span>
+        <div><h3>How does Bitcoin work?</h3><p>Learn the basics, risks and responsibilities.</p></div><span aria-hidden="true">→</span>
       </a>
     </div>
+    <div class="tool-search"><label for="home-find">Looking for something else?</label><div class="quick-find" role="search" hidden>
+        <label for="home-find" class="sr-only">Find tools, guides and services</label>
+        <div class="quick-input"><input type="search" id="home-find" autocomplete="off" maxlength="100" placeholder="Try “rent”, “debt” or “retirement”"><button aria-label="Search" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button></div>
+        <div class="quick-results" hidden><p role="status"></p><div></div></div>
+      </div></div>
   </section>
   <section class="family chapter" aria-labelledby="household-title">
     <div class="container spread">
@@ -213,5 +211,130 @@
 <!-- Existing cookieless analytics retained. No new tracking or financial-answer events. -->
 
 <script src="/assets/site-analytics.js" defer></script>
+<dialog id="maya-plan" aria-label="Maya’s example roadmap">
+  <div class="maya-inner">
+    <div class="maya-head"><span>MAYA’S EXAMPLE ROADMAP</span><button type="button" aria-label="Close example" autofocus>×</button></div>
+<div class="maya-path"><div role="tablist" aria-label="Explore the five stages of Maya’s Wealth Journey"><button type="button" role="tab" id="maya-tab-0" tabindex="0" aria-selected="true" aria-controls="maya-panel-0">Keep</button><button type="button" role="tab" id="maya-tab-1" tabindex="-1" aria-selected="false" aria-controls="maya-panel-1">Earn</button><button type="button" role="tab" id="maya-tab-2" tabindex="-1" aria-selected="false" aria-controls="maya-panel-2">Grow</button><button type="button" role="tab" id="maya-tab-3" tabindex="-1" aria-selected="false" aria-controls="maya-panel-3">Multiply</button><button type="button" role="tab" id="maya-tab-4" tabindex="-1" aria-selected="false" aria-controls="maya-panel-4">Protect</button></div><span>Maya’s recommended focus · Keep</span></div>
+<div class="maya-body" role="tabpanel" aria-labelledby="maya-tab-0" id="maya-panel-0" tabindex="0" >
+       <section class="maya-lead">
+        <div><span>Maya’s goal · Build wealth over time</span>
+          <h2 id="maya-heading-0">Check what’s due <em>before payday</em></h2>
+          <p>Maya can cover the month’s essentials, but a bill may arrive before payday. Checking the dates helps her see what she could set aside to invest.</p>
+        </div>
+        <img src="/assets/home/maya-table.jpg" width="840" height="472" loading="lazy" alt="">
+      </section>
+      <div class="maya-detail">
+        <section><h3>Maya’s financial picture</h3>
+          <dl>
+            <dt>What’s working</dt><dd>Maya’s pay covers her essentials for the month.</dd>
+            <dt>What needs attention</dt><dd>A bill may come due before her next paycheck.</dd>
+            <dt>What she’s working toward</dt><dd>Having money to invest consistently.</dd>
+          </dl>
+        </section>
+        <section><h3>Maya’s first three steps</h3>
+          <ol>
+            <li><b>Today</b>List the payments due before her next paycheck.</li>
+            <li><b>Next payday</b>Check whether there’s room to start a cushion for surprises.</li>
+            <li><b>When she’s ready</b>Choose a goal and compare saving and investing for that time frame.</li>
+          </ol>
+        </section>
+      </div>
+      <section class="maya-timing">
+        <h3>What a few days could change</h3>
+        <p>Maya has $300 and sets aside $80 for essentials. Her $260 car payment is due Tuesday. An extra $100 from a weekend shift arrives Thursday.</p>
+        <dl><dt>Lowest balance with Tuesday’s payment</dt><dd>−$40</dd><dt>Lowest balance if the lender approves Friday</dt><dd>$60</dd></dl>
+        <p>Both schedules end with $60. Moving the payment could help Maya avoid a shortfall without increasing her income. She’ll check for fees and keep the original date until the lender confirms the change.</p>
+      </section>
+
+ <button type="button" class="maya-next" data-next="1">Next · Earn →</button>
+ </div>
+<div class="maya-body" role="tabpanel" aria-labelledby="maya-tab-1" id="maya-panel-1" tabindex="0" hidden>
+ <section class="maya-lead">
+ <div><span>Earn · Make extra hours count</span><h2 id="maya-heading-1">What’s a weekend shift <em>really worth?</em></h2><p>Maya can take home $100 for one more shift. Before giving up a Saturday with her daughter, she checks how much of that pay would actually stay in the household.</p></div>
+ <img src="/assets/home/maya-maya.jpg" width="840" height="472" loading="lazy" alt="">
+ </section>
+ <div class="maya-detail">
+ <section><h3>Maya’s financial picture</h3><dl><dt>What’s working</dt><dd>She can try one shift before committing to a regular schedule.</dd><dt>What needs attention</dt><dd>Travel and child care come out of her take-home pay.</dd><dt>What she’s working toward</dt><dd>Extra income that’s worth the time away from home.</dd></dl></section>
+ <section><h3>Maya’s first three steps</h3><ol><li><b>Before accepting</b>Confirm the hours and expected pay after deductions.</li><li><b>After the shift</b>Subtract the extra travel and child care costs.</li><li><b>Before repeating</b>Compare the money left with the time the shift took.</li></ol></section>
+ </div>
+ <section class="maya-timing"><h3>What Maya keeps from one shift</h3><p>The shift takes five hours including travel. Maya spends $10 getting there and $30 on child care.</p><dl><dt>Take-home pay</dt><dd>$100</dd><dt>After travel and child care</dt><dd>$60</dd><dt>Amount kept per hour</dt><dd>$12</dd></dl><p>Maya can now compare the shift with another way to earn. If she takes it, she has $60 to put toward her cushion, assuming no other costs.</p></section>
+ <button type="button" class="maya-next" data-next="2">Next · Grow →</button>
+ </div>
+<div class="maya-body" role="tabpanel" aria-labelledby="maya-tab-2" id="maya-panel-2" tabindex="0" hidden>
+ <section class="maya-lead">
+ <div><span>Grow · Give savings a purpose</span><h2 id="maya-heading-2">Save for a visit. <em>Plan for later.</em></h2><p>Maya wants to visit her dad next year and build wealth for her daughter’s future. The two goals have different deadlines, so she looks at them separately.</p></div>
+ <img src="/assets/home/maya-visit.jpg" width="840" height="472" loading="lazy" alt="">
+ </section>
+ <div class="maya-detail">
+ <section><h3>Maya’s financial picture</h3><dl><dt>What’s working</dt><dd>She has found $100 a month after bills and her other commitments.</dd><dt>What needs attention</dt><dd>The trip has a fixed date. An investment could lose value just when she needs the cash.</dd><dt>What she’s working toward</dt><dd>A trip she can pay for and a separate long-term plan.</dd></dl></section>
+ <section><h3>Maya’s first three steps</h3><ol><li><b>Today</b>Price the trip and decide when she’ll need the money.</li><li><b>Next payday</b>Set aside the trip money where she can access it in time.</li><li><b>Before investing</b>Compare fees, access and the losses she could handle on her longer-term goal.</li></ol></section>
+ </div>
+ <section class="maya-timing"><h3>One amount, two time frames</h3><p>Maya needs $600 in 12 months. Starting from zero, she can divide the cost by 12 to see what the trip requires.</p><dl><dt>Monthly amount available</dt><dd>$100</dd><dt>For the trip each month</dt><dd>$50</dd><dt>Left to consider for longer-term goals</dt><dd>$50</dd></dl><p>After 12 deposits she would have set aside $600 for the trip. The other $50 a month adds up to $600 in contributions over a year, before any gains, losses or fees.</p></section>
+ <button type="button" class="maya-next" data-next="3">Next · Multiply →</button>
+ </div>
+<div class="maya-body" role="tabpanel" aria-labelledby="maya-tab-3" id="maya-panel-3" tabindex="0" hidden>
+ <section class="maya-lead">
+ <div><span>Multiply · Rely less on a paycheck</span><h2 id="maya-heading-3">How much could her <em>assets cover?</em></h2><p>Later in her journey, Maya wants to know how much of her spending she could cover without using her paycheck. She compares one month’s expenses with income her assets actually paid.</p></div>
+ <img src="/assets/home/maya-statement.jpg" width="840" height="472" loading="lazy" alt="">
+ </section>
+ <div class="maya-detail">
+ <section><h3>Maya’s financial picture</h3><dl><dt>What’s working</dt><dd>She can separate pay from interest and cash distributions.</dd><dt>What needs attention</dt><dd>One good month may be unusual. Changes in market value aren’t cash payments.</dd><dt>What she’s working toward</dt><dd>A clearer picture of how much she still relies on work income.</dd></dl></section>
+ <section><h3>Maya’s first three steps</h3><ol><li><b>Choose a month</b>Add up actual household expenses for that month.</li><li><b>Match the dates</b>Total the interest and distributions received in the same month. Exclude deposits and transfers.</li><li><b>Next month</b>Repeat the comparison and check whether income or expenses changed.</li></ol></section>
+ </div>
+ <section class="maya-timing"><h3>What 10% coverage means</h3><p>In this example month, Maya spent $2,500 and received $250 in cash income from her assets.</p><dl><dt>Share of expenses covered</dt><dd>$250 ÷ $2,500 = 10%</dd><dt>Still needed from other sources</dt><dd>$2,250</dd></dl><p>If she spent the same amount but received only $125 next month, coverage would fall to 5%. Tracking several months helps her see how reliable that income is.</p></section>
+ <button type="button" class="maya-next" data-next="4">Next · Protect →</button>
+ </div>
+<div class="maya-body" role="tabpanel" aria-labelledby="maya-tab-4" id="maya-panel-4" tabindex="0" hidden>
+ <section class="maya-lead">
+ <div><span>Protect · Protect the people she loves</span><h2 id="maya-heading-4">Could someone else <em>step in?</em></h2><p>If Maya couldn’t handle the household bills for a week, would someone know what was due? She asks her sister to walk through the first few tasks with her.</p></div>
+ <img src="/assets/home/maya-maya.jpg" width="840" height="472" loading="lazy" alt="">
+ </section>
+ <div class="maya-detail">
+ <section><h3>Maya’s financial picture</h3><dl><dt>What’s working</dt><dd>She already has a list of bills and payment dates.</dd><dt>What needs attention</dt><dd>Her sister doesn’t yet know where to find instructions or which payments are automatic.</dd><dt>What she’s working toward</dt><dd>A handoff her family can follow under pressure.</dd></dl></section>
+ <section><h3>Maya’s first three steps</h3><ol><li><b>Today</b>List the next bills, due dates and which ones are automatic.</li><li><b>This week</b>Show her sister where to find instructions and whom to contact.</li><li><b>After a change</b>Update the list and repeat the walkthrough together.</li></ol></section>
+ </div>
+ <section class="maya-timing"><h3>A five-minute handoff check</h3><p>Maya asks her sister to use the instructions to find the next payment, check whether it’s automatic and locate the provider’s contact details.</p><dl><dt>Before adding the missing contact</dt><dd>2 of 3 found</dd><dt>After updating the instructions</dt><dd>3 of 3 found</dd></dl><p>Her sister can now find the answers. The list doesn’t grant account access or authority to act. Maya keeps passwords, PINs and recovery phrases out of the instructions.</p></section>
+ <button type="button" class="maya-next" data-next="0">← Back to Keep</button>
+ </div>
+    <div class="maya-foot"><small>Fictional example · Your plan stays separate</small><a href="https://pymtw-household.vercel.app/dashboard/roadmap.html?from=home">Find my starting point →</a></div>
+  </div>
+</dialog>
+
+<dialog id="dashboard-demo" aria-label="Sample My PYMTW dashboard">
+ <div class="maya-inner">
+ <div class="maya-head"><span>My PYMTW · Sample dashboard</span><button type="button" aria-label="Close sample dashboard" autofocus>×</button></div>
+ <div class="maya-path"><div role="tablist" aria-label="Explore the sample dashboard"><button type="button" role="tab" id="demo-tab-0" aria-controls="demo-page-0" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="demo-tab-1" aria-controls="demo-page-1" aria-selected="false" tabindex="-1">Budget</button><button type="button" role="tab" id="demo-tab-2" aria-controls="demo-page-2" aria-selected="false" tabindex="-1">Goals</button><button type="button" role="tab" id="demo-tab-3" aria-controls="demo-page-3" aria-selected="false" tabindex="-1">Net worth</button><button type="button" role="tab" id="demo-tab-4" aria-controls="demo-page-4" aria-selected="false" tabindex="-1">Check-in</button></div></div>
+ <div class="maya-body" role="tabpanel" id="demo-page-0" aria-labelledby="demo-tab-0" tabindex="0" >
+ <section class="maya-lead"><div><span>December 2026 · My money plan</span><h2>You set aside <em>$280</em></h2><p>That’s $80 more than in November. Your emergency fund is now $20 away from its next milestone of $300.</p></div><img src="/assets/home/maya-maya.jpg" loading="lazy" width="840" height="472" alt=""></section>
+ <section class="maya-timing"><h3>My goals</h3><div class="invite-row"><span>Emergency fund</span><b>$280 of $400</b></div>
+      <progress value="280" max="400" aria-label="Emergency fund">70%</progress>
+      <div class="invite-row"><span>Home down payment</span><b>$12,800 of $20,000</b></div>
+      <progress value="12800" max="20000" aria-label="Home down payment">64%</progress>
+</section>
+ <button class="maya-next" type="button" data-next="2">Explore my goals →</button></div>
+<div class="maya-body" role="tabpanel" id="demo-page-1" aria-labelledby="demo-tab-1" tabindex="0" hidden>
+ <section class="maya-lead"><div><span>January 2027 · Looking ahead</span><h2>Will rent fit <em>before payday?</em></h2><p>The month balances, but rent is due on January 2. With $600 to start and payday on January 5, the timing leaves a $900 gap.</p></div><img src="/assets/home/maya-statement.jpg" loading="lazy" width="840" height="472" alt=""></section>
+ <section class="maya-timing"><h3>My January plan</h3><dl><dt>Take-home pay</dt><dd>$4,400</dd><dt>Bills and spending</dt><dd>−$2,810</dd><dt>Home down payment</dt><dd>−$500</dd><dt>Left to assign</dt><dd>$1,090</dd></dl></section>
+ <button class="maya-next" type="button" data-next="2">See where the $500 goes →</button></div>
+<div class="maya-body" role="tabpanel" id="demo-page-2" aria-labelledby="demo-tab-2" tabindex="0" hidden>
+ <section class="maya-lead"><div><span>My goals · 2027</span><h2>Two goals, <em>one plan</em></h2><p>With $120 left to save for emergencies, five deposits of up to $25 would finish the fund. The January budget also sets aside $500 for a home.</p></div><img src="/assets/home/maya-car.jpg" loading="lazy" width="840" height="472" alt=""></section>
+ <section class="maya-timing"><h3>My progress</h3><div class="invite-row"><span>Emergency fund</span><b>$280 of $400</b></div>
+      <progress value="280" max="400" aria-label="Emergency fund">70%</progress>
+      <div class="invite-row"><span>Home down payment</span><b>$12,800 of $20,000</b></div>
+      <progress value="12800" max="20000" aria-label="Home down payment">64%</progress>
+</section>
+ <button class="maya-next" type="button" data-next="1">Review January’s budget →</button></div>
+<div class="maya-body" role="tabpanel" id="demo-page-3" aria-labelledby="demo-tab-3" tabindex="0" hidden>
+ <section class="maya-lead"><div><span>December 1, 2026 · My balance sheet</span><h2>Net worth rose <em>$870</em></h2><p>Since November 1, assets grew by $870 and debt stayed the same. Bitcoin holdings increased from 0.020 to 0.022 BTC. Their value is already included in assets.</p></div><img src="/assets/home/maya-table.jpg" loading="lazy" width="840" height="472" alt=""></section>
+ <section class="maya-timing"><h3>What I own and owe</h3><dl><dt>Total assets</dt><dd>$29,620</dd><dt>Total debts</dt><dd>−$5,000</dd><dt>Net worth</dt><dd>$24,620</dd></dl></section>
+ <button class="maya-next" type="button" data-next="4">See my monthly check-in →</button></div>
+<div class="maya-body" role="tabpanel" id="demo-page-4" aria-labelledby="demo-tab-4" tabindex="0" hidden>
+ <section class="maya-lead"><div><span>December 2026 · My money story</span><h2>A month of <em>steady saving</em></h2><p>You covered expenses without borrowing or drawing on savings. On January 5, check your emergency fund balance and the date of your next deposit.</p></div><img src="/assets/home/maya-visit.jpg" loading="lazy" width="840" height="472" alt=""></section>
+ <section class="maya-timing"><h3>My monthly check-in</h3><dl><dt>Take-home pay</dt><dd>$4,400</dd><dt>Set aside in November</dt><dd>$200</dd><dt>Set aside in December</dt><dd>$280</dd><dt>Change</dt><dd>+$80</dd></dl></section>
+ <button class="maya-next" type="button" data-next="3">See my balance sheet →</button></div>
+
+ <div class="maya-foot"><small>Fictional household · Your plan stays separate</small><a href="https://pymtw-household.vercel.app/my/?goals"><span>Choose my <span data-goal-year>2027 </span>goals →</span></a></div>
+ </div>
+</dialog>
 </body>
 </html>
