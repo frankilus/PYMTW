@@ -33,9 +33,8 @@ document.getElementById('choose-path').addEventListener('click',()=>{
  d.querySelectorAll('[data-next]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.next)));
  link.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();select(0,false);link.focus({preventScroll:true});d.showModal();d.querySelector('.maya-body').scrollTop=0;
+  e.preventDefault();select(0,false);link.focus({preventScroll:true});d.onclose=()=>link.focus({preventScroll:true});d.showModal();d.querySelector('.maya-body').scrollTop=0;
  });
  d.querySelector('.maya-head button').onclick=()=>d.close();
  d.onclick=e=>{if(e.target===d)d.close()};
- d.onclose=()=>link.focus({preventScroll:true})
 });
