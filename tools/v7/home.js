@@ -49,7 +49,7 @@
  const guideData=(window.PT_GUIDES||[]).map(g=>({slug:g.slug,title:g.name,desc:g.desc,live:true,kind:g.kind||'guide',icon:g.v7icon||'book',kw:(g.kw||[]).join(' ')}));
  const extData=(window.PT_EXTERNAL||[]).map(e=>({slug:e.slug,url:e.url,title:e.name,desc:e.desc,live:true,kind:'external',icon:e.v7icon||'bitcoin',kw:(e.kw||[]).join(' ')})); // sister-site links, opened in a new tab
  const dirData=[...toolData.map(t=>({...t,kind:'tool'})),...guideData.filter(g=>!toolData.some(t=>t.slug===g.slug)),...extData];
- const kindLabel={guide:'Guide',start:'Start here',external:'External site'};
+ const kindLabel={guide:'Guide',start:'Start here',external:'PYMTW tool'};
  function toolURL(t){if(t.url)return t.url;const path=t.slug.split('/').map(encodeURIComponent).join('/');return './'+path+'/';}
  function markup(t){
   const heading=selected==='all'&&!query.trim()?'h4':'h3';
@@ -132,7 +132,7 @@
   $('#tool-list-desc').textContent=selected==='bitcoin'?'Plan for your household, explore scenarios and organize your records.':category.desc;
   const items=groups.flatMap(c=>c.items),tools=items.filter(t=>t.kind==='tool').length,exts=items.filter(t=>t.kind==='external').length,guides=items.length-tools-exts;
   $('.back').hidden=items.length<7;
-  const parts=[tools?`${tools} ${tools===1?'tool':'tools'}`:'',guides?`${guides} ${guides===1?'guide':'guides'}`:'',exts?`${exts} external ${exts===1?'link':'links'}`:''].filter(Boolean);
+  const parts=[tools?`${tools} ${tools===1?'tool':'tools'}`:'',guides?`${guides} ${guides===1?'guide':'guides'}`:'',exts?`${exts} additional ${exts===1?'tool':'tools'}`:''].filter(Boolean);
   const label=parts.length>2?parts.slice(0,-1).join(', ')+' & '+parts[parts.length-1]:parts.join(' & ');
   $('#tool-count').textContent=`${label}${selected==='all'?' in all topics':' in '+category.name.toLowerCase()}`;
   $$('.category-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===selected)));
