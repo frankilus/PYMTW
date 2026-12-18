@@ -37,6 +37,48 @@ const briefHistory = {
         "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them",
         "thread": "gift-card-rack"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-dec18-rebound",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin recovered $1,160 by 4 p.m. Eastern",
+        "summary": "On Coinbase, bitcoin rose from $44,477 just before 7 a.m. to $45,637 just before 4 p.m. Friday, a 2.61% rebound. It still trailed Thursday’s 4 p.m. reading of $46,062.",
+        "takeaway": "A price alert can show a gain since breakfast and a loss over 24 hours. Check where the clock starts before you compare the two.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-18T11:00:00Z&amp;end=2026-12-18T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "bill-dec18-maturity",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Two six-week bills, two different paydays",
+        "summary": "Friday’s Treasury table showed a 4.21% annualized yield for the six-week bill due January 28. The bill in this morning’s brief matures February 4. Its auction is Tuesday.",
+        "takeaway": "For a February 1 rent payment, that week matters. Check the maturity date on the order screen. Friday’s yield is no promise of Tuesday’s rate.",
+        "source": "U.S. Treasury",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value_month=202612",
+        "thread": "treasury-six-week-dec22",
+        "extraSource": "Auction announcement",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261217_1.pdf"
+      },
+      {
+        "id": "dec18-real-yield",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "What would it take for inflation protection to pay off?",
+        "summary": "Friday’s 10-year Treasury yield was 4.98%. The inflation-protected 10-year yield was 2.84% above inflation. The gap was 2.14 percentage points.",
+        "takeaway": "Think of the gap as a rough break-even rate. If inflation averages more than that over the decade, the inflation-protected bond could come out ahead before taxes. The gap doesn’t tell you what inflation will be.",
+        "source": "U.S. Treasury",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612",
+        "thread": "dec18-inflation-gap",
+        "extraSource": "Inflation-protected yields",
+        "extraUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&amp;field_tdr_date_value_month=202612"
+      }
     ]
   },
   "2026-12-17": {
