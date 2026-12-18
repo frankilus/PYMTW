@@ -137,7 +137,7 @@ function show(item){
  const [path,fragment]=item
  if(path===page&&!fragment)return
  const dest=/^\/(dashboard|my|library|reminders)\//.test(path)||['/tools/bitcoin-household-plan/','/tools/family-binder/'].includes(path)?shop:web
- link.href=path===page?fragment:dest+path+fragment
+ link.href=path===page?fragment:(/^\/(dashboard|my|reminders)\//.test(path)?'https://app.pymtw.com':dest)+path+fragment
  link.textContent=path===page?'Show me on this page →':item[5]?'Open '+item[5]+' →':path==='/my/'?'Open My Account →':path.startsWith('/dashboard/')?'Open in My PYMTW →':path.startsWith('/tools/')?'Open the tool →':'Go to this page →'
  link.onclick=e=>{
   panel.close()
