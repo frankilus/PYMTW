@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Test history recovery and price safeguards
+        run: python3 -B .github/scripts/test-btc-weekly.py
       - name: Rebuild tools/bitcoin-200-week-moving-average/data/weekly.json
         run: python3 .github/scripts/update-btc-weekly.py
       - name: Commit if changed
