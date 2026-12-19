@@ -820,6 +820,14 @@ function scenarioQuery(raw,t){
    show(row)
    return
   }
+  if(/\b(bitcoin|btc)\b/.test(t)&&/\b(inherit\w*|estate|heirs?|beneficiar\w*|executor|legacy|death|dies?|pass away|passed away)\b/.test(t)){
+   const row=['/tools/bitcoin-household-plan/','#sample-bitcoin','Bitcoin inheritance','Start with the free Bitcoin Household Plan sample. It shows how a family can locate records, identify contacts and check who has authority to act. Keep keys and recovery words out of the plan and chat. For legal authority, ask an estate attorney.','','the Bitcoin inheritance sample']
+   remember({row,label:row[2]});show(row);return
+  }
+  if(/\b(phone|device|computer|laptop|tablet|browser)\b/.test(t)&&/\b(another|new|second|other|different|switch|across|sync)\b/.test(t)&&/\b(plan|dashboard|progress|goals?|budget|py[m]?tw|account|sign in|sync)\b/.test(t)){
+   const row=[...account];row[3]='Save your draft to My PYMTW on the original device first. On the other device, request a sign-in link with the same email address. Open that link in the browser where you requested it. Your saved goals and budget sync automatically.'
+   remember({row,label:row[2]});show(row);return
+  }
   if(clarify(t,question))return
   if(previous&&/^(?:please |can you |could you |lets |just )?(?:put .* (?:numbers|dollars)|show .* (?:figures|dollars|numbers)|use .*example|.*worked example|give me an example|.*illustrate|.*example with|.*with numbers|.*example please)/.test(t)&&!/(another topic|instead)/.test(t))return explain(previous,true)
   if(/^(go back|previous topic|back)$/.test(t)&&trail.length>1)return back.click()
