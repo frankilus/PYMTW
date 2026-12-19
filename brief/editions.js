@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-19": {
+    "Morning": [
+      {
+        "id": "christmas-week-hours",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "The stock market closes three hours early on Christmas Eve",
+        "summary": "The New York Stock Exchange is closed for the weekend. Next week, regular stock trading ends at 1 p.m. Eastern on Thursday, December 24. The exchange stays closed Friday for Christmas.",
+        "takeaway": "If you’re counting on money from a sale for a holiday bill, check when your broker will let you withdraw it. A trade and a bank deposit can happen on different days.",
+        "source": "NYSE",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "thread": "nyse-christmas-2026"
+      },
+      {
+        "id": "btc-dec19-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin climbed above $47,000 while Wall Street slept",
+        "summary": "On Coinbase, bitcoin rose from $45,637 just before 4 p.m. Eastern Friday to $47,193 just before 7 a.m. Saturday. That’s a 3.41% gain in 15 hours.",
+        "takeaway": "If your brokerage still shows Friday’s closing value for a bitcoin fund, check the timestamp. Bitcoin keeps trading over the weekend, and Monday’s opening price can be different.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-18T20:00:00Z&amp;end=2026-12-19T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "holiday-text-link",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Waiting for a package? Look for the link you shouldn’t tap",
+        "summary": "With Christmas six days away, a text about a missing address can feel urgent. The U.S. Postal Inspection Service says USPS tracking texts must be requested and don’t include links.",
+        "takeaway": "Leave the message alone. Get the tracking number from your order confirmation and type it into the Postal Service’s website yourself.",
+        "source": "U.S. Postal Inspection Service",
+        "url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
+        "thread": "usps-text-safety"
+      }
+    ]
+  },
   "2026-12-18": {
     "Morning": [
       {
