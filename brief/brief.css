@@ -136,3 +136,5 @@ main[data-brief="full"] .brief-head h1 em {vertical-align:top;line-height:inheri
 }
 
 main[data-brief="full"]{min-height:85vh}
+
+.edition-context{padding:14px 18px;margin:16px 0;border-radius:14px;background:#edf3eb;color:#234338;font:15px/1.55 "DM Sans",sans-serif}.edition-context a{color:inherit;text-decoration:underline}

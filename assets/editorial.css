@@ -1,0 +1,16 @@
+
+.ed-note{box-sizing:border-box;background:#f2f5ec;color:#163f35;border-radius:16px;padding:clamp(16px,2vw,25px);margin:18px auto;max-width:100%;text-align:left;font:400 16px/1.55 "DM Sans",sans-serif;overflow-wrap:anywhere}
+.ed-note b,.ed-note summary{color:#853c1a;font-size:15px;font-weight:700}
+.ed-note summary{cursor:pointer}
+.ed-note a{color:#174939;text-decoration:underline}
+.ed-note p,.ed-note output{display:block;margin:7px 0;color:#173e35;font:inherit}
+.ed-note button,.ed-note select{border:1px solid #789287;background:white;color:#163f35;font:inherit;border-radius:14px;padding:8px 14px;cursor:pointer;margin:6px 0}
+.ed-note button{color:white;background:#143e34;font-weight:600;font-size:14px}
+.ed-note input{width:18px;height:18px;vertical-align:middle}
+.ed-note label{cursor:pointer;color:inherit}
+#calc-projection .calc-proj-card{min-width:0;overflow-wrap:anywhere}
+#calc-projection .calc-proj-change{color:#174b3c}
+#calc-projection .calc-proj-card:nth-child(-n+2) .calc-proj-change{color:#943b1b}
+
+#calc-projection .calc-proj-card:nth-child(-n+2) .calc-proj-change{background:#f8eee6}
+@media(max-width:710px){#calc-projection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#calc-projection-grid .calc-proj-card:nth-child(3){grid-column:1/-1;background:#edf4ee}#calc-projection-grid .calc-proj-card{padding:16px 6px}}

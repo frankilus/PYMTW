@@ -152,8 +152,7 @@
 (function initPerformance() {
   // ============================================
   // Annual return data (%) — 2011 to 2025
-  // Sources: SlickCharts, CoinGlass, NYU Stern,
-  // World Gold Council, Bloomberg, Case-Shiller
+  // Source links and calculation conventions in performance.html#sources
   // ============================================
   var YEARS = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
@@ -161,32 +160,32 @@
     bitcoin: {
       name: 'Bitcoin',
       color: '#f7931a',
-      returns: [1473.0, 186.0, 5507.0, -58.0, 35.0, 125.0, 1369.0, -73.6, 92.2, 303.0, 59.7, -64.3, 155.4, 121.1, -6.3]
+      returns: [1390.0, 203.58, 5327.41, -57.77, 37.69, 123.74, 1216.38, -69.35, 86.78, 299.7, 63.34, -64.78, 153.91, 119.83, -4.56]
     },
     sp500: {
       name: 'S&P 500',
       color: '#4285f4',
-      returns: [2.1, 16.0, 32.4, 13.7, 1.4, 12.0, 21.8, -4.4, 31.5, 18.4, 28.7, -18.1, 26.3, 25.0, 17.9]
+      returns: [2.11, 16, 32.39, 13.69, 1.38, 11.96, 21.83, -4.38, 31.49, 18.4, 28.71, -18.11, 26.29, 25.02, 17.88]
     },
     nasdaq: {
       name: 'NASDAQ',
       color: '#8b5cf6',
-      returns: [-1.0, 17.5, 40.1, 14.7, 7.0, 8.9, 29.6, -3.0, 36.7, 44.9, 22.2, -32.5, 44.6, 29.6, 21.1]
+      returns: [-0.83, 17.45, 40.12, 14.75, 6.96, 8.87, 29.64, -2.84, 36.69, 44.92, 22.18, -32.54, 44.64, 29.57, 21.14]
     },
     gold: {
       name: 'Gold',
       color: '#ffd700',
-      returns: [10.1, 7.1, -28.0, -1.8, -10.4, 8.6, 13.2, -1.6, 18.3, 25.1, -3.7, -0.4, 13.1, 27.2, 64.6]
+      returns: [12.02, 5.68, -27.61, 0.12, -12.11, 8.1, 12.66, -0.93, 19.08, 24.17, -3.75, 0.55, 13.26, 25.96, 66.22]
     },
     bonds: {
       name: 'Bonds',
       color: '#22c55e',
-      returns: [7.8, 4.2, -2.0, 6.0, 0.5, 2.6, 3.5, 0.0, 8.7, 7.5, -1.5, -13.0, 5.5, 1.3, 7.1]
+      returns: [7.84, 4.21, -2.02, 5.97, 0.55, 2.65, 3.54, 0.01, 8.72, 7.51, -1.54, -13.01, 5.53, 1.25, 7.3]
     },
     realestate: {
-      name: 'Real Estate',
+      name: 'US home prices',
       color: '#ef4444',
-      returns: [-3.9, 6.4, 10.7, 4.5, 5.2, 5.3, 6.2, 4.5, 3.7, 10.4, 18.9, 5.6, 5.7, 4.0, 3.5]
+      returns: [-3.89, 6.44, 10.72, 4.5, 5.19, 5.3, 6.2, 4.52, 3.68, 10.42, 18.86, 5.63, 5.67, 4.0, 1.17]
     }
   };
 
@@ -272,23 +271,13 @@
 
   // ---- Hero Stats ----
   function updateHeroStats() {
-    var totalReturn = calculateTotalReturn('bitcoin', YEARS[0], YEARS[YEARS.length - 1]);
-    var bw = getBestWorstYear('bitcoin', YEARS[0], YEARS[YEARS.length - 1]);
-    var topCount = 0;
-    for (var i = 0; i < YEARS.length; i++) {
-      var btcReturn = ASSETS.bitcoin.returns[i];
-      var isTop = true;
-      for (var j = 1; j < ASSET_ORDER.length; j++) {
-        if (ASSETS[ASSET_ORDER[j]].returns[i] > btcReturn) { isTop = false; break; }
-      }
-      if (isTop) topCount++;
-    }
-
+    var bw=getBestWorstYear('bitcoin', YEARS[0], YEARS[YEARS.length-1]);
+    var topCount=ASSETS.bitcoin.returns.filter(x=>x<0).length;
     var heroTotal = document.getElementById('perf-hero-total-return');
     var heroBest = document.getElementById('perf-hero-best-year');
     var heroTop = document.getElementById('perf-hero-top-count');
 
-    if (heroTotal) heroTotal.textContent = formatPercent(totalReturn);
+    if (heroTotal) heroTotal.textContent = formatPercent(bw.worst.value)+' ('+bw.worst.year+')';
     if (heroBest) heroBest.textContent = formatPercent(bw.best.value) + ' (' + bw.best.year + ')';
     if (heroTop) heroTop.textContent = topCount + ' of ' + YEARS.length;
   }
@@ -553,6 +542,7 @@
 
   // ---- KPI Cards ----
   function renderKPIs(period) {
+    renderInsights(period);
     var range = getYearRange(period);
     var grid = document.getElementById('perf-kpi-grid');
     if (!grid) return;
@@ -652,66 +642,28 @@
   }
 
   // ---- Insights ----
-  function renderInsights() {
-    var grid = document.getElementById('perf-insights-grid');
-    if (!grid) return;
 
-    // Insight 1: Years Bitcoin was #1
-    var topCount = 0;
-    for (var i = 0; i < YEARS.length; i++) {
-      var btcReturn = ASSETS.bitcoin.returns[i];
-      var isTop = true;
-      for (var j = 1; j < ASSET_ORDER.length; j++) {
-        if (ASSETS[ASSET_ORDER[j]].returns[i] > btcReturn) { isTop = false; break; }
-      }
-      if (isTop) topCount++;
-    }
-
-    // Insight 2: $100 growth comparison
-    var btcGrowth = calculateGrowth('bitcoin', YEARS[0], YEARS[YEARS.length - 1]);
-    var spGrowth = calculateGrowth('sp500', YEARS[0], YEARS[YEARS.length - 1]);
-    var btcFinal = btcGrowth[btcGrowth.length - 1];
-    var spFinal = spGrowth[spGrowth.length - 1];
-
-    // Insight 3: CAGR comparison
-    var btcCAGR = calculateCAGR('bitcoin', YEARS[0], YEARS[YEARS.length - 1]);
-    var bestTraditionalCAGR = 0;
-    var bestTraditionalName = '';
-    for (var k = 1; k < ASSET_ORDER.length; k++) {
-      var c = calculateCAGR(ASSET_ORDER[k], YEARS[0], YEARS[YEARS.length - 1]);
-      if (c > bestTraditionalCAGR) {
-        bestTraditionalCAGR = c;
-        bestTraditionalName = ASSETS[ASSET_ORDER[k]].name;
-      }
-    }
-    var cagrMultiple = bestTraditionalCAGR > 0 ? (btcCAGR / bestTraditionalCAGR).toFixed(0) : '?';
-
-    var html = '';
-
-    // Card 1
-    html += '<div class="perf-insight-card reveal visible">';
-    html += '<div class="perf-insight-icon">\uD83C\uDFC6</div>';
-    html += '<div class="perf-insight-value">' + topCount + ' of ' + YEARS.length + ' Years</div>';
-    html += '<div class="perf-insight-desc">Bitcoin was the #1 performing asset class, outperforming stocks, gold, bonds, and real estate.</div>';
-    html += '</div>';
-
-    // Card 2
-    html += '<div class="perf-insight-card reveal visible">';
-    html += '<div class="perf-insight-icon">\uD83D\uDCB0</div>';
-    html += '<div class="perf-insight-value">' + formatDollar(btcFinal) + '</div>';
-    html += '<div class="perf-insight-desc">What $100 invested in Bitcoin in ' + (YEARS[0] - 1) + ' would be worth today, compared to ' + formatDollar(spFinal) + ' in the S&P 500.</div>';
-    html += '</div>';
-
-    // Card 3
-    html += '<div class="perf-insight-card reveal visible">';
-    html += '<div class="perf-insight-icon">\uD83D\uDE80</div>';
-    html += '<div class="perf-insight-value">' + cagrMultiple + 'x Higher CAGR</div>';
-    html += '<div class="perf-insight-desc">Bitcoin\'s compound annual growth rate of ' + formatPercent(btcCAGR) + ' is ' + cagrMultiple + 'x higher than the next best asset (' + bestTraditionalName + ' at ' + formatPercent(bestTraditionalCAGR) + ').</div>';
-    html += '</div>';
-
-    grid.innerHTML = html;
+  function renderInsights(period) {
+    var r=getYearRange(period), years=r.end-r.start+1;
+    var down=ASSETS.bitcoin.returns.slice(-years).filter(x=>x<0).length;
+    var bw=getBestWorstYear('bitcoin',r.start,r.end), w=bw.worst;
+    var end=100+w.value, title='Bitcoin · '+r.start+(years===1?'':'–'+r.end);
+    var example='In '+w.year+', the weakest calendar year shown for Bitcoin, $100 would have ended at '+formatDollar(end)+' ('+formatPercent(w.value)+').';
+    var note=' Annual observations can hide deeper losses within a year. Figures exclude trading costs and taxes.';
+    document.getElementById('window-title').textContent=title;
+    document.getElementById('year-loss').textContent=example+note;
+    document.getElementById('copy-window').onclick=async function(){
+      var text=title+'. '+example+note+' Blockchain.com USD series, Dec 31 to Dec 31. Historical illustration only. https://pymtw.com/performance.html#sources';
+      var out=document.getElementById('copy-status');
+      try{await navigator.clipboard.writeText(text);out.textContent='Copied with dates and assumptions.'}catch(e){out.textContent=text}
+    };
+    document.getElementById('copy-status').textContent='';
+    document.getElementById('perf-insights-grid').innerHTML=[
+      [down+' of '+years,'Years Bitcoin lost value in '+title.split(' · ')[1]+'. A different start date can change the picture.'],
+      [formatDollar(end),'The value of $100 after the weakest year, '+w.year+'. Compare with '+formatDollar(100+bw.best.value)+' after the strongest year, '+bw.best.year+'.'],
+      [end<100?formatPercent((100/end-1)*100):'Within the year',end<100?'Gain needed to get back to $100 from that low year-end value. Recovery can take years or never happen.':'A positive year can still include sharp price drops. Annual data cannot show the size of those drops.']
+    ].map(pair=>'<div class="perf-insight-card"><div class="perf-insight-value">'+pair[0]+'</div><div class="perf-insight-desc">'+pair[1]+'</div></div>').join('');
   }
-
   // ---- Event Handlers ----
   function initControls() {
     // Time period pills
@@ -769,7 +721,7 @@
   renderChart('10');
   renderKPIs('10');
   renderHeatmap();
-  renderInsights();
+
 })();
 
 // ---- Scroll Reveal ----

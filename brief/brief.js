@@ -110,6 +110,7 @@
     </div>
     ${full ? `<div class="brief-controls"><nav aria-label="Filter stories">${tabs}</nav>
       <span>${edition} edition · ${morning ? '8 a.m.' : '4:30 p.m.'} ET</span></div>` : ''}
+    ${full ? `<div class="edition-context">${day!==dates[0]?'<strong>Archived edition</strong> · <a href="/brief/">Read the latest brief →</a><br>':''}Reporting reflects ${briefDate}. “Why it matters” is our interpretation. <a href="/editorial.html">How we cover money</a></div>` : ''}
     ${display.map(story).join('')}
     ${full && !morning ? '<a class="morning-link" href="?edition=morning">Read the morning stories →</a>' : ''}
     ${full && !archive ? featuredTool() : ''}`;

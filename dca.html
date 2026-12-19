@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/assets/bitcoin-theme.css">
   <link rel="stylesheet" href="/assets/bitcoin-interiors.css">
   <script src="/assets/bitcoin-interiors.js" defer></script>
-<meta name="description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable frequency and sample prices. Compare assumptions and download results.">
+<meta name="description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable contributions and historical monthly prices. Download the source data.">
 <link rel="canonical" href="https://pymtw.com/dca.html">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:image" content="https://pymtw.com/assets/og/scenes/dca.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PYMTW — Bitcoin DCA calculator · a suspension bridge at sunrise"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pymtw.com/assets/og/scenes/dca.jpg">
@@ -25,14 +25,14 @@
 <meta property="og:site_name" content="PYMTW">
 <meta property="og:url" content="https://pymtw.com/dca.html">
 <meta property="og:title" content="Bitcoin DCA Calculator | PYMTW">
-<meta property="og:description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable frequency and sample prices. Compare assumptions and download results.">
+<meta property="og:description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable contributions and historical monthly prices. Download the source data.">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:title" content="Bitcoin DCA Calculator | PYMTW">
-<meta name="twitter:description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable frequency and sample prices. Compare assumptions and download results.">
+<meta name="twitter:description" content="Explore a Bitcoin dollar-cost averaging simulation with adjustable contributions and historical monthly prices. Download the source data.">
 <meta name="twitter:image:alt" content="PYMTW — Bitcoin DCA calculator · a suspension bridge at sunrise">
 <link rel="stylesheet" href="/assets/lessons/play.css"><script src="/assets/lessons/play.js?v=step4" defer></script>
 <script defer src="/assets/measure-v1.js" data-film="dca"></script>
-<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=shop3"></script></head>
+<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=history3"></script><link rel="stylesheet" href="/assets/editorial.css"></head>
 <body data-route="Evaluate" class="bitcoin-interior pymtw-page bitcoin-with-price">
   <!-- Live Bitcoin Price Bar -->
   <!-- Navigation -->
@@ -86,7 +86,7 @@
         Bitcoin <span class="gradient-text">DCA</span> Calculator
       </h1>
       <p class="dca-hero-subtitle">
-        Explore how dollar-cost averaging works using an illustrative monthly price series. These are not verified historical investment returns.
+        Explore how dollar-cost averaging works using monthly averages of historical Bitcoin prices. Each purchase is hypothetical.
       </p><a class="lesson-open" href="/assets/lessons/dca.mp4?v=5490cd310e" data-lesson="dca" data-transcript="How would a one-time deposit compare with monthly purchases? Enter a starting amount. This example begins with one thousand dollars. Set the amount for each later purchase. Here we&#x27;re adding two hundred dollars a month. Choose a starting month and a duration that fit within the available historical data. Run the calculation. Compare total contributions with the portfolio value at the end of the period. Look for the lump-sum comparison. Try another start month to see how timing affects the result." aria-haspopup="dialog">Watch walkthrough <small>0:34</small></a>
     </div>
   </section>
@@ -120,7 +120,7 @@
             <div class="dca-field">
               <label for="start-date">Start Date</label>
               <div class="dca-input-wrap">
-                <input type="month" id="start-date" value="2020-01" min="2011-01" max="2026-03">
+                <input type="month" id="start-date" value="2020-01" min="2011-01" max="2026-10">
               </div>
             </div>
             <div class="dca-field">
@@ -168,7 +168,7 @@
               <span class="dca-stat-value btc-accent" id="btc-total">0 BTC</span>
             </div>
           </div>
-          <div class="dca-results-row">
+          <div class="ed-note"><label for="shock">What if the final Bitcoin price fell </label><select id="shock"><option>25%</option><option selected>50%</option><option>75%</option></select> ?<output id="shock-value" aria-live="polite"></output>Same purchases and BTC held. Only the ending price changes.</div><div class="dca-results-row">
             <div class="dca-stat-inline">
               <span class="dca-stat-label">Avg. BTC Buy Price</span>
               <span class="dca-stat-value" id="avg-price">$0</span>
@@ -192,8 +192,8 @@
         </div>
       </div>
 
-      <p class="dca-disclaimer">The initial deposit buys at the selected starting month’s sample price. Monthly deposits begin one month later, including the ending month; one year means 12 monthly deposits after the initial deposit. Valuation uses the last included sample price. Fees, spreads, taxes and inflation are excluded. The lump-sum comparison assumes all contributed cash was available at the start. This is an educational illustration, not a forecast.</p>
-      <p class="dca-disclaimer" id="dca-data-note">Illustrative data covers January 2011–March 2026. The original source and sampling method were not documented, so these values must not be treated as verified monthly closing prices or used to establish actual investment performance. <a href="/assets/dca-prices.csv" download>Download the exact price series (CSV)</a>.</p>
+      <p class="dca-disclaimer">The initial deposit buys at the selected starting month’s monthly average price. Monthly deposits begin one month later, including the ending month; one year means 12 monthly deposits after the initial deposit. Valuation uses the last included monthly average price. Fees, spreads, taxes and inflation are excluded. The lump-sum comparison assumes all contributed cash was available at the start. This is an educational illustration, not a forecast.</p>
+      <p class="dca-disclaimer" id="dca-data-note">January 2011–November 2026. We averaged the daily USD observations in <a href="https://www.blockchain.com/explorer/charts/market-price">Blockchain.com’s market price series</a> for each UTC month, rounding to cents. These averages are not execution prices. Start by October 2026 to include a later payment. The Money Tools backtest uses Coinbase prices and begins contributions immediately, so results can differ. <a href="/assets/dca-prices.csv?v=history3" download>Download the exact price series (CSV)</a>.</p>
 
       <!-- Educational interpretation & reminders -->
       <div style="max-width:900px;margin:28px auto 0;display:grid;gap:16px;">
@@ -214,11 +214,11 @@
   </section>
 
   <!-- Footer -->
-  <div class="container"><p class="simple-next">Looking for a simpler monthly comparison? <a href="/tools/bitcoin-dca-backtester/">Use the Money Tools DCA calculator</a> for monthly-average Bitcoin and S&amp;P 500 comparisons. This simulator offers purchase-frequency controls and CSV export with illustrative sample prices.</p></div><nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/bitcoin/#protect">Protect what you own →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
+  <div class="container"><p class="simple-next">Looking for a simpler monthly comparison? <a href="/tools/bitcoin-dca-backtester/">Use the Money Tools DCA calculator</a> for monthly-average Bitcoin and S&amp;P 500 comparisons. This simulator offers an initial deposit and a CSV of monthly average prices.</p></div><nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/bitcoin/#protect">Protect what you own →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
 
-  <script src="dca-data.js" defer></script>
+  <script src="dca-data.js?v=history3" defer></script>
   <script src="dca-core.js" defer></script>
-  <script src="dca.js" defer></script>
+  <script src="dca.js?v=history3" defer></script>
   <script src="/pymtw.js?v=20261111-brand" defer></script>
 <script src="/assets/site-analytics.js" defer></script>
 </body>

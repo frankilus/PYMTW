@@ -368,7 +368,7 @@ PT.SHARE = {
   'emergency-fund-runway': function (s) { return 'My safety net covers ' + oneDp(s.covered) + ' months'; },
   'roth-vs-traditional': function (s) { return 'Roth and traditional accounts: compare two tax scenarios'; },
   'fee-x-ray': function (s) { return 'Fees could cost me ' + PT.short(s.cost); },
-  'bitcoin-dca-backtester': function (s) { return 'Bitcoin DCA backtest: ' + (s.gainPct >= 0 ? '+' : '') + Math.round(s.gainPct * 100) + '%'; },
+  'bitcoin-dca-backtester': function (s) { return 'BTC monthly, '+s.start+' to '+s.end+': '+(100*s.gainPct).toFixed(1)+'% vs contributions. Worst monthly shortfall: '+(s.gap*100).toFixed(1)+'%. FRED averages. No fees or taxes. Losses possible.'; },
   'subscription-leak-finder': function (s) { return 'I found ' + plural(s.count, 'recurring charge') + ' to review'; },
   'credit-card-optimizer': function (s) { return 'My best card type: ' + s.card; },
   'before-you-sign': function (s) { var k = ['car loan', 'personal loan', 'card offer', 'car lease', 'apartment lease', 'pay-later plan'].indexOf(s.kind) > -1 ? s.kind : 'deal', n = Math.max(0, Math.round(+s.flags || 0)); return 'I checked my ' + k + ' before signing: ' + (n ? n + (n === 1 ? ' thing' : ' things') + ' to ask about' : 'no red flags'); },
@@ -383,7 +383,7 @@ PT.shareURL = function (url) {
 };
 PT.shareCopy = function (slug, s) {
   var headline = PT.SHARE[slug](s), url = PT.shareURL('https://pymtw.com/tools/' + slug + '/');
-  return { headline: headline, tool: TOOL_NAMES[slug], url: url, text: headline + '. Figured out in 60 seconds with the free ' + TOOL_NAMES[slug] + ' from PYMTW Tools.' };
+  return { headline: headline, tool: TOOL_NAMES[slug], url: url, text: slug==='bitcoin-dca-backtester'?headline:headline + '. Figured out in 60 seconds with the free ' + TOOL_NAMES[slug] + ' from PYMTW Tools.' };
 };
 PT.xIntent = function (c) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(c.text) + '&url=' + encodeURIComponent(c.url); };
 
@@ -466,7 +466,7 @@ if (typeof document !== 'undefined') {
   /* Share UI: one button that opens native share when available, plus fallbacks. */
   PT.shareButton = function (host, slug, summary) {
     var c = PT.shareCopy(slug, summary), cv = PT.drawShareImage(c), id = 'sh' + Math.random().toString(36).slice(2, 7);
-    host.innerHTML = '<div class="share-box"><div class="share-row"><button type="button" class="btn accent" data-share>↗ Share my result</button><span class="share-note">Shares only “' + PT.esc(c.headline) + '”. None of your numbers or files.</span></div>' +
+    host.innerHTML = '<div class="share-box"><div class="share-row"><button type="button" class="btn accent" data-share>↗ Share my result</button><span class="share-note">Shares only “' + PT.esc(c.headline) + '”. ' + (slug==='bitcoin-dca-backtester'?'No dollar balances or files.':'None of your numbers or files.') + '</span></div>' +
       '<div class="share-sheet" hidden><img alt="Share image preview" class="share-img"><div class="share-opts"><button type="button" class="btn ghost" data-copy>Copy link</button><a class="btn ghost" data-x target="_blank" rel="noopener">Post on X</a><button type="button" class="btn ghost" data-dl>Download image</button></div><p class="share-msg" aria-live="polite"></p></div></div>';
     var sheet = host.querySelector('.share-sheet'), msg = host.querySelector('.share-msg');
     host.querySelector('.share-img').src = cv.toDataURL('image/png');

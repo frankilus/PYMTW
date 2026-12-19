@@ -208,7 +208,7 @@
   };
 
   // Hypothetical price scenarios
-  var priceTargets = [150000, 250000, 500000, 1000000, 2000000];
+  var priceTargets = [-0.5,-0.25,0,0.25,0.5];
 
   // DOM elements
   var netWorthEl = document.getElementById('calc-net-worth');
@@ -228,9 +228,11 @@
 
   if (!netWorthEl) return;
 
-  // Listen for live BTC price updates
+  var example=document.getElementById('example-price'), quote=0, fetched='';
+  example.onchange=function(){currentBtcPrice=example.checked?50000:quote; recalculate();};
   window.addEventListener('btcPriceUpdate', function (e) {
-    currentBtcPrice = e.detail.price;
+    quote=e.detail.price; fetched=new Date().toLocaleTimeString();
+    currentBtcPrice=example.checked?50000:quote;
     recalculate();
   });
 
@@ -338,9 +340,9 @@
       if (btcAmount > 0 && currentBtcPrice > 0) {
         btcUsdHint.textContent = btcAmount.toFixed(8) + ' BTC = ' + formatUSD(btcAmount * currentBtcPrice);
       } else if (currentBtcPrice > 0) {
-        btcUsdHint.textContent = 'Live BTC price: ' + formatUSD(currentBtcPrice);
+        btcUsdHint.textContent = (example.checked?'Example price: ':'BTC quote: ') + formatUSD(currentBtcPrice);
       } else {
-        btcUsdHint.textContent = 'Fetching live BTC price...';
+        btcUsdHint.textContent = 'No quote available. Try the example price below.';
       }
     }
 
@@ -362,11 +364,20 @@
       breakdownEl.style.display = 'none';
     }
 
+    var missingPrice=btcAmount>0 && !(currentBtcPrice>0);
+    document.querySelector('.calc-net-worth-label').textContent=missingPrice?'Waiting for a BTC price':example.checked?'Net worth · example BTC price':'Total Net Worth';
+    if(missingPrice){
+      netWorthEl.textContent=totalAssetsEl.textContent='—';
+      document.querySelector('[data-total="bitcoin"]').textContent='—';
+      breakdownEl.style.display='none';
+    }
     // Projection table
     if (btcAmount > 0 && currentBtcPrice > 0) {
       updateProjection(btcAmount, assetsByCategory, totalLiabilities);
     } else {
       showProjectionPrompt();
+      document.querySelector('.calc-projection-subtitle').textContent=missingPrice?'Price unavailable':'Explore hypothetical prices';
+      if(missingPrice)projectionGridEl.querySelector('p').textContent='Select the example price above or wait for a quote to include Bitcoin in your totals.';
     }
   }
 
@@ -422,7 +433,9 @@
 
     var currentNetWorth = nonBtcAssets + assetsByCategory.bitcoin - totalLiabilities;
 
-    priceTargets.forEach(function (target) {
+    document.querySelector('.calc-projection-subtitle').textContent=(example.checked?'Example price':'Quote received at '+fetched)+' · '+formatUSD(currentBtcPrice)+' per BTC';
+    priceTargets.forEach(function (move) {
+      var target=currentBtcPrice*(1+move);
       var projectedBtcValue = btcAmount * target;
       var projectedNetWorth = nonBtcAssets + projectedBtcValue - totalLiabilities;
       var change = projectedNetWorth - currentNetWorth;
@@ -430,13 +443,10 @@
       var card = document.createElement('div');
       card.className = 'calc-proj-card';
 
-      var changeText = change >= 0
-        ? '<span class="arrow">▲</span> +' + formatCompact(change)
-        : '<span class="arrow">▼</span> ' + formatCompact(change);
-
+      var changeText = move===0?'Unchanged':(move<0?'−':'+')+formatUSD(Math.abs(change));
       card.innerHTML =
-        '<div class="calc-proj-target">If BTC reaches</div>' +
-        '<div class="calc-proj-price">' + formatTargetPrice(target) + '</div>' +
+        '<div class="calc-proj-target">'+(move===0?'Base price':Math.abs(move)*100+'% '+(move<0?'lower':'higher'))+'</div>' +
+        '<div class="calc-proj-price">' + formatUSD(target) + '</div>' +
         '<div class="calc-proj-btc-value">' + btcAmount.toFixed(4) + ' BTC = ' + formatUSD(projectedBtcValue) + '</div>' +
         '<div class="calc-proj-net-worth">' + formatUSD(projectedNetWorth) + '</div>' +
         '<div class="calc-proj-change">' + changeText + '</div>';

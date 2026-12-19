@@ -31,7 +31,7 @@
 <meta name="twitter:title" content="Bitcoin Performance Compared | PYMTW">
 <meta name="twitter:description" content="Compare historical Bitcoin and traditional asset performance. Explore returns and drawdowns with clear limitations and educational context.">
 <meta name="twitter:image:alt" content="PYMTW — Bitcoin performance · a suspension bridge at sunrise">
-<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=shop3"></script></head>
+<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=history3"></script><link rel="stylesheet" href="/assets/editorial.css"></head>
 <body data-route="Evaluate" class="bitcoin-interior pymtw-page bitcoin-with-price">
   <!-- Live Bitcoin Price Bar -->
   <!-- Navigation -->
@@ -82,19 +82,19 @@
     <div class="container">
       <div class="perf-hero-badge">Bitcoin vs Traditional Assets</div>
       <h1 class="perf-hero-title">Performance <span class="gradient-text">Compared</span></h1>
-      <p class="perf-hero-subtitle">See how Bitcoin stacks up against every major asset class over the past decade. The data speaks for itself.</p>
+      <p class="perf-hero-subtitle">Compare annual gains and losses across six markets. Start with Bitcoin’s full sample, 2011–2025, then change the years below.</p>
       <div class="perf-hero-stats">
         <div class="perf-hero-stat">
           <div class="perf-hero-stat-value" id="perf-hero-total-return">--</div>
-          <div class="perf-hero-stat-label">BTC Total Return (since 2011)</div>
+          <div class="perf-hero-stat-label">Worst Bitcoin year</div>
         </div>
         <div class="perf-hero-stat">
           <div class="perf-hero-stat-value" id="perf-hero-best-year">--</div>
-          <div class="perf-hero-stat-label">Best Single Year</div>
+          <div class="perf-hero-stat-label">Best Bitcoin year</div>
         </div>
         <div class="perf-hero-stat">
           <div class="perf-hero-stat-value" id="perf-hero-top-count">--</div>
-          <div class="perf-hero-stat-label">Years as #1 Performer</div>
+          <div class="perf-hero-stat-label">Years Bitcoin lost value</div>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
         </div>
       </div>
 
-      <div class="perf-chart-wrap reveal">
+      <div class="ed-note"><b id="window-title"></b><p id="year-loss" aria-live="polite"></p><button id="copy-window">Copy comparison</button> <a href="#sources">View sources</a><output id="copy-status"></output></div><div class="perf-chart-wrap reveal">
         <div class="perf-chart-canvas-wrap">
           <canvas id="perf-growth-chart"></canvas>
         </div>
@@ -196,8 +196,7 @@
           Methodology &amp; Disclaimer
         </div>
         <div class="perf-methodology-text">
-          <strong>Data:</strong> Annual returns are calculated from January 1 to December 31 closing prices for each year. Bitcoin data from 2011 onward. S&amp;P 500 and NASDAQ represent total return indices. Gold represents spot price (XAU/USD). Bonds represent the Bloomberg US Aggregate Bond Index. Real Estate represents the S&amp;P/Case-Shiller U.S. National Home Price Index.<br><br>
-          <strong>Disclaimer:</strong> Past performance does not guarantee future results. This page is for educational and informational purposes only and does not constitute financial advice. All investments carry risk. Always do your own research before making investment decisions.
+          <strong id="sources">Sources and methods · 2011–2025</strong><p>Annual changes are rounded to two decimal places before compounding. Some series include income and others track prices alone. The $100 examples omit trading costs and taxes.</p><ul style="padding-left:1.2em;margin:1em 0"><li><a style="color:inherit;text-decoration:underline" href="https://www.blockchain.com/explorer/charts/market-price">Bitcoin</a> — Blockchain.com daily USD price on December 31 compared with the prior December 31. Early prices are sensitive to rounding.</li><li><a style="color:inherit;text-decoration:underline" href="https://www.slickcharts.com/sp500/returns">S&amp;P 500</a> — Slickcharts calendar returns including reinvested dividends.</li><li><a style="color:inherit;text-decoration:underline" href="https://fred.stlouisfed.org/series/NASDAQXCMP">Nasdaq Composite</a> — Nasdaq total return index via FRED, last available December observations.</li><li><a style="color:inherit;text-decoration:underline" href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Gold</a> — NYU Stern historical gold return series in US dollars.</li><li><a style="color:inherit;text-decoration:underline" href="https://www.sec.gov/Archives/edgar/data/1593547/000139834426004041/fp0097648-1_485bposixbrl.htm">US bonds</a> — Bloomberg US Aggregate Bond Index, including income, as reported in the benchmark column of an SEC filing.</li><li><a style="color:inherit;text-decoration:underline" href="https://fred.stlouisfed.org/series/CSUSHPINSA">US home prices</a> — Case-Shiller national index via FRED, December to December, excluding rental income and ownership costs.</li></ul><strong>Disclaimer:</strong> Past performance does not guarantee future results. This page is for educational and informational purposes only and does not constitute financial advice. All investments carry risk. Always do your own research before making investment decisions.
         </div>
       </div>
     </div>
@@ -210,7 +209,7 @@
   <nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/tools/checkup/">Money checkup →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
 
   <script src="/assets/chart/chart.js" defer></script>
-  <script src="performance.js" defer></script>
+  <script src="performance.js?v=history3" defer></script>
   <script src="/pymtw.js?v=20261111-brand" defer></script>
 <script src="/assets/site-analytics.js" defer></script>
 </body>

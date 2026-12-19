@@ -50,6 +50,12 @@
 
     // Update DOM
     document.getElementById('results-section').style.display = 'block';
+    var shock=document.getElementById('shock');
+    shock.onchange=function(){
+      var v=finalValue*(1-parseFloat(shock.value)/100);
+      document.getElementById('shock-value').textContent='In '+result.end+', the example would end at '+fmt$(v)+' — '+fmt$(Math.abs(v-totalInvested))+(v>=totalInvested?' above ':' below ')+fmt$(totalInvested)+' contributed.';
+    };
+    shock.onchange();
     document.getElementById('total-invested').textContent = fmt$(totalInvested);
     document.getElementById('portfolio-value').textContent = fmt$(finalValue);
 

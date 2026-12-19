@@ -152,7 +152,7 @@ function shareInfo(){
  return {title:title,period:day(series.dates[bounds[0]])+' – '+day(series.dates[bounds[1]]),url:'https://pymtw.com/tools/bitcoin-200-week-moving-average/'};
 }
 $('#wm-copy').onclick=async function(){
- var info=shareInfo(),text='PYMTW, '+info.title+', '+info.period+'. '+asof()+' '+PT.shareURL(info.url);
+ var info=shareInfo(),text='PYMTW, '+info.title+', '+info.period+'. '+asof()+' Historical comparison only. Prices can fall below the average. '+PT.shareURL(info.url);
  try{await navigator.clipboard.writeText(text);$('#wm-share-status').textContent='Chart citation copied.';}catch(err){$('#wm-share-status').textContent=text;}
 };
 $('#wm-download').onclick=async function(){
@@ -164,14 +164,20 @@ $('#wm-download').onclick=async function(){
  try{
   var img=new Image();img.src=url;await img.decode();
   var canvas=document.createElement('canvas'),w=1200,h=Math.round(height*1100/width);
-  canvas.width=w;canvas.height=h+320;var ctx=canvas.getContext('2d');
+  canvas.width=w;canvas.height=h+390;var ctx=canvas.getContext('2d');
   ctx.fillStyle='#fffcf7';ctx.fillRect(0,0,w,canvas.height);ctx.fillStyle='#914b32';ctx.font='bold 19px Arial';ctx.fillText('PYMTW  /  BITCOIN IN PERSPECTIVE',48,42);
   ctx.fillStyle='#29261f';ctx.font='36px Georgia';ctx.fillText(info.title,48,92);
   ctx.font='20px Arial';ctx.fillText(info.period+'  ·  Log scale',48,128);
   ctx.drawImage(img,48,150,1100,h);var y=h+182;
   ctx.fillText(legend,48,y,1100);ctx.font='17px Arial';
-  ctx.fillText(foot,48,y+33,1100);ctx.fillText('Sources: Blockchain.com, Coinbase and Kraken. See the chart methodology for provisional prices.',48,y+61,1100);
-  ctx.fillText(info.url,48,y+91);
+  var line='', offset=33;
+  foot.split(' ').forEach(function(word){
+    if(ctx.measureText(line+word).width>1090){ctx.fillText(line,48,y+offset);line='';offset+=23;}
+    line+=word+' ';
+  });
+  ctx.fillText(line,48,y+offset);
+  ctx.fillText('Sources: Blockchain.com, Coinbase and Kraken. The average is historical. Prices can fall below it.',48,y+126,1100);
+  ctx.fillText(info.url,48,y+160);
   var link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download='PYMTW-bitcoin-'+view+'-'+data.updated+'.png';link.click();$('#wm-share-status').textContent='Chart ready to download.';
  }catch(err){$('#wm-share-status').textContent='Download unavailable. Use Copy chart citation to share the source.';}finally{URL.revokeObjectURL(url);}
 };
