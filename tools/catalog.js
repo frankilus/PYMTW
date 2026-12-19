@@ -288,7 +288,7 @@ var PT_CATS = [
     "slug": "roth-vs-traditional",
     "icon": "⚖️",
     "name": "Roth vs. traditional",
-    "desc": "Which account wins for you, now and in retirement.",
+    "desc": "Compare modeled after-tax balances at equal take-home cost.",
     "time": "45 sec",
     "live": true,
     "kw": [
@@ -332,7 +332,7 @@ var PT_CATS = [
     "icon": "🏖️",
     "v7icon": "bitcoin",
     "name": "Bitcoin retirement drawdown planner",
-    "desc": "Can you retire on your stack? See how much bitcoin you can safely sell each year after federal tax, with RMDs, the 0% capital gains bracket and a 75% crash test.",
+    "desc": "Compare retirement spending across five bitcoin price paths, including a crash and prolonged low growth. Explore assumptions and modeled federal taxes.",
     "time": "3 min",
     "live": true,
     "kw": [
@@ -341,8 +341,8 @@ var PT_CATS = [
      "retire on bitcoin",
      "drawdown",
      "withdrawal",
-     "safe withdrawal rate",
-     "how much can i sell",
+     "withdrawal scenarios",
+     "annual spending scenarios",
      "sell bitcoin",
      "selling bitcoin",
      "spend",
@@ -460,7 +460,7 @@ var PT_GUIDES = [
  {"slug": "checkup", "kind": "start", "v7icon": "check", "name": "2-minute money checkup", "desc": "Answer a few quick questions and get a short list of what to look at first.", "kw": ["checkup", "check up", "where do i start", "not sure", "beginner", "getting started", "overwhelmed", "financial health", "money health", "quiz", "priorities", "first steps"]},
  {"slug": "guides/lost-my-job", "kind": "guide", "v7icon": "route", "name": "Just lost your job?", "desc": "What to do this week and next month: unemployment, severance, health coverage and your runway.", "kw": ["lost my job", "lost job", "laid off", "layoff", "fired", "unemployed", "unemployment", "severance", "cobra", "health insurance", "job loss", "final paycheck"]},
  {"slug": "guides/lost-my-job/checklist", "kind": "guide", "v7icon": "route", "name": "Printable lost-my-job checklist", "desc": "Four phases from the first 72 hours to day 90: unemployment, severance, health coverage, your 401(k) and the job search. Tick items off, then print.", "kw": ["lost my job checklist", "job loss checklist", "layoff checklist", "laid off checklist", "unemployment checklist", "severance checklist", "printable checklist", "printable", "checklist", "pdf", "cobra deadline", "what to do after a layoff", "90 days"]},
- {"slug": "guides/lost-my-job/severance-review", "kind": "guide", "v7icon": "route", "name": "Severance agreement review sheet", "desc": "What to check before you sign: the 21/45-day and 7-day rules, what you release, pay, equity, 401(k), COBRA and non-competes, plus questions for HR. Printable. Not legal advice.", "kw": ["severance", "severance agreement", "severance package", "severance offer", "severance pay", "severance review", "severance checklist", "separation agreement", "release", "release of claims", "general release", "waiver", "owbpa", "21 days", "45 days", "7 days to revoke", "revocation", "non-compete", "noncompete", "non-solicit", "non-disparagement", "confidentiality", "clawback", "questions for hr", "printable", "pdf"]},
+ {"slug": "guides/lost-my-job/severance-review", "kind": "guide", "v7icon": "route", "name": "Severance agreement review sheet", "desc": "What to check before you sign: possible age-claim waiver periods, what you release, pay, equity, 401(k), COBRA and non-competes, plus questions for HR. Printable. Not legal advice.", "kw": ["severance", "severance agreement", "severance package", "severance offer", "severance pay", "severance review", "severance checklist", "separation agreement", "release", "release of claims", "general release", "waiver", "owbpa", "21 days", "45 days", "7 days to revoke", "revocation", "non-compete", "noncompete", "non-solicit", "non-disparagement", "confidentiality", "clawback", "questions for hr", "printable", "pdf"]},
  {"slug": "guides/lost-my-job/cobra-vs-marketplace", "kind": "guide", "v7icon": "route", "name": "COBRA vs. Marketplace checklist", "desc": "Health coverage after a job loss: the 60-day COBRA and Marketplace deadlines, what COBRA costs, Marketplace savings, a side-by-side table and questions for HR. Printable.", "kw": ["cobra", "cobra vs marketplace", "cobra or marketplace", "cobra vs. marketplace", "marketplace", "health insurance", "health coverage", "health insurance after job loss", "lost health insurance", "lose health insurance", "take cobra", "should i take cobra", "cobra cost", "cobra premium", "cobra deadline", "cobra election", "aca", "obamacare", "healthcare.gov", "special enrollment", "special enrollment period", "open enrollment", "premium tax credit", "mini-cobra", "medicaid", "printable", "pdf"]},
  {"slug": "guides/old-401k", "kind": "guide", "v7icon": "bars", "name": "Your old 401(k) after leaving a job", "desc": "Leave it, move it, roll it to an IRA or Roth IRA, or cash out: rules, costs and a rollover checklist.", "kw": ["old 401k", "401k", "401(k)", "403b", "rollover", "roll over", "rolling over", "rollover ira", "ira", "roth", "roth ira", "leaving a job", "leaving job", "left my job", "new job", "changing jobs", "switching jobs", "cash out", "cashing out", "withdraw", "early withdrawal", "20% withholding", "withholding", "rule of 55", "direct rollover", "retirement account"]},
  {"slug": "guides/old-401k/checklist", "kind": "guide", "v7icon": "bars", "name": "Printable old 401(k) checklist", "desc": "Four phases for a direct rollover: vested balance, loans and company stock, Roth and after-tax splits, the 20% withholding and 60-day rule, then 1099-R and 5498. Tick items off, then print.", "kw": ["old 401k checklist", "401k checklist", "401(k) checklist", "rollover checklist", "401k rollover checklist", "ira rollover checklist", "direct rollover checklist", "direct rollover", "rollover", "printable checklist", "printable", "checklist", "pdf", "60-day rule", "1099-r", "5498", "nua", "loan offset"]},
@@ -488,7 +488,7 @@ var PT_TOPICS = [
  {"id": "debt", "name": "Debt & emergencies", "desc": "Pay down balances and prepare for income changes.", "slugs": ["debt-payoff-planner", "emergency-fund-runway", "severance-runway", "guides/lost-my-job", "guides/lost-my-job/checklist", "guides/lost-my-job/severance-review", "guides/lost-my-job/cobra-vs-marketplace"]},
  {"id": "home", "name": "Home & big purchases", "desc": "Compare your options and see the true cost before a big commitment.", "slugs": ["rent-vs-buy", "before-you-sign", "guides/first-home", "guides/first-home/checklist", "guides/true-cost-of-owning-a-home", "guides/true-cost-of-a-car", "guides/true-cost-of-a-car/checklist"]},
  {"id": "retirement", "name": "Retirement & investing", "desc": "Understand your plan, tax choices, investment fees and an old 401(k).", "slugs": ["explain-my-401k", "roth-vs-traditional", "fee-x-ray", "guides/old-401k", "guides/old-401k/checklist"]},
- {"id": "bitcoin", "name": "Bitcoin", "desc": "Write a plan for your family, see where bitcoin sits against its 200-week average, test how much you can sell in retirement, organize your records and explore historical scenarios.", "slugs": ["bitcoin-household-plan", "bitcoin-200-week-moving-average", "bitcoin-retirement-drawdown", "bitcoin-tax-lot-cleanup", "bitcoin-dca-backtester", "ext/stackcost-calculator", "ext/btc-loan-rates"]},
+ {"id": "bitcoin", "name": "Bitcoin", "desc": "Write a plan for your family, see where bitcoin sits against its 200-week average, compare five retirement scenarios, organize your records and explore historical scenarios.", "slugs": ["bitcoin-household-plan", "bitcoin-200-week-moving-average", "bitcoin-retirement-drawdown", "bitcoin-tax-lot-cleanup", "bitcoin-dca-backtester", "ext/stackcost-calculator", "ext/btc-loan-rates"]},
  {"id": "guides", "name": "Life guides & checkup", "desc": "Step-by-step guides for big life moments, plus a 2-minute checkup.", "slugs": ["checkup", "money-personality", "money-reset", "family-binder", "checklists", "guides/lost-my-job", "guides/lost-my-job/checklist", "guides/lost-my-job/severance-review", "guides/lost-my-job/cobra-vs-marketplace", "guides/old-401k", "guides/old-401k/checklist", "guides/first-home", "guides/first-home/checklist", "guides/true-cost-of-owning-a-home", "guides/true-cost-of-a-car", "guides/true-cost-of-a-car/checklist", "guides/true-cost-of-a-baby", "guides/true-cost-of-a-wedding"]}
 ];
 if (typeof module !== "undefined") { module.exports = PT_CATS; module.exports.guides = PT_GUIDES; module.exports.topics = PT_TOPICS; module.exports.external = PT_EXTERNAL; }

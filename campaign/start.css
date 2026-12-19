@@ -115,3 +115,9 @@ html:has(:is(#maya-plan,#dashboard-demo)[open]){overflow:hidden}
  #dashboard-demo .maya-timing{font-size:14px}
  #dashboard-demo .maya-head span{letter-spacing:.05em}
 }
+
+/* Keep the dashboard action and example legible on narrow phones. */
+@media(max-width:385px){
+ .landing .intro .launch{flex-wrap:wrap;gap:4px 12px}
+ .landing .intro .launch .start-plan{max-width:100%}
+}

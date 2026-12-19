@@ -31,16 +31,16 @@ function evaluate(a) {
   var out = [], add = function (id, status, title, why, step, link) { out.push({ id: id, status: status, title: title, why: why, step: step, link: link || SOON }); };
   // 1 Emergency fund (3-6 months is a common rule of thumb)
   if (a.ef) add('ef', a.ef === 'lt1' ? 'red' : a.ef === '1to3' ? 'amber' : 'green', 'Emergency fund',
-    a.ef === 'lt1' ? 'Without a cushion, one surprise bill or a gap in income can push you onto a credit card.' : a.ef === '1to3' ? 'You have a start. A common rule of thumb is 3 to 6 months of essentials.' : 'Your cushion meets the common 3-to-6-month rule of thumb.',
-    a.ef === '3to6' || a.ef === '6plus' ? 'Keep it in a separate savings account so it isn’t spent by accident.' : 'Work out your exact target and set up an automatic monthly transfer.', LINK('emergency-fund-runway', 'Emergency fund runway'));
+    a.ef==='lt1'?'A gap in income could affect the next round of bills.':'Months of essential expenses give savings a time frame. The right cushion varies by household.',
+    'How much would one month of essentials cost? Try changing just one expense.', LINK('emergency-fund-runway', 'Emergency fund runway'));
   // 2 High-interest debt
   if (a.debt) add('debt', a.debt === 'noplan' ? 'red' : a.debt === 'plan' ? 'amber' : 'green', 'High-interest debt',
-    a.debt === 'none' ? 'Paying cards in full means you aren’t paying card interest.' : 'Credit card interest often costs more than savings or investments earn, so paying it down is often one of the best returns available.',
-    a.debt === 'none' ? 'Keep autopay set to the full statement balance.' : 'Get your debt-free date and the fastest order to pay things off.', LINK('debt-payoff-planner', 'Debt payoff planner'));
+    a.debt==='none'?'You reported no ongoing high-interest balance.':'Interest rates and payment timing both affect the cost of a balance.',
+    'Which balance has the highest rate? Compare payoff dates using the same monthly payment.', LINK('debt-payoff-planner', 'Debt payoff planner'));
   // 3 Employer match
   if (a.plan && a.plan !== 'none') add('match', a.plan === 'below' ? 'red' : a.plan === 'unsure' ? 'amber' : 'green', 'Employer match',
-    a.plan === 'full' ? 'You’re collecting all the money your employer offers.' : 'A match is money your employer adds only when you contribute. Contributing less than the match leaves it unclaimed.',
-    a.plan === 'full' ? 'Check the match formula again whenever you change jobs.' : 'Ask HR or check your plan website for the match formula, then raise your contribution to at least that level.', SOON);
+    a.plan==='full'?'You report contributing enough for the full match. Plan rules determine how much applies.':'A match is an employer contribution tied to plan rules. The formula and timing can vary.',
+    'Where does the plan list the match formula, eligibility and vesting schedule? Try a fictional paycheck.', LINK('explain-my-401k', '401(k) explainer'));
   // 4 Retirement savings vs. rule of thumb
   if (a.ret && a.age) {
     var st;
@@ -48,48 +48,48 @@ function evaluate(a) {
     else if (a.age === 'u30') st = a.ret === '0' ? 'amber' : 'green';
     else { var gap = TARGET[a.age] - BANDS.indexOf(a.ret); st = gap <= 0 ? 'green' : gap === 1 ? 'amber' : 'red'; }
     add('ret', st, 'Retirement savings',
-      a.ret === 'unsure' ? 'Knowing roughly where you stand is the first step to knowing whether you’re on track.' : st === 'green' ? 'You’re at or above Fidelity’s rule-of-thumb savings milestone for your age.' : 'You’re below Fidelity’s rule-of-thumb savings milestone for your age. Time and steady contributions can still make a big difference.',
-      a.ret === 'unsure' ? 'Add up your retirement balances and compare them with your yearly income.' : st === 'green' ? 'Keep contributing, and check that your fees are low.' : 'Try to raise your contribution by 1% of pay, and again each time you get a raise.', LINK('money-timeline', 'Money timeline'));
+    a.ret==='unsure'?'A rough comparison starts with your retirement balances and annual income.':'This topic uses a broad age and income benchmark. It cannot tell whether you have enough to retire.',
+    'How would a different time horizon change the monthly amount in an example?', LINK('money-timeline', 'Money timeline'));
   }
   // 5 Tax-advantaged accounts
   if (a.taxadv) add('taxadv', a.taxadv === 'no' ? 'red' : a.taxadv === 'yes' ? 'green' : 'amber', 'Tax-advantaged accounts',
-    a.taxadv === 'yes' ? 'You’re using accounts that cut or defer your taxes.' : 'Accounts like a 401(k), IRA or HSA can lower your taxes now or later. Money in a regular account doesn’t get that break.',
-    a.taxadv === 'yes' ? 'Decide whether Roth or traditional contributions suit you better.' : 'Start with your workplace plan, or an IRA if you don’t have one at work.', LINK('roth-vs-traditional', 'Roth vs. traditional'));
+    'Account types differ in when taxes apply and which contributions or withdrawals qualify.',
+    'What changes if a future tax rate is lower, equal or higher?', LINK('roth-vs-traditional', 'Roth vs. traditional'));
   // 6 HSA (eligibility requires an HSA-qualified high-deductible plan; see IRS Publication 969)
   if (a.hdhp && a.hdhp !== 'no') add('hsa', a.hdhp === 'nohsa' ? 'amber' : a.hdhp === 'unsure' ? 'amber' : 'green', 'Health savings account (HSA)',
-    a.hdhp === 'hsa' ? 'Per IRS Publication 969, HSA contributions can be tax-deductible, earnings grow tax-free, and withdrawals for qualified medical expenses can be tax-free.' : a.hdhp === 'nohsa' ? 'If your plan is HSA-qualified, you may be able to open an HSA. Per IRS Publication 969, contributions can be deductible, growth is tax-free, and qualified medical withdrawals can be tax-free.' : 'If your plan is an HSA-qualified high-deductible plan, an HSA can offer tax benefits on the way in, while it grows, and on qualified medical withdrawals.',
-    a.hdhp === 'hsa' ? 'Check that you’re contributing, and that the money is invested if you don’t need it soon.' : 'Ask HR or your insurer whether your plan is HSA-qualified (IRS Publication 969 has the rules).', SOON);
+    'A high deductible alone does not establish eligibility to contribute to a health savings account.',
+    'Does the plan qualify for an HSA, and what other eligibility rules apply?', SOON);
   // 7 Insurance (only if dependents)
   if (a.dependents === 'yes' && a.ins) add('ins', a.ins === 'both' ? 'green' : a.ins === 'neither' ? 'red' : 'amber', 'Life & disability insurance',
-    a.ins === 'both' ? 'The people who rely on your income have protection if something happens to you.' : 'If people rely on your income, insurance replaces it if you die or can’t work. Disability is often the coverage people overlook.',
-    a.ins === 'both' ? 'Check that the coverage amounts still fit your family.' : 'See what your employer offers, then get quotes for what’s missing.', SOON);
+    'Life and disability policies cover different events. Selecting a box here cannot establish whether coverage is adequate.',
+    'Where are the coverage limits, exclusions and end dates listed? Which terms need clarification?', SOON);
   // 8 Beneficiaries
   if (a.benef) add('benef', a.benef === 'yes' ? 'green' : a.benef === 'no' ? 'red' : 'amber', 'Beneficiaries',
-    a.benef === 'yes' ? 'Your accounts will go to the people you chose.' : 'The beneficiary named on a retirement account or policy often takes priority over a will. An old or missing name can send money somewhere you didn’t intend.',
-    a.benef === 'yes' ? 'Check them again after any marriage, divorce, or birth.' : 'Log in to each retirement account and insurance policy and check the beneficiary page. It usually takes a few minutes per account.', SOON);
+    'Account records, plan rules and applicable law can affect who receives assets.',
+    'Who is listed today, and how can the administrator confirm the designation?', SOON);
   // 9 Will
   if (a.will) add('will', a.will === 'yes' ? 'green' : (a.will === 'no' && a.dependents === 'yes') ? 'red' : 'amber', 'Will & estate basics',
-    a.will === 'yes' ? 'Your wishes are written down.' : 'Without a will, state law often decides who inherits, and in many states a court may decide who cares for minor children.',
-    a.will === 'yes' ? 'Review it every few years, or after a big life change.' : 'Write down your wishes and talk to an estate attorney or use a reputable will service.', SOON);
+    'A will records wishes. Applicable law and other documents can also matter.',
+    'Which documents exist, and what should an estate attorney clarify about local law?', SOON);
   // 10 Fees
   if (a.fees && a.fees !== 'none') add('fees', a.fees === 'low' ? 'green' : a.fees === 'high' ? 'red' : 'amber', 'Investment fees',
     a.fees === 'low' ? 'Low fees leave more of your returns with you.' : 'Fees come out every year whether you gain or lose money, and over decades they compound.',
-    a.fees === 'low' ? 'Recheck them when you change funds or advisors.' : 'Enter your funds and expense ratios to see the dollar cost over time.', LINK('fee-x-ray', 'Fee x-ray'));
+    'How does a small difference in annual costs add up over time?', LINK('fee-x-ray', 'Fee X-ray'));
   // 11 Subscriptions
   if (a.subs) add('subs', a.subs === 'recent' ? 'green' : 'amber', 'Subscriptions',
-    a.subs === 'recent' ? 'You’re on top of your recurring charges.' : 'Recurring charges are easy to forget, and prices can rise quietly.',
-    a.subs === 'recent' ? 'Set a reminder to review again in a few months.' : 'Load a bank or card CSV and see every recurring charge at once.', LINK('subscription-leak-finder', 'Subscription leak finder'));
+    'Recurring charges can change after a trial or renewal.',
+    'Which charges repeat each month? Use sample data to see how renewals add up.', LINK('subscription-leak-finder', 'Subscription tracker'));
   // 12 Credit (FTC: freezes are free to place and lift; free weekly reports at AnnualCreditReport.com)
   if (a.credit) add('credit', a.credit === 'both' ? 'green' : a.credit === 'neither' ? 'red' : 'amber', 'Credit report & freeze',
-    a.credit === 'both' ? 'You know what’s on your reports, and new credit can’t be opened in your name without you.' : 'Errors and identity theft show up on credit reports first. The FTC says a freeze stops new credit accounts being opened in your name, is free to place and lift, and doesn’t affect your score.',
-    a.credit === 'both' ? 'Temporarily lift the freeze only when you apply for credit.' : 'Get your free reports at AnnualCreditReport.com (now available weekly) and place a freeze with all three bureaus: Equifax, Experian and TransUnion.', { href: 'https://www.annualcreditreport.com/', label: 'AnnualCreditReport.com', ext: true });
+    'A credit report shows reported activity. A freeze restricts access but cannot prevent every kind of fraud.',
+    'What can a freeze prevent, and how does it differ from checking a report?', SOON);
   // 13 Life events
   var ev = (a.events || []).filter(function (e) { return e !== 'none'; }), E = {
-    job: ['Job change ahead', 'Know your runway, your 401(k) options, and your health coverage choices before your last day.', { href: '../guides/lost-my-job/', label: 'Lost-my-job guide' }],
-    baby: ['Baby on the way', 'Update beneficiaries, review life and disability coverage, and plan your leave budget.', SOON],
-    home: ['Buying a home', 'Compare the full cost of owning with renting, and keep your emergency fund separate from your down payment.', LINK('rent-vs-buy', 'Rent vs. buy')],
-    marriage: ['Getting married', 'Talk about money early, update beneficiaries afterward, and compare your workplace benefits.', SOON],
-    parent: ['Caring for a parent', 'Caregiving can affect your time, income and savings. Build extra cushion and learn what help is available.', LINK('emergency-fund-runway', 'Emergency fund runway')] };
+    job: ['Job change ahead', 'Who can confirm final pay and benefit dates?', { href: '../guides/lost-my-job/', label: 'Lost-my-job guide' }],
+    baby: ['Baby on the way', 'How would leave affect income, expenses and benefit dates?', SOON],
+    home: ['Buying a home', 'What costs would continue after closing, and which are one-time expenses?', LINK('rent-vs-buy', 'Rent vs. buy')],
+    marriage: ['Getting married', 'Which shared expenses and account records would you like to discuss?', SOON],
+    parent: ['Caring for a parent', 'Which expenses are recurring, and who can explain available support?', LINK('emergency-fund-runway', 'Emergency fund runway')] };
   ev.forEach(function (e) { if (E[e]) add('event-' + e, 'amber', E[e][0], 'Big life changes are when money gaps tend to open.', E[e][1], E[e][2]); });
   // Priority: red, then amber, then green; within a status, keep the order above (cash flow and safety first).
   var rank = { red: 0, amber: 1, green: 2 };

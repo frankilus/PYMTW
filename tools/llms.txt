@@ -7,7 +7,7 @@ Pages marked "coming soon" describe tools that are not yet functional.
 ## Start here
 
 - [PYMTW Tools](https://pymtw.com/tools/): PYMTW Tools is a free set of plain-English personal finance calculators and guides from Put Your Money to Work.
-- [2-minute money checkup](https://pymtw.com/tools/checkup/): The money checkup is a short quiz that finds common gaps in your finances, such as a thin emergency fund or high-interest debt, and gives you a prioritized list of what to look at first.
+- [2-minute money checkup](https://pymtw.com/tools/checkup/): The checkup uses your answers to organize learning topics. It puts possible gaps and unanswered questions first.
 
 - [Money Personality Quiz](https://pymtw.com/tools/money-personality/) uses 18 choices to explore motivations, decision styles and habits. Answers stay in the browser.
 - [7-Day Money Reset](https://pymtw.com/tools/money-reset/) offers one free money tool each day for a week.
@@ -50,13 +50,13 @@ Pages marked "coming soon" describe tools that are not yet functional.
 ## Retirement & investing
 
 - [Fee x-ray](https://pymtw.com/tools/fee-x-ray/): Investment fees are charged every year as a percentage of your balance, so their cost compounds and can add up to a large share of your growth over decades.
-- [Roth vs. traditional](https://pymtw.com/tools/roth-vs-traditional/): A Roth account is taxed now and withdrawn tax-free later, while a traditional account gives a tax break now and is taxed when you withdraw.
+- [Roth vs. traditional](https://pymtw.com/tools/roth-vs-traditional/): Compare two accounts at equal take-home cost. This example assumes after-tax Roth contributions and qualified withdrawals, versus fully deductible traditional contributions and taxable withdrawals.
 - [Explain my 401(k)](https://pymtw.com/tools/explain-my-401k/): Understand employee contributions, employer matching, vesting, investments and estimated fees using private photo/PDF import or manual entry. This is a current-plan snapshot, not a retirement-readiness projection.
 
 ## Bitcoin
 
 - [Bitcoin 200-week moving average tracker](https://pymtw.com/tools/bitcoin-200-week-moving-average/): The 200-week moving average is the plain average of bitcoin's last 200 weekly prices (about 3.8 years). This tracker shows today's price, the average, the multiple (price divided by average) and a zone: deep value (below 1.1x, historically rare), fair, stretched or overheated, on a log-scale chart of weekly prices since 2010 (average from mid-2014). Weekly data is the Blockchain.com daily average price, refreshed by a free weekly GitHub Action, with an optional live price from Coinbase Exchange. Historical context only, not a buy or sell signal or financial advice.
-- [Bitcoin retirement drawdown planner](https://pymtw.com/tools/bitcoin-retirement-drawdown/): Your safe yearly sell amount is the most you can spend each year, rising with inflation, without running out before the age you choose, even if bitcoin falls 75% the year you retire or has its worst years first. Models bitcoin, 401(k)/IRA and Roth year by year with 2026 federal tax (IRS Rev. Proc. 2025-32 brackets and 0%/15%/20% capital gains, 3.8% NIIT, RMDs from age 73 or 75 with the Uniform Lifetime Table). Federal only, educational, runs in the browser.
+- [Bitcoin retirement drawdown planner](https://pymtw.com/tools/bitcoin-retirement-drawdown/): Compare one annual spending amount across five hypothetical retirement paths. See when a shortfall first appears, how price changes affect withdrawals and how the model estimates federal taxes.
 - [Bitcoin DCA backtester](https://pymtw.com/tools/bitcoin-dca-backtester/): Dollar-cost averaging (DCA) means buying a fixed dollar amount on a regular schedule regardless of price.
 - [Bitcoin DCA Cost Calculator](https://stackcost-pink.vercel.app/calculator) (external, StackCost): Enter any weekly or monthly amount and see what 8 apps (Cash App, Strike, River, Robinhood, Swan, Kraken, Coinbase, PayPal) really cost per year in fees and spread, ranked cheapest first. Example: https://stackcost-pink.vercel.app/calculator?amount=100&freq=weekly
 - [BTC Loan Rates](https://btc-loan-rates.vercel.app) (external): Compare what a Bitcoin-backed loan really costs. Ranks 11 US lenders by all-in cost (interest + fees), with LTV, liquidation and custody details and a loan calculator.

@@ -366,14 +366,14 @@ PT.SHARE = {
   'severance-runway': function (s) { return isFinite(s.months) ? oneDp(s.months) + ' months of runway' : 'My runway is covered'; },
   'rent-vs-buy': function (s) { return s.breakeven ? 'Buying pays off in year ' + s.breakeven : 'Renting wins for my timeline'; },
   'emergency-fund-runway': function (s) { return 'My safety net covers ' + oneDp(s.covered) + ' months'; },
-  'roth-vs-traditional': function (s) { return s.tie ? 'Roth vs. traditional: a tie for me' : s.winner + ' wins for me'; },
+  'roth-vs-traditional': function (s) { return 'Roth and traditional accounts: compare two tax scenarios'; },
   'fee-x-ray': function (s) { return 'Fees could cost me ' + PT.short(s.cost); },
   'bitcoin-dca-backtester': function (s) { return 'Bitcoin DCA backtest: ' + (s.gainPct >= 0 ? '+' : '') + Math.round(s.gainPct * 100) + '%'; },
   'subscription-leak-finder': function (s) { return 'I found ' + plural(s.count, 'recurring charge') + ' to review'; },
   'credit-card-optimizer': function (s) { return 'My best card type: ' + s.card; },
   'before-you-sign': function (s) { var k = ['car loan', 'personal loan', 'card offer', 'car lease', 'apartment lease', 'pay-later plan'].indexOf(s.kind) > -1 ? s.kind : 'deal', n = Math.max(0, Math.round(+s.flags || 0)); return 'I checked my ' + k + ' before signing: ' + (n ? n + (n === 1 ? ' thing' : ' things') + ' to ask about' : 'no red flags'); },
   'money-timeline': function (s) { var L = ['emergency fund', 'debt-free', 'home down payment', 'college fund', 'retirement target']; return L.indexOf(s.first) > -1 && /^\d{4}$/.test(String(s.year)) ? 'My money timeline: ' + s.first + ' by ' + s.year : 'I mapped my money timeline'; },
-  'checkup': function (s) { return s.count ? 'I found my top ' + Math.min(5, s.count) + ' money ' + (Math.min(5, s.count) === 1 ? 'blind spot' : 'blind spots') : 'My money checkup: no blind spots found'; }
+  'checkup': function () { return 'My money checkup — questions to explore'; }
 };
 // Only include the artwork revision. Never forward the visitor's query or fragment.
 PT.shareURL = function (url) {
