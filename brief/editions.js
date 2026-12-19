@@ -37,6 +37,46 @@ const briefHistory = {
         "url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
         "thread": "usps-text-safety"
       }
+    ],
+    "Closing": [
+      {
+        "id": "christmas-settlement",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "A Christmas Eve stock sale usually settles the following Monday",
+        "summary": "The NYSE is closed this weekend. Looking ahead, most U.S. stock trades settle the next business day. With Christmas on Friday, a Thursday, December 24 sale would normally settle Monday, December 28.",
+        "takeaway": "Moving the sale date by one day can change the wait. A Wednesday sale would normally settle Thursday. Allow extra time for a transfer to your bank.",
+        "source": "FINRA",
+        "url": "https://www.finra.org/investors/insights/understanding-settlement-cycles",
+        "thread": "nyse-christmas-2026",
+        "extraSource": "NYSE calendar",
+        "extraUrl": "https://www.nyse.com/trade/hours-calendars"
+      },
+      {
+        "id": "btc-dec19-afternoon",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin slipped back below $47,000",
+        "summary": "Bitcoin traded at $46,959 on Coinbase just before 4 p.m. Eastern Saturday, down $234 from the morning reading of $47,193.",
+        "takeaway": "Bitcoin trades around the clock. If you track your weekend balance, use the same hour each day so you’re comparing equal stretches of time.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-19T11:00:00Z&amp;end=2026-12-19T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "report-package-text",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Before deleting a fake delivery text, forward it to 7726",
+        "summary": "The U.S. Postal Inspection Service says forwarding the suspicious text to 7726 helps report the sender’s phone number. The digits spell SPAM on a phone keypad.",
+        "takeaway": "If you’re also reporting it to postal inspectors, save a screenshot showing the sender’s number and the date. Leave the link untouched.",
+        "source": "U.S. Postal Inspection Service",
+        "url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
+        "thread": "usps-text-safety"
+      }
     ]
   },
   "2026-12-18": {
