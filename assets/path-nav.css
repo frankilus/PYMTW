@@ -1,0 +1,8 @@
+body nav.trail,body nav.pathstep{position:static;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;width:min(1100px,90%);max-width:none;gap:10px;margin:0 auto;padding:18px 0;background:transparent;border:none;color:#164333;font:15px/1.45 Arial,sans-serif;text-align:left;box-shadow:none;height:auto}
+body nav.trail a,body nav.pathstep a{color:#144337;text-decoration:none;font:600 15px/1.45 Arial,sans-serif;padding:4px 0}
+body nav.trail a:hover,body nav.pathstep a:hover{text-decoration:underline;text-underline-offset:4px}
+nav.trail .count{margin-left:auto;color:#8a411a;font:600 13px Arial}
+body nav.pathstep{margin:36px auto;justify-content:space-between;border-top:1px solid #ccd7cc;padding:24px 0;gap:16px}
+body nav.pathstep a:last-child{background:#143e34;border-radius:32px;padding:12px 21px;color:white}
+@media(max-width:600px){body nav.pathstep{flex-direction:column-reverse;align-items:start}body nav.trail{gap:6px;padding:12px 0}body nav.trail a{font-size:14px}nav.trail .count{font-size:12px}}
+@media print{body nav.trail,body nav.pathstep{display:none}}

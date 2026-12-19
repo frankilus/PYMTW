@@ -28,8 +28,8 @@
       "clarity": "",                // $149 private
       "intensive": "",              // $399 private
       "self-custody-readiness": "", // $499 private
-      "membership-monthly": "",     // $29/mo
-      "membership-annual": ""       // $290/yr
+      "membership-monthly": "",     // Interest list only
+      "membership-annual": ""       // Interest list only
     },
     // Scheduling (Calendly / SavvyCal) link, used after purchase/intake.
     scheduling: {

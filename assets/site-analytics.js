@@ -3,6 +3,15 @@
 (function () {
   'use strict';
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  // These tools must never load third-party code, access browser storage here or report inputs.
+  const isolated=['/tools/paycheck-decoder/','/tools/explain-my-401k/','/tools/bitcoin-tax-lot-cleanup/'];
+  if(document.currentScript?.hasAttribute('data-page-count-only')||isolated.includes(location.pathname)){
+    if(!isolated.includes(location.pathname)||!['pymtw.com','www.pymtw.com'].includes(location.hostname))return;
+    const count=new Image();
+    count.referrerPolicy='no-referrer';
+    count.src='https://pymtw.goatcounter.com/count?p='+encodeURIComponent(location.pathname);
+    return;
+  }
   function countVisit() {
     if (document.visibilityState !== 'visible' || !['pymtw.com','www.pymtw.com'].includes(location.hostname)) return;
     try {

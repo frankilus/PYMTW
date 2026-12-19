@@ -27,7 +27,7 @@ const paths = {
       [
         "Take the money checkup",
         "Review your everyday financial priorities in two minutes.",
-        "tools/checkup/"
+        "tools/checkup/#bitcoin-evaluate"
       ],
       [
         "Keeping Bitcoin on an exchange",

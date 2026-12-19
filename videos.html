@@ -28,8 +28,8 @@
 <meta name="twitter:title" content="Bitcoin Video Library | PYMTW">
 <meta name="twitter:description" content="Explore Bitcoin videos organized by topic: foundations, buying, self-custody, and deeper learning for working professionals.">
 <meta name="twitter:image:alt" content="PYMTW — Bitcoin video library · a suspension bridge at sunrise">
-<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><script defer src="/assets/ask.js?v=shop3"></script></head>
-<body class="bitcoin-interior pymtw-page bitcoin-with-price">
+<link rel="stylesheet" href="/assets/brand/navigation.css?v=polish1"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=shop3"></script></head>
+<body data-route="Understand" class="bitcoin-interior pymtw-page bitcoin-with-price">
   <!-- Live Bitcoin Price Bar -->
   <!-- Navigation -->
   <div class="pytop" role="banner"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">Put Your Money to Work</a>
@@ -75,7 +75,7 @@
   </div><div class="trust-bar"><div class="trust-bar-inner"><span>Education only. Never share your seed phrase or private keys.</span> <a href="/security-promise.html">Our security promise</a></div></div><noscript><nav class="fallback-nav" aria-label="Bitcoin navigation"><a href="/bitcoin/">Bitcoin home</a><a href="/start-here.html">Understand</a><a href="/assessment.html">Evaluate</a><a href="/bitcoin-on-exchange.html">Protect</a><a href="/resources.html">Library</a><a href="/">PYMTW home</a></nav></noscript>
 
   <!-- Hero Section -->
-  <section class="vid-hero">
+  <nav class="trail" aria-label="Bitcoin learning path"><a href="/bitcoin/">Bitcoin</a><span aria-hidden="true">/</span><a href="/bitcoin/#understand">Understand</a><span class="count">Lesson 3 of 3</span></nav><section class="vid-hero vista">
     <div class="container">
       <div class="vid-hero-badge">Video Library</div>
       <h1 class="vid-hero-title">
@@ -105,7 +105,7 @@
         <div class="vid-spotlight-thumb">
           <img src="https://img.youtube.com/vi/bBC-nXj3Ng4/maxresdefault.jpg"
                alt="But how does bitcoin actually work?"
-               onerror="this.src='https://img.youtube.com/vi/bBC-nXj3Ng4/hqdefault.jpg'">
+               onerror="this.onerror=()=>{this.onerror=null;this.src='/assets/bitcoin-home/bridge-small.webp'};this.src='https://img.youtube.com/vi/bBC-nXj3Ng4/hqdefault.jpg'">
           <div class="vid-spotlight-overlay">
             <button class="vid-play-btn vid-play-btn-lg" aria-label="Play video">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -300,19 +300,19 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="vid-modal-player">
-        <iframe id="vid-modal-iframe" width="100%" height="100%"
+        <iframe id="vid-modal-iframe" title="YouTube player" width="100%" height="100%"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen></iframe>
       </div>
       <div class="vid-modal-info">
         <h3 id="vid-modal-title"></h3>
-        <p id="vid-modal-creator"></p>
+        <p id="vid-modal-creator"></p><a id="vid-external" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
+  <nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#understand">← Understand overview</a><a href="/bitcoin/#evaluate">Evaluate the trade-offs →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
 
   <script src="videos.js" defer></script>
   <script src="/pymtw.js?v=20261111-brand" defer></script>

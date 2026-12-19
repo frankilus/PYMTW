@@ -207,7 +207,7 @@
     other: 'Other'
   };
 
-  // Price targets for projection
+  // Hypothetical price scenarios
   var priceTargets = [150000, 250000, 500000, 1000000, 2000000];
 
   // DOM elements
@@ -404,7 +404,7 @@
     projectionGridEl.innerHTML =
       '<div class="calc-proj-empty">' +
         '<div class="calc-proj-empty-icon">₿</div>' +
-        '<p>Enter your Bitcoin amount above to see how your net worth changes at different BTC price targets.</p>' +
+        '<p>Enter your Bitcoin amount above to see how your net worth changes at hypothetical Bitcoin prices.</p>' +
       '</div>';
   }
 
