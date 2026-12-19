@@ -52,7 +52,7 @@
 <label><input type="radio" name="rating" value="Partly"> Partly</label>
 <label><input type="radio" name="rating" value="No"> No</label></fieldset>
 <label>What worked or could be better? (optional)<textarea name="message" maxlength="500" rows="4" placeholder="I was trying to…"></textarea></label>
-<p class="muted">Only the PYMTW team sees your reply and the page it came from. Leave out names, account details and financial information.</p>
+<p class="muted">Only the PYMTW team sees your reply and the page it came from. Leave out personal and financial details. <a href="https://pymtw.com/legal.html#feedback" target="_blank" rel="noopener">How feedback is kept</a></p>
 <button>Send feedback →</button><p role="alert"></p></form><section id="message" hidden tabindex="-1"><h2></h2><p></p></section>`
    const form=q('form'),msg=q('#message')
    form.hidden=false;loaded=true
@@ -60,6 +60,7 @@
     e.preventDefault()
     const button=form.querySelector('button'),alert=form.querySelector('[role=alert]')
     const data=Object.fromEntries(new FormData(form))
+    if(Object.entries(data).some(([k,v])=>['tried','friction','reason','message'].includes(k)&&/@|[$€£]\s*\d|\d(?:[\s.()+-]*\d){6}|\b(?:seed phrase|private key|routing number|password|recovery words)\b/i.test(v))){alert.textContent='Remove contact details, amounts, codes and private information before sending.';return}
     if(pilot&&!data.tried.trim()){alert.textContent='Please add a few words about what you tried.';return}
     button.disabled=true;alert.textContent='Saving…'
     try{

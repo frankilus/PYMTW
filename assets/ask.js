@@ -187,7 +187,7 @@ if(liveAI&&!localOnly){
  const toggle=document.createElement('button'),note=q('small')
  toggle.type='button';toggle.id='engine';toggle.setAttribute('aria-pressed','false')
  q('header').after(toggle)
- let connected=false,enabled=false,preference=true,controller=null,version=0
+ let connected=false,enabled=false,preference=false,controller=null,version=0
  function render(){
   enabled=connected&&preference&&!privateMode
   toggle.hidden=privateMode
@@ -199,7 +199,8 @@ if(liveAI&&!localOnly){
   toggle.disabled=!connected
   toggle.setAttribute('aria-pressed',String(enabled))
   toggle.textContent=enabled?'AI on · Switch to local':connected?'Local guides · Turn on AI':'Local guides · AI unavailable'
-  note.textContent=enabled?'AI uses Cloudflare to match your question and topic to a PYMTW guide. Closing clears topics. Leave out private details. AI can make mistakes.':'Questions stay on this device. Leave out personal details. Education only.'
+  note.textContent=enabled?'AI may send your question, page and recent topic to Cloudflare with guide excerpts. Omit amounts, names and secrets. Verify answers. ':'Local guides keep questions here. Turning on AI allows questions, page and topic to go to Cloudflare. '
+  const policy=document.createElement('a');policy.textContent='Privacy';policy.href='https://pymtw.com/legal.html#ask';policy.target='_blank';policy.rel='noopener';note.append(policy)
   send.textContent=enabled?'Ask AI':'Ask'
  }
  function stop(){
@@ -213,8 +214,8 @@ if(liveAI&&!localOnly){
   }catch{connected=false}
   render()
  }
- toggle.onclick=()=>{stop();reply.replaceChildren();preference=!preference;render()}
- panel.addEventListener('close',stop)
+ toggle.onclick=()=>{stop();reply.replaceChildren();preference=!preference;clearThread();input.value='';render()}
+ panel.addEventListener('close',()=>{stop();preference=false;render()})
  panel.addEventListener('click',e=>{if(e.target.closest('#topics'))stop()},true)
  q('#open').addEventListener('click',refresh)
  function post(data,signal){
@@ -850,6 +851,7 @@ function scenarioQuery(raw,t){
   }
   const prefix=last&&continuation?last.label+' — ':''
   const contextual=prefix.length+question.length<=160?prefix+question:question
+  if(/[$€£]\s*\d|\d[\d,.]*\s*(?:usd|btc|dollars?|sats?)\b|\b(?:my|our) (?:income|salary|balance|rent|debt|pay)\D{0,12}\d/i.test(question)){reply.textContent='Kept on this device. Remove personal amounts or use local guides to explore an example.';return}
   const id=++version;controller=new AbortController()
   const timeout=setTimeout(()=>{if(version===id)controller?.abort()},22000)
   send.disabled=true;form.setAttribute('aria-busy','true');reply.textContent='Checking the PYMTW guides…'
