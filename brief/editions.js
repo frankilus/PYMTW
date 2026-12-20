@@ -37,6 +37,46 @@ const briefHistory = {
         "url": "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments",
         "thread": "charity-receipt-2026"
       }
+    ],
+    "Closing": [
+      {
+        "id": "health-fsa-prepay",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Can you use this year’s FSA for a January appointment?",
+        "summary": "Paying a deposit in December doesn’t move a January visit into this year. The IRS says a health flexible spending account can’t reimburse care in advance.",
+        "takeaway": "Ask your plan whether a grace period or carryover covers January care. For visits you’ve already had, gather itemized receipts showing the service date and amount.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/publications/p969",
+        "thread": "health-fsa-year-end"
+      },
+      {
+        "id": "btc-dec20-afternoon",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin gained $87 between breakfast and 4 p.m.",
+        "summary": "The New York Stock Exchange is closed for the weekend. On Coinbase, bitcoin traded at $46,554 just before 4 p.m. Eastern Sunday, up 0.19% from $46,467 just before 7 a.m.",
+        "takeaway": "That $87 difference is for a whole bitcoin. For someone holding 0.01 bitcoin, the same move added about 87 cents before fees.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-20T11:00:00Z&amp;end=2026-12-20T21:00:00Z",
+        "thread": "btc-dec14",
+        "extraSource": "NYSE calendar",
+        "extraUrl": "https://www.nyse.com/trade/hours-calendars"
+      },
+      {
+        "id": "gift-charge-date",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "A December donation can land on a January credit card bill",
+        "summary": "Which year gets the deduction? For an eligible charitable gift made by credit card, the IRS uses the year you make the charge, even if you pay the bill in January.",
+        "takeaway": "Check the charge date on your receipt. If you’re scheduling a gift, make sure you know when the charity will actually charge the card.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/publications/p526",
+        "thread": "charity-receipt-2026"
+      }
     ]
   },
   "2026-12-19": {
