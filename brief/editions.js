@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-20": {
+    "Morning": [
+      {
+        "id": "health-fsa-dec20",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Does your health FSA balance expire on New Year’s Eve?",
+        "summary": "If your plan year ends December 31, unused money generally expires then. Your employer can offer a limited carryover or up to two and a half extra months to incur eligible expenses. A health FSA can’t offer both.",
+        "takeaway": "Before you rush to spend the balance, check your benefits portal for two dates. When must you receive care, and when must you file the claim?",
+        "source": "IRS",
+        "url": "https://www.irs.gov/publications/p969",
+        "thread": "health-fsa-year-end"
+      },
+      {
+        "id": "btc-dec20-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin eased to $46,467 overnight",
+        "summary": "Bitcoin traded at $46,467 on Coinbase just before 7 a.m. Eastern Sunday, down 1.05% from $46,959 just before 4 p.m. Saturday.",
+        "takeaway": "For a sense of scale, the move changed the value of 0.01 bitcoin by about $4.92 before fees. Multiply the price change by the amount you hold to see the impact in dollars.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-19T20:00:00Z&amp;end=2026-12-20T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "holiday-donation-receipt",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Giving $250 or more? Check the thank-you email",
+        "summary": "To claim a deduction for a single cash donation of $250 or more, you need a written acknowledgment from the charity. A bank statement alone won’t do.",
+        "takeaway": "Look for the charity’s name, the amount and whether you received anything in return. If you got a benefit such as a dinner, check for its description and estimated value.",
+        "source": "IRS",
+        "url": "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments",
+        "thread": "charity-receipt-2026"
+      }
+    ]
+  },
   "2026-12-19": {
     "Morning": [
       {
