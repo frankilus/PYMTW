@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-21": {
+    "Morning": [
+      {
+        "id": "march-june-bills",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Today’s Treasury bills pay out in March or June",
+        "summary": "Noncompetitive bids for the 13-week and 26-week Treasury bills close today at 11 a.m. Eastern. Both bills are issued December 24. The shorter one matures March 25, the longer one June 24.",
+        "takeaway": "Have an April tuition payment? Only the March bill matures before it’s due. Check the date you need the money before comparing rates.",
+        "source": "Treasury · 13 weeks",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261217_2.pdf",
+        "thread": "bills-dec21-auction",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261217_3.pdf",
+        "extraSource": "Treasury · 26 weeks"
+      },
+      {
+        "id": "btc-dec21-open",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin fell 3.08% overnight",
+        "summary": "Bitcoin traded at $45,120 on Coinbase just before 7 a.m. Eastern Monday, down from $46,554 just before 4 p.m. Sunday.",
+        "takeaway": "That’s a 15-hour move. If your app shows a different percentage, check whether it compares today’s price with 24 hours ago.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-20T20:00:00Z&amp;end=2026-12-21T12:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "november-spending-preview",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Did household income keep up with November spending?",
+        "summary": "The Bureau of Economic Analysis plans to release November’s personal income and spending figures Wednesday, December 23, at 8:30 a.m. Eastern.",
+        "takeaway": "Look for how much income people had left after taxes and how much they spent. If spending grew faster, check the saving rate before drawing conclusions about household budgets.",
+        "source": "Bureau of Economic Analysis",
+        "url": "https://www.bea.gov/news/schedule",
+        "thread": "bea-nov26-outlays"
+      }
+    ]
+  },
   "2026-12-20": {
     "Morning": [
       {
