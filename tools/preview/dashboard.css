@@ -1,0 +1,14 @@
+/* The archived tool designs keep their own local menus. */
+a.preview-dashboard{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;flex-shrink:0;padding:0 18px;white-space:nowrap;border-radius:28px;background:#17372e;color:white;font:600 15px/1.3 'DM Sans',Arial,sans-serif;text-decoration:none}
+.v3-nav .logo .dim{color:#5c584f}
+.v3-nav .logo-mark{background:#145740}
+@media (max-width:365px){.hero-copy:has(.hero-finder){min-width:0}.hero-finder .finder input{min-width:0}.hero-copy .hero-next{white-space:normal;max-width:100%}}
+@media(min-width:1001px) and (max-width:1080px){a.preview-dashboard{font-size:13px;padding-inline:10px}}
+a.preview-dashboard:hover{background:#245b47;color:white}
+a.preview-dashboard:focus-visible{outline:3px solid #a9480d;outline-offset:3px}
+@media(max-width:1000px){a.preview-dashboard span{display:none}a.preview-dashboard{font-size:13px;padding:0 12px;color:#fff;background:#153f32;border-radius:26px}}
+@media(max-width:1160px){.site-header .privacy-caption{display:none}}
+@media(max-width:965px){.site-header .nav-cta{display:none}}
+@media(max-width:860px){.v3-nav .nav-privacy{display:none}}
+@media(max-width:540px){.v3-nav .wrap{gap:8px}.v3-nav .nav-links{display:none}.v3-nav .logo{font-size:17px}.site-header .nav-wrap{gap:8px}.site-header .nav-actions{margin-left:auto}}
+@media print{a.preview-dashboard{display:none}}

@@ -1,4 +1,4 @@
-/* Homepage navigation and entry */
+/* Homepage entry */
 .landing .intro{padding-block:clamp(38px,3.6vw,66px)}
 .landing .intro .rubric,.first-look .rubric{font-size:11px;letter-spacing:.12em;margin-bottom:13px}
 .landing .intro h1{font-size:clamp(36px,4.45vw,68px)}
@@ -7,22 +7,6 @@
 .landing :is(.look-actions button,.start-plan,.peek-plan,.first-look a):focus-visible{
   outline:3px solid var(--copper);outline-offset:4px
 }
-@media(min-width:1001px) and (max-width:1080px){
-  .landing .pytop .pyrow .pylinks a{font-size:13px}
-}
-@media(max-width:1000px){
-  .landing .pytop .pylinks .plan-return{display:none}
-  .landing .pytop .pyrow .my-mobile{
-    display:block;line-height:44px;border-radius:26px;padding:0 15px;
-    background:#153f32;color:white;white-space:nowrap
-  }
-  .landing .pytop .pyrow .my-mobile:hover{background:#235742}
-  .landing .pytop:not(:has(.pymenu.ready)){position:relative}
-}
-@media(max-width:460px){
-  .landing .pytop .pyrow .my-mobile{padding:0 10px}
-}
-
 /* Interactive family example. Current balance and outcomes use the same scale. */
 .first-look{color:#173e33;background:#f4f6ee;border-bottom:1px solid #dce2d6}
 .first-look .container{
@@ -80,7 +64,6 @@
   .look-actions button{padding-inline:6px;font-size:12px}
   .look-amount{font-size:14px}
   .look-amount b{font-size:26px}
-  .landing .pytop .pyrow .my-mobile{padding:0 10px}
 }
 
 .first-look .look-links{display:flex;gap:2px 18px;flex-wrap:wrap;align-items:center;align-self:start;margin:8px 0 1px}
@@ -89,8 +72,6 @@
 .first-look .look-links .action-link{font-size:14px;display:inline-flex;align-items:center;min-height:44px;margin:0}
 
 .landing .look-actions[hidden]{display:none}
-
-@media(min-width:1001px) and (max-width:1080px){.landing .pytop .pylinks .plan-return{text-transform:capitalize}}
 
 .first-look .look-summary.short strong{display:block;font-size:1.2rem;line-height:1.35;margin:2px 0 4px}
 .first-look .look-summary.short strong::after{content:none}

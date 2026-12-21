@@ -22,7 +22,7 @@
 })();
 
 ;(()=>{
- if(window.self!==window.top||document.querySelector('pymtw-feedback'))return
+ if(document.currentScript?.hasAttribute('data-menu-only')||window.self!==window.top||document.querySelector('pymtw-feedback'))return
  const invitation=()=>{try{return sessionStorage.getItem('pilot-invite')}catch{return null}}
  const key=invitation(), pilot=/^[a-f0-9]{64}$/.test(key)
  const app=location.hostname==='app.pymtw.com'||location.hostname==='pymtw-household.vercel.app'

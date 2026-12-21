@@ -142,3 +142,33 @@ body main.py-loading:empty{min-height:75vh}
 @media(min-width:1241px) and (max-width:1279px){
  body .pytop .pyrow a.pymtw-brand{font-size:20px}
 }
+
+/* Account settings belong with the dashboard tools. On mobile they live in Menu. */
+body .top .tabs a.dashboard-account{margin-inline-start:auto;font-size:14px;font-weight:650;white-space:nowrap}
+@media (max-width:1000px){
+  body .top .tabs a.dashboard-account{display:none}
+}
+/* One dashboard shortcut at each width, including when the menu is open. */
+@media (min-width:1001px) and (max-width:1080px){
+  body .pytop .pyrow .pylinks a{font-size:13px}
+}
+@media (max-width:1000px){
+  body .pytop .pyrow .pylinks a.plan-return{display:none}
+  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{
+    display:inline-flex;justify-content:center;box-sizing:border-box;
+    padding:0 15px;border:0;border-radius:26px;background:#153f32;color:#fff;
+    text-decoration:none;line-height:1.3;min-height:44px;margin-block:10.5px
+  }
+  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]:hover{background:#235742}
+  body .pytop .pyrow .pymenu.ready[aria-expanded=true]{text-decoration:none}
+  body .pytop:not(:has(.pymenu.ready)){position:relative}
+}
+@media (min-width:741px) and (max-width:1000px){
+  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{margin-block:12px}
+}
+@media (max-width:460px){
+  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{padding:0 10px}
+}
+@media print{
+  html body .pytop{display:none!important}
+}
