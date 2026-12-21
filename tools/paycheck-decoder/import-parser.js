@@ -16,6 +16,7 @@ function classify(label){
  if(/^(?:total\s+)?(?:cash\s+)?gross(?:\s+(?:pay|wages|earnings|cash pay))?\s*:?$/i.test(label))return 'gross';
  if(/^(?:total\s+)?net(?:\s+(?:pay|wages|earnings))?\s*:?$/i.test(label))return 'net';
  if(/\b(?:regular|salary|overtime|bonus|hours|rate|earnings|pto|vacation|commission)\b/i.test(label))return 'skip';
+ if(/\b(?:refunds?|refunded|reimbursements?|reimbursed)\b/i.test(label)&&/\b(?:health|medical|dental|vision|insurance|premium)\b/i.test(label))return 'unknown';
  return patterns.find(([,pattern])=>pattern.test(label))?.[0]||'unknown';
 }
 function parse(text){

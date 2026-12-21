@@ -697,3 +697,14 @@
     font-size: 0.82rem;
   }
 }
+
+.calc-category.open .calc-category-body:has([aria-invalid="true"]) { max-height: none; }
+.calc-entry-warning {
+  display: block;
+  font-weight: 600;
+  font-size: .88rem;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+.calc-entry-warning[hidden] { display: none; }
+.calc-input-wrap:has(input[aria-invalid="true"]) { outline: 2px solid #cf663d; }

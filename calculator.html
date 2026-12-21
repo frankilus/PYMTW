@@ -6,7 +6,7 @@
 
   <title>Bitcoin Net Worth Calculator | PYMTW</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="calculator.css">
+  <link rel="stylesheet" href="calculator.css?v=43152dcf7a93">
   <link rel="stylesheet" href="pymtw.css">
   <script src="pymtw-config.js" defer></script>
   <script src="/bitcoin-nav.js" defer></script>
@@ -121,24 +121,24 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Checking Account</label>
+                  <label for="worth-entry-1">Checking Account</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="cash" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-1" type="number" data-asset="cash" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Savings Account</label>
+                  <label for="worth-entry-2">Savings Account</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="cash" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-2" type="number" data-asset="cash" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Emergency Fund</label>
+                  <label for="worth-entry-3">Emergency Fund</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="cash" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-3" type="number" data-asset="cash" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -158,31 +158,31 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Stocks / ETFs</label>
+                  <label for="worth-entry-4">Stocks / ETFs</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="investments" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-4" type="number" data-asset="investments" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>401(k) / IRA</label>
+                  <label for="worth-entry-5">401(k) / IRA</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="investments" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-5" type="number" data-asset="investments" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Bonds / Fixed Income</label>
+                  <label for="worth-entry-6">Bonds / Fixed Income</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="investments" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-6" type="number" data-asset="investments" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Other Investments</label>
+                  <label for="worth-entry-7">Other Investments</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="investments" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-7" type="number" data-asset="investments" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -202,17 +202,17 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Primary Home Value</label>
+                  <label for="worth-entry-8">Primary Home Value</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="realestate" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-8" type="number" data-asset="realestate" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Rental / Investment Properties</label>
+                  <label for="worth-entry-9">Rental / Investment Properties</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="realestate" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-9" type="number" data-asset="realestate" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -232,7 +232,7 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Bitcoin Amount</label>
+                  <label for="btc-amount-input">Bitcoin Amount</label>
                   <div class="calc-input-wrap calc-input-btc">
                     <span class="calc-input-prefix">₿</span>
                     <input type="number" id="btc-amount-input" data-asset="bitcoin" placeholder="0.00000000" min="0" step="any">
@@ -259,17 +259,17 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Vehicles</label>
+                  <label for="worth-entry-11">Vehicles</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="other" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-11" type="number" data-asset="other" placeholder="0" min="0" step="any">
                   </div>
                 </div>
                 <div class="calc-field">
-                  <label>Valuables / Collectibles</label>
+                  <label for="worth-entry-12">Valuables / Collectibles</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-asset="other" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-12" type="number" data-asset="other" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -297,10 +297,10 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Mortgage Balance</label>
+                  <label for="worth-entry-13">Mortgage Balance</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-liability="mortgage" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-13" type="number" data-liability="mortgage" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -320,10 +320,10 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Student Loan Balance</label>
+                  <label for="worth-entry-14">Student Loan Balance</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-liability="student" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-14" type="number" data-liability="student" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -343,10 +343,10 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Credit Card Balance</label>
+                  <label for="worth-entry-15">Credit Card Balance</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-liability="creditcard" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-15" type="number" data-liability="creditcard" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -366,10 +366,10 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Auto Loan Balance</label>
+                  <label for="worth-entry-16">Auto Loan Balance</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-liability="auto" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-16" type="number" data-liability="auto" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -389,10 +389,10 @@
               </button>
               <div class="calc-category-body">
                 <div class="calc-field">
-                  <label>Other Debt Balance</label>
+                  <label for="worth-entry-17">Other Debt Balance</label>
                   <div class="calc-input-wrap">
                     <span class="calc-input-prefix">$</span>
-                    <input type="number" data-liability="otherdebts" placeholder="0" min="0" step="any">
+                    <input id="worth-entry-17" type="number" data-liability="otherdebts" placeholder="0" min="0" step="any">
                   </div>
                 </div>
               </div>
@@ -413,7 +413,7 @@
 
             <!-- Net Worth Display -->
             <div class="calc-net-worth">
-              <div class="calc-net-worth-label">Total Net Worth</div>
+              <div class="calc-net-worth-label" aria-live="polite">Total Net Worth</div>
               <div class="calc-net-worth-value" id="calc-net-worth">$0</div>
             </div>
 
@@ -481,7 +481,7 @@
   <!-- Footer -->
   <div class="container"><p class="simple-next">This calculator brings assets and liabilities into a Bitcoin-focused net worth snapshot. For debt, cash reserves, home costs, and savings goals, <a href="/tools/">explore Money Tools</a>.</p></div><nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/tools/checkup/">Money checkup →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">Education only. Bitcoin can lose value. Never share passwords or seed phrases. </div></footer>
 
-  <script src="calculator.js?v=history3" defer></script>
+  <script src="calculator.js?v=51018ca15924" defer></script>
   <script src="/pymtw.js?v=20261111-brand" defer></script>
 <script src="/assets/site-analytics.js" defer></script>
 </body>

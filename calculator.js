@@ -238,14 +238,29 @@
 
   // --- Collapsible Categories ---
   document.querySelectorAll('.calc-category-header').forEach(function (header) {
+    var category = header.closest('.calc-category');
+    var panel = category.querySelector('.calc-category-body');
+    panel.id = 'calc-panel-' + category.dataset.category;
+    header.setAttribute('aria-controls', panel.id);
+    function syncState() {
+      var open = category.classList.contains('open');
+      header.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('inert', !open);
+    }
+    syncState();
     header.addEventListener('click', function () {
-      var category = header.closest('.calc-category');
       category.classList.toggle('open');
+      syncState();
     });
   });
 
   // --- Input change listeners ---
   document.querySelectorAll('.calc-input-wrap input').forEach(function (input) {
+    var message = document.createElement('span');
+    message.className = 'calc-entry-warning';
+    message.id = input.id + '-warning';
+    message.hidden = true;
+    input.closest('.calc-input-wrap').after(message);
     input.addEventListener('input', recalculate);
   });
 
@@ -274,6 +289,34 @@
 
   // --- Recalculation Engine ---
   function recalculate() {
+    var invalid;
+    document.querySelectorAll('input[data-asset],input[data-liability]').forEach(function (input) {
+      var bad=!input.validity.valid || (input.value!=='' && !(input.valueAsNumber>=0 && input.valueAsNumber<=1e15));
+      var warning = document.getElementById(input.id + '-warning');
+      warning.hidden = !bad;
+      if (bad) {
+        warning.textContent = input.valueAsNumber>1e15 ? 'Enter an amount no greater than 1 quadrillion.' : 'Enter zero or a positive amount.';
+        input.setAttribute('aria-describedby', warning.id);
+        invalid=invalid || input;
+        input.setAttribute('aria-invalid','true');
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    });
+    if (invalid) {
+      var label=invalid.labels && invalid.labels[0];
+      var problem='Check '+(label?label.textContent.trim():'the amount')+'. Enter zero or a positive amount within range.';
+      document.querySelector('.calc-net-worth-label').textContent=problem;
+      netWorthEl.textContent=btcWorthEl.textContent=totalAssetsEl.textContent=totalLiabilitiesEl.textContent='—';
+      document.querySelectorAll('[data-total]').forEach(function(t){t.textContent='—';});
+      allocationEl.style.display=breakdownEl.style.display='none';
+      btcUsdHint.textContent='Correct the marked amount to update this estimate.';
+      showProjectionPrompt();
+      document.querySelector('.calc-projection-subtitle').textContent='Check the amounts first';
+      projectionGridEl.querySelector('p').textContent=problem;
+      return;
+    }
     // Sum assets by category
     var assetsByCategory = { cash: 0, investments: 0, realestate: 0, bitcoin: 0, other: 0 };
 
