@@ -4,17 +4,13 @@
 .landing .intro h1{font-size:clamp(36px,4.45vw,68px)}
 .landing .intro .deck{max-width:min(96%,480px);text-wrap:pretty;line-height:1.48}
 .landing .intro .start-note{line-height:1.55;text-wrap:pretty}
-.landing .ask-inline{border:0;background:none;cursor:pointer;text-decoration:underline;padding:0}
-.landing :is(.look-actions button,.ask-inline,.start-plan,.peek-plan,.first-look a):focus-visible{
+.landing :is(.look-actions button,.start-plan,.peek-plan,.first-look a):focus-visible{
   outline:3px solid var(--copper);outline-offset:4px
 }
 @media(min-width:1001px) and (max-width:1080px){
-  .landing .pytop .pylinks .plan-return span{display:none}
-  .landing .pytop .pylinks .plan-return::first-letter{text-transform:uppercase}
   .landing .pytop .pyrow .pylinks a{font-size:13px}
 }
 @media(max-width:1000px){
-  .landing .pytop .pyrow .pylinks a.my-pymtw{display:flex}
   .landing .pytop .pylinks .plan-return{display:none}
   .landing .pytop .pyrow .my-mobile{
     display:block;line-height:44px;border-radius:26px;padding:0 15px;
@@ -24,9 +20,7 @@
   .landing .pytop:not(:has(.pymenu.ready)){position:relative}
 }
 @media(max-width:460px){
-  .landing .pytop .pyrow .my-mobile{padding:0 14px}
-  .landing .my-mobile span{display:none}
-  .landing .my-mobile::first-letter{text-transform:uppercase}
+  .landing .pytop .pyrow .my-mobile{padding:0 10px}
 }
 
 /* Interactive family example. Current balance and outcomes use the same scale. */

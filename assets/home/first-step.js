@@ -1,20 +1,6 @@
 (() => {
   // Keep the story, primary actions and sample clear of floating widgets on phones.
-  const help = document.getElementById('plain-help');
-  const widget = document.querySelector('pymtw-ask')?.shadowRoot;
-  const launcher = widget?.getElementById('open');
-  if (launcher && help) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'action-link ask-inline';
-    button.textContent = help.textContent;
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.onclick = () => {
-      launcher.click();
-      widget.querySelector('dialog[open]')?.addEventListener('close', () => button.focus({preventScroll:true}), {once:true});
-    };
-    help.replaceWith(button);
-  }
+  const launcher = document.querySelector('pymtw-ask')?.shadowRoot?.getElementById('open');
 
   const section = document.querySelector('.first-look');
   if (!section?.querySelector('[data-outcome]')) return;
