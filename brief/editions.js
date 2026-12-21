@@ -39,6 +39,46 @@ const briefHistory = {
         "url": "https://www.bea.gov/news/schedule",
         "thread": "bea-nov26-outlays"
       }
+    ],
+    "Closing": [
+      {
+        "id": "bill-results-dec21",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "What did it cost today to get $1,000 back in March?",
+        "summary": "At Monday’s Treasury auctions, a bill paying $1,000 on March 25 cost about $989.02. The same payout on June 24 cost $977.25.",
+        "takeaway": "Waiting until June adds about $11.77 in interest on that face amount. If the money is for April tuition, the March bill still fits the calendar better.",
+        "source": "Treasury · 13 weeks",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_1.pdf",
+        "thread": "bills-dec21-auction",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_2.pdf",
+        "extraSource": "Treasury · 26 weeks"
+      },
+      {
+        "id": "btc-dec21-afternoon",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin dropped below $45,000 by 4 p.m.",
+        "summary": "Bitcoin traded at $44,638 on Coinbase just before 4 p.m. Eastern Monday, down 1.07% from $45,120 just before 7 a.m.",
+        "takeaway": "Including the overnight decline, bitcoin was down 4.12% from Sunday afternoon. Use the full day’s change if you’re comparing balances at 4 p.m.",
+        "source": "Coinbase",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-20T20:00:00Z&amp;end=2026-12-21T21:00:00Z",
+        "thread": "btc-dec14"
+      },
+      {
+        "id": "fdic-dec21-savings",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "How does your savings rate compare with 0.43%?",
+        "summary": "The FDIC’s December 21 report put the national savings rate at 0.43% and the money market deposit rate at 0.64%. Larger institutions carry more weight in these averages because they hold more deposits.",
+        "takeaway": "Check the annual percentage yield on your statement for your actual balance. A higher advertised rate may require a minimum balance you don’t usually keep.",
+        "source": "FDIC",
+        "url": "https://www.fdic.gov/national-rates-and-rate-caps",
+        "thread": "fdic-dec26-deposits"
+      }
     ]
   },
   "2026-12-20": {
