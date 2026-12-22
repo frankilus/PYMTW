@@ -39,6 +39,43 @@ const briefHistory = {
         "source": "Apple · holiday returns",
         "url": "https://www.apple.com/shop/help/returns_refund"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-dec22-afternoon",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin reached $47,001 just before 4 p.m. Eastern",
+        "summary": "On Coinbase, bitcoin rose 3.9% from $45,225 just before 7 a.m. Most of that gain came in the hour from 3 to 4 p.m., when the price climbed from about $45,388 to $47,001.",
+        "takeaway": "Bitcoin trades around the clock. Check the time on your portfolio snapshot before comparing your return with a daily headline.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-22T11:00:00Z&amp;end=2026-12-22T21:00:00Z"
+      },
+      {
+        "id": "treasury-2046-dec22",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Why today’s Treasury bond has two different rates",
+        "summary": "Tuesday’s auction of a Treasury bond due in November 2046 set a yield of 5.44%. The bond pays 5.375% a year on its face value. Buyers paid about $99.20 per $100 of face value, before accrued interest.",
+        "takeaway": "The discount helps explain the higher yield. For income planning, use the 5.375% rate to estimate interest payments. The yield also reflects what you get back at maturity.",
+        "source": "U.S. Treasury · auction results (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261222_3.pdf"
+      },
+      {
+        "id": "spacex-claim-4547",
+        "thread": "spacex-trump-accounts",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "After the SpaceX gift, check a separate box for the federal $1,000",
+        "summary": "The IRS says families can claim an automatically opened Trump Account in the app without Form 4547. Requesting the federal contribution requires a separate election on that form.",
+        "takeaway": "If your child is a U.S. citizen with a valid Social Security number and was born in 2025 through 2028, check whether you already requested the contribution. Seeing SpaceX shares alone won’t tell you.",
+        "source": "IRS · claiming an account and requesting the contribution",
+        "url": "https://www.irs.gov/trumpaccounts"
+      }
     ]
   },
   "2026-12-21": {
