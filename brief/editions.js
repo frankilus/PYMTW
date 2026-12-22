@@ -1,4 +1,46 @@
 const briefHistory = {
+  "2026-12-22": {
+    "Morning": [
+      {
+        "id": "spacex-first-shares",
+        "thread": "spacex-trump-accounts",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Two SpaceX shares landed in each of 9.2 million children’s accounts",
+        "summary": "SpaceX said Monday that it gave one share to each Trump Account claimed by December 17. Elon Musk matched the gift. The company plans more distributions as families claim accounts.",
+        "takeaway": "Missed the first round? Check the IRS instructions for claiming an account. Requesting the federal $1,000 for an eligible child is a separate step.",
+        "source": "SpaceX announcement",
+        "url": "https://s21.q4cdn.com/184289198/files/doc_news/2026/Dec/21/SpaceX-Shares-Now-in-the-Hands-of-9-2-Million-American-Children.pdf",
+        "extraUrl": "https://www.irs.gov/trumpaccounts",
+        "extraSource": "IRS instructions"
+      },
+      {
+        "id": "btc-dec22-open",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin climbed back above $45,000 overnight",
+        "summary": "Bitcoin traded at $45,225 on Coinbase just before 7 a.m. Eastern Tuesday, up 1.31% from $44,638 just before 4 p.m. Monday.",
+        "takeaway": "Monday morning’s price was $45,120. Compare the two mornings and the gain shrinks to about $105 per bitcoin. The starting hour matters.",
+        "source": "Coinbase · hourly prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-21T20:00:00Z&amp;end=2026-12-22T12:00:00Z"
+      },
+      {
+        "id": "apple-holiday-returns",
+        "thread": "apple-returns-2026",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Giving an Apple device? Save the delivery date",
+        "summary": "Apple’s U.S. online store allows returns through January 8, 2027 for eligible items received November 6 through December 25. Some carrier-financed iPhones and iPads follow the standard policy instead.",
+        "takeaway": "Before wrapping the box, save the delivery confirmation and check who financed the device. A phone bought from a carrier may have a different deadline.",
+        "source": "Apple · holiday returns",
+        "url": "https://www.apple.com/shop/help/returns_refund"
+      }
+    ]
+  },
   "2026-12-21": {
     "Morning": [
       {
