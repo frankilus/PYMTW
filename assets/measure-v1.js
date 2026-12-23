@@ -53,7 +53,7 @@
  }
  const links=new Map();
  const tag=()=>{
-  for(const [a,src] of links)if(a.isConnected)a.hash='via-'+src+stamp()+(a.classList.contains('sample')||src==='reset'?'-sample':'');
+  for(const [a,src] of links)if(a.isConnected)a.hash='via-'+src+stamp()+(a.classList.contains('sample')||a.classList.contains('binder')||src==='reset'?'-sample':'');
   if(via)for(const a of samples)a.hash='via-'+ref+stamp()+'-sample';
  };
  tag();
@@ -78,7 +78,7 @@
  }
  const targets={
   reset:[['#task a','reset']],
-  home:[['.plans .plan-link,.plans .sample','home']],
+  home:[['.plans .plan-link,.plans .sample,.family-line .binder','home']],
   'intro-tools':[['.plans .plan-link,.plans .sample','directory']],
   'emergency-fund-runway':[['.results .next a','runway']],
   'bitcoin-retirement-drawdown':[['.results .next a','drawdown'],['a[data-binder-placement="drawdown-results"]','drawdown-guide']]
@@ -92,7 +92,7 @@
  function scan(){
   for(const link of links.keys())if(!link.isConnected){observer.unobserve(link);links.delete(link)}
   for(const [sel,src] of targets)for(const a of document.querySelectorAll(sel)){
-   if(links.has(a)||a.origin!==site||!['/tools/family-binder/','/tools/bitcoin-household-plan/'].includes(a.pathname))continue;
+   if(links.has(a)||(a.origin!==site&&a.origin!==shop)||!['/tools/family-binder/','/tools/bitcoin-household-plan/'].includes(a.pathname))continue;
    links.set(a,src);observer.observe(a);
    a.addEventListener('click',()=>{tag();send(src,'seen');send(src,'click')});
   }

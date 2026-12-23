@@ -5,11 +5,12 @@ html:has(.profile){scroll-padding-top:79px}
 .profile main p:not(.rubric){color:var(--soft)}
 .about-founder{background:linear-gradient(90deg,#fbf4e7 15%,#faf3e6b8 54%,#fbf5e9a6),url('/assets/home/horizon.webp') center 67%/cover;border-bottom:1px solid #e6e2d5}
 .about-founder .wrap,.profile-split{display:grid;align-items:center;grid-template-columns:1.1fr .9fr;gap:clamp(55px,8vw,125px);padding-block:clamp(62px,5.7vw,93px)}
+@media(min-width:741px){.about-founder .wrap{padding-block:clamp(50px,4.6vw,76px)}}
 .profile-intro h1{font-size:clamp(48px,4.6vw,72px);margin-top:16px}
 .profile-intro p:not(.rubric){font-size:clamp(17px,1.4vw,20px);line-height:1.52;margin:19px 0 28px;max-width:515px}
 .profile-intro .main-action .arrow{transform:rotate(90deg)}
 .profile-intro .main-action:hover .arrow{transform:translateY(3px) rotate(90deg)}
-.portrait{width:min(100%,436px);justify-self:end}
+.portrait{width:min(100%,376px);justify-self:center}
 .portrait img{display:block;width:100%;height:auto;object-fit:cover;border-radius:23px;box-shadow:0 15px 38px #29362328;border:5px solid #fffcf4}
 .profile-split{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start;gap:clamp(48px,7.2vw,109px)}
 .profile-split h2{font-size:clamp(36px,3.35vw,51px);margin:15px 0 19px}
@@ -54,10 +55,10 @@ html:has(.profile){scroll-padding-top:79px}
 @media(max-width:740px){
  .about-founder{background:linear-gradient(180deg,#fbf5e9ee 30%,#fbf5e9ae),url('/assets/home/horizon-small.webp') 65% 80%/cover}
  .about-founder .wrap,.profile-split{display:block;padding-block:42px}
- .about-founder .wrap{position:relative}
- .portrait{position:absolute;right:0;top:34px;width:clamp(66px,18vw,98px)}
- .portrait img{aspect-ratio:1;border-radius:50%;border-width:3px;object-position:72% 50%}
- .profile-intro h1{font-size:clamp(29px,7.38vw,50px);margin-top:10px;max-width:77%}
+ .about-founder .wrap{position:relative;--portrait-size:clamp(72px,20.5vw,98px)}
+ .portrait{position:absolute;right:0;top:29px;width:var(--portrait-size)}
+ .portrait img{aspect-ratio:1;border-radius:50%;border-width:3px;object-position:50% 8%}
+ .profile-intro h1{font-size:clamp(29px,7.38vw,50px);margin-top:10px;max-width:calc(100% - var(--portrait-size) - 12px);min-height:calc(var(--portrait-size) - 43px)}
  .profile-split h2{font-size:clamp(32px,8.1vw,40px);margin-block:12px 14px}
  .profile-intro p:not(.rubric){font-size:16.5px;margin:20px 0}
  .session-list{margin-top:22px}
@@ -73,7 +74,7 @@ html:has(.profile){scroll-padding-top:79px}
 @media(max-width:640px){html:has(.profile){scroll-padding-top:65px}}
 @media(max-width:375px){
  .profile-intro h1{font-size:clamp(25px,7.7vw,29px)}
- .portrait{width:59px}
+ .about-founder .wrap{--portrait-size:64px}
  .profile .launch a.main-action{font-size:14px;padding-inline:13px;min-height:46px}
  .profile .launch a.text-link{font-size:13px}
  .profile .launch .main-action .arrow{margin-left:7px}
