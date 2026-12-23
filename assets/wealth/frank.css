@@ -1,0 +1,91 @@
+/* One place for the founder, sessions and inquiries. */
+.profile{--top-offset:79px}
+html:has(.profile){scroll-padding-top:79px}
+.profile p{text-wrap:pretty}
+.profile main p:not(.rubric){color:var(--soft)}
+.about-founder{background:linear-gradient(90deg,#fbf4e7 15%,#faf3e6b8 54%,#fbf5e9a6),url('/assets/home/horizon.webp') center 67%/cover;border-bottom:1px solid #e6e2d5}
+.about-founder .wrap,.profile-split{display:grid;align-items:center;grid-template-columns:1.1fr .9fr;gap:clamp(55px,8vw,125px);padding-block:clamp(62px,5.7vw,93px)}
+.profile-intro h1{font-size:clamp(48px,4.6vw,72px);margin-top:16px}
+.profile-intro p:not(.rubric){font-size:clamp(17px,1.4vw,20px);line-height:1.52;margin:19px 0 28px;max-width:515px}
+.profile-intro .main-action .arrow{transform:rotate(90deg)}
+.profile-intro .main-action:hover .arrow{transform:translateY(3px) rotate(90deg)}
+.portrait{width:min(100%,436px);justify-self:end}
+.portrait img{display:block;width:100%;height:auto;object-fit:cover;border-radius:23px;box-shadow:0 15px 38px #29362328;border:5px solid #fffcf4}
+.profile-split{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start;gap:clamp(48px,7.2vw,109px)}
+.profile-split h2{font-size:clamp(36px,3.35vw,51px);margin:15px 0 19px}
+.profile-split p+p{margin-top:16px}
+.profile-split .work-note{font-size:15px}
+.profile-split .go-link{margin-top:14px}
+.profile-split a:not(.go-link,.text-link),.profile-form a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#92a092}
+.profile-split a:hover{color:var(--warm)}
+.profile-work .session-list>a{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #d8dfd4;padding:19px 0;text-decoration:none}
+.session-list>a:last-of-type{border-bottom:1px solid #d8dfd4}
+.session-list>a span:last-child{display:flex;align-items:center;gap:18px;flex:none;font-size:17px;font-weight:640}
+.session-list>a:hover .arrow{transform:translateX(3px)}
+.session-list strong{font-size:18px;line-height:1.32;font-weight:650;letter-spacing:-.016em;display:block}
+.session-list small{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.session-list p{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:12px}
+.session-list p a.text-link{font-size:14px;color:var(--ink)}
+.session-list p a:last-child{font-weight:490}
+.profile-story{background:var(--leaf);border-block:1px solid #dce3d7}
+.standards{border-block:1px solid #cddacb;margin-top:23px}
+.standards summary{cursor:pointer;font-size:16px;font-weight:640;padding-block:15px}
+.standards p{font-size:15.5px}
+.standards :last-child{margin-bottom:16px}
+#contact .go-link+p{margin-top:15px}
+.profile-form fieldset{padding:0;margin:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:15px;min-width:0}
+.profile-form label{font-weight:630;font-size:15px;min-width:0}
+.profile-form .field:nth-child(3){grid-column:1/-1}
+.profile-form :is(input,textarea){background:white;min-width:0;width:100%;display:block;border:1px solid #acbcae;padding:10px;border-radius:10px;margin-top:6px;resize:vertical;min-height:44px}
+.profile-form button{justify-self:start;border-radius:30px;background:var(--ink);color:white;font-size:15px;font-weight:640;min-height:44px;padding:11px 21px;cursor:pointer}
+.profile-form p{font-size:13px;margin-top:15px}
+@media(max-width:1000px){
+ html:has(.profile){scroll-padding-top:69px}
+ .profile .launch{gap:20px}
+ .about-founder .wrap,.profile-split{gap:40px}
+ .profile-intro h1{font-size:clamp(39px,5.2vw,47px)}
+ .profile .launch a.main-action{font-size:15px;padding:12px 19px;min-height:50px}
+ .profile .launch .main-action .arrow{margin-left:12px}
+ .profile .launch a.text-link{font-size:14px}
+ .session-list>a span:last-child{gap:10px}
+ .session-list strong{font-size:17px}
+ .profile-form button{grid-column:1/-1}
+}
+@media(max-width:740px){
+ .about-founder{background:linear-gradient(180deg,#fbf5e9ee 30%,#fbf5e9ae),url('/assets/home/horizon-small.webp') 65% 80%/cover}
+ .about-founder .wrap,.profile-split{display:block;padding-block:42px}
+ .about-founder .wrap{position:relative}
+ .portrait{position:absolute;right:0;top:34px;width:clamp(66px,18vw,98px)}
+ .portrait img{aspect-ratio:1;border-radius:50%;border-width:3px;object-position:72% 50%}
+ .profile-intro h1{font-size:clamp(29px,7.38vw,50px);margin-top:10px;max-width:77%}
+ .profile-split h2{font-size:clamp(32px,8.1vw,40px);margin-block:12px 14px}
+ .profile-intro p:not(.rubric){font-size:16.5px;margin:20px 0}
+ .session-list{margin-top:22px}
+ .profile-work .session-list>a{gap:12px;padding:18px 0}
+ .session-list>a span:last-child{font-size:15px}
+ .session-list strong{font-size:16px}
+ .session-list small{font-size:14px}
+ .session-list p{gap:2px 17px}
+ .session-list p a.text-link{font-size:13px}
+ .profile-form{margin-top:24px}
+ .profile .launch{gap:16px}
+}
+@media(max-width:640px){html:has(.profile){scroll-padding-top:65px}}
+@media(max-width:375px){
+ .profile-intro h1{font-size:clamp(25px,7.7vw,29px)}
+ .portrait{width:59px}
+ .profile .launch a.main-action{font-size:14px;padding-inline:13px;min-height:46px}
+ .profile .launch a.text-link{font-size:13px}
+ .profile .launch .main-action .arrow{margin-left:7px}
+ .profile .launch{gap:11px}
+ .profile-form fieldset{grid-template-columns:1fr}
+}
+
+.profile-form .field{min-width:0}
+@media(max-width:640px){.profile-form{padding-right:8px}}
+.profile-form :is(input,textarea){font:400 16px/1.4 var(--sans);color:var(--ink)}
+.profile-form button:disabled{opacity:.68;cursor:wait}
+.profile-form button:hover:not(:disabled){background:#245c4b}
+.profile-form .form-status:empty{display:none}
+.profile-form .form-status{font-size:15px;font-weight:600}
+.profile #contact .form-status.error{color:#8a3119}

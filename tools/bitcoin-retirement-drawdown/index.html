@@ -170,7 +170,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <link rel="stylesheet" href="/assets/lessons/play.css"><script src="/assets/lessons/play.js" defer></script>
 <script defer src="/assets/measure-v1.js" data-film="bitcoin-retirement-drawdown"></script>
-<link rel="stylesheet" href="/assets/brand/navigation.css?v=c57985f31258"><script defer src="/assets/brand/navigation.js?v=account2"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=dashboardedu1"></script><style>
+<link rel="stylesheet" href="/assets/brand/navigation.css?v=09daba53a10d"><script defer src="/assets/brand/navigation.js?v=c3e08f55a8ab"></script><link rel="stylesheet" href="/assets/path-nav.css"><link rel="stylesheet" href="/assets/paths.css"><script defer src="/assets/ask.js?v=dashboardedu1"></script><style>
 .experiment label{display:block;font-weight:600}.experiment input{display:block;padding:12px;margin:6px 0 14px;border-radius:9px;font:inherit;color:inherit;border:1px solid #91a99d;width:min(100%,19em)}
 .experiment button,.copy-q{cursor:pointer}.copy-q{display:inline-block;background:#e5eee6;color:#123e34;border:0;font:600 14px DMNav,Arial;padding:10px 14px;margin:6px 12px 6px 0;border-radius:32px}
 .compare-grid{overflow-x:auto}.compare-grid table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}.compare-grid th,.compare-grid td{text-align:right;padding:10px 6px;border-bottom:1px solid #d6dfd8}.compare-grid th:first-child{text-align:left}
@@ -179,20 +179,29 @@
 @media print{.copy-q,.experiment{display:none!important}}
 </style></head>
 <body data-route="Evaluate">
-<div class="pytop" role="banner"><div class="pyrow"><a class="pymtw-brand" href="/" aria-label="PYMTW home — Put Your Money to Work"><img class="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true">Put Your Money to Work</a>
-<a class="my-mobile" href="https://app.pymtw.com/dashboard/">Dashboard</a>
-<button class="pymenu" type="button" aria-controls="py-links" aria-expanded="false">Menu</button>
-<div role="navigation" class="pylinks" id="py-links" aria-label="Main navigation">
-<a aria-current="page" href="/tools/">Money Tools</a>
-<a href="/bitcoin/">Bitcoin</a>
-<a href="https://app.pymtw.com/tools/family-binder/">Family Binder</a>
-<a href="/brief/">Daily Brief</a>
-<a href="/business/">For Business</a>
-<a href="/#newsletters">Newsletter</a>
-<a class="pyextra" href="/about.html">About Frank</a>
-<a class="pyextra" href="/programs.html">Work with Frank</a>
-<a class="pycontact plan-return" href="https://app.pymtw.com/dashboard/">My Dashboard</a>
-</div></div></div>
+<div class="pytop" role="banner">
+  <div class="brand-line">
+    <a class="brand-name" href="/" aria-label="Put Your Money to Work home"><img src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt=""><span>Put Your <span>Money to Work</span></span></a>
+    <a class="brand-dashboard my-mobile" href="https://app.pymtw.com/dashboard/">Dashboard</a>
+    <button class="show-menu pymenu" aria-label="Menu" aria-controls="py-links" type="button" aria-expanded="false"><span>Menu</span><i></i></button>
+    <div role="navigation" class="pylinks" id="py-links" aria-label="Main navigation">
+      <a aria-current="page" href="/tools/">Money Tools</a>
+      <a href="/build-wealth/">Build Wealth</a>
+      <a href="/bitcoin/">Bitcoin</a>
+      <div class="more-wrap">
+        <button type="button" class="show-more" aria-expanded="false" aria-controls="more-links">More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+        <div id="more-links">
+          <a href="https://app.pymtw.com/tools/family-binder/">Family Binder</a>
+          <a href="/brief/">Daily Brief</a>
+          <a href="/#newsletters">Newsletter</a>
+          <a href="/business/">For Business</a>
+          <a href="/about.html">About Frank</a>
+        </div>
+      </div>
+      <a href="https://app.pymtw.com/dashboard/" class="brand-dashboard plan-return">My Dashboard</a>
+    </div>
+  </div>
+</div>
 <nav class="trail" aria-label="Bitcoin learning path"><a href="/bitcoin/">Bitcoin</a><span aria-hidden="true">/</span><a href="/bitcoin/#evaluate">Evaluate</a></nav><header class="tool-hero"><div class="narrow"><div class="tool-scene scene-bridge">
   <picture><source media="(max-width: 850px)" srcset="/assets/bitcoin-home/bridge-small.webp"><img src="/assets/bitcoin-home/bridge.webp" alt="" fetchpriority="high"></picture>
   <div class="scene-copy"><div class="eyebrow">Bitcoin</div><h1>One spending goal. <em>Five possible paths.</em></h1><p class="sub">See how a price drop, slow growth or a different withdrawal order can change when savings run short.</p><a class="lesson-open" href="/assets/lessons/bitcoin-retirement-drawdown.mp4" data-lesson="bitcoin-retirement-drawdown" data-transcript="How would different withdrawals affect your retirement plan? Enter the bitcoin amount, a price to model, and your cost basis. Keep traditional and Roth balances separate. We&#x27;ll use the sample balances here. Enter yearly spending, other income and the age when that income starts. After setting your ages and filing status, review the growth and inflation assumptions. Choose which account to draw from first. This is a scenario you can change. Review the results, then try a lower growth estimate. This projection is only a model." aria-haspopup="dialog">Watch walkthrough <small>0:36</small></a></div>
@@ -205,7 +214,7 @@
 <nav class="related" aria-label="Related tools and guides"><h2>Related</h2><ul><li><a href="../bitcoin-household-plan/"><b>Bitcoin household plan</b><span>Write down how much you hold, how you sell and what your family should do, in one printable binder.</span></a></li><li><a href="../bitcoin-tax-lot-cleanup/"><b>Bitcoin tax-lot cleanup</b><span>Merge exchange exports into clean cost basis before you sell.</span></a></li><li><a href="../roth-vs-traditional/"><b>Roth vs. traditional</b><span>Compare modeled after-tax balances at equal take-home cost.</span></a></li><li><a href="../guides/old-401k/"><b>Your old 401(k) after leaving a job</b><span>Leave it, roll it to an IRA or cash out: rules and costs.</span></a></li><li><a href="../bitcoin-dca-backtester/"><b>Bitcoin DCA backtester</b><span>What buying a little every month would have done, vs. the S&amp;P 500.</span></a></li><li><a href="https://loans.pymtw.com" target="_blank" rel="noopener"><b>BTC Loan Rates (external site)</b><span>Compare what a Bitcoin-backed loan really costs across US lenders.</span></a></li></ul></nav>
 </div></section>
 <!-- /seo:body -->
-<nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/tools/checkup/">Money checkup →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/bitcoin/">Bitcoin</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/programs.html">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">For education only. For individual investment, tax or legal advice, consult a qualified professional. Bitcoin can lose value. Never share passwords or seed phrases. <p>Educational tools only, not financial, tax, or legal advice. Results are estimates based on the information you provide. No cookies. No signup. Your numbers never leave your device. We count visits, video plays and clicks to improve the tools. <a href="/legal.html#measurement">How we measure use</a> © 2026 Put Your Money to Work.</p></div></footer>
+<nav class="pathstep" aria-label="Continue learning"><a href="/bitcoin/#evaluate">← Evaluate overview</a><a href="/tools/checkup/">Money checkup →</a></nav><footer class="py-footer"><div class="py-footer-inner"><div><a class="py-signature" href="/"><img width="32" height="32" alt="" src="/assets/brand/pymtw-icon.svg">Put Your Money to Work</a><p>Personal finance and Bitcoin education.</p></div><div class="py-footer-nav" role="navigation" aria-label="Footer"><a href="/tools/">Money Tools</a><a href="/build-wealth/">Build Wealth</a><a href="/bitcoin/">Bitcoin</a><a href="/brief/">Daily Brief</a><a href="https://app.pymtw.com/my/">My Account</a><a href="/about.html#work">Work with Frank</a><a href="/#newsletters">Newsletter</a><a href="/about.html">About Frank</a><a href="/business/">For Business</a><a href="/legal.html">Legal &amp; privacy</a></div></div><div class="py-fine">For education only. For individual investment, tax or legal advice, consult a qualified professional. Bitcoin can lose value. Never share passwords or seed phrases. <p>Educational tools only, not financial, tax, or legal advice. Results are estimates based on the information you provide. No cookies. No signup. Your numbers never leave your device. We count visits, video plays and clicks to improve the tools. <a href="/legal.html#measurement">How we measure use</a> © 2026 Put Your Money to Work.</p></div></footer>
 <script src="../tools.js?v=dashboardedu1"></script>
 <script src="core.js"></script>
 <script src="app.js?v=dashboardedu1"></script>

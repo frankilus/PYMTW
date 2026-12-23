@@ -12,6 +12,7 @@ ACCOUNT = 'https://app.pymtw.com/my/'
 DASHBOARD = 'https://app.pymtw.com/dashboard/'
 # These files do not render a main site page.
 SPECIAL = {
+    'assets/wealth/illustration.html': '/assets/wealth/transfer.js',
     'googlea70c61482c1a9eed.html': 'google-site-verification:',
     'business/calculators/widget.html': 'id="org"',
     'try/reply.html': 'id="reply"',
@@ -29,6 +30,7 @@ class Header(HTMLParser):
         super().__init__()
         self.open_nav = False
         self.nav_end = None
+        self.nav_depth = 0
         self.count = 0
         self.link = None
         self.links = []
@@ -53,6 +55,8 @@ class Header(HTMLParser):
             return
         if 'pylinks' in classes:
             self.nav_end = tag
+        if tag == self.nav_end:
+            self.nav_depth += 1
         if tag == 'button' and a.get('aria-controls') == 'py-links':
             self.mobile_menu += 1
         if tag == 'a':
@@ -68,6 +72,9 @@ class Header(HTMLParser):
             self.links.append(self.link)
             self.link = None
         if tag == self.nav_end:
+            self.nav_depth -= 1
+            if self.nav_depth:
+                return
             self.open_nav = False
             self.nav_end = None
         if tag == 'footer':
@@ -100,6 +107,17 @@ def check():
         ], name
         assert [label for _, label, c, _ in h.links if 'my-mobile' in c] == ['Dashboard'], name
         assert [label for _, label, c, _ in h.links if 'plan-return' in c] == ['My Dashboard'], name
+        assert [label for _, label, _, _ in h.links[2:-1]] == [
+            'Money Tools', 'Build Wealth', 'Bitcoin', 'Family Binder',
+            'Daily Brief', 'Newsletter', 'For Business', 'About Frank'
+        ], name
+        assert [urljoin(SITE, url) for url, _, _, _ in h.links[2:-1]] == [
+            SITE+'tools/', SITE+'build-wealth/', SITE+'bitcoin/',
+            'https://app.pymtw.com/tools/family-binder/', SITE+'brief/',
+            SITE+'#newsletters', SITE+'business/', SITE+'about.html'
+        ], name
+        js = (ROOT/'assets/brand/navigation.js').read_bytes()
+        assert text.count('/assets/brand/navigation.js?v='+sha256(js).hexdigest()[:12]) == 1, name
         assert all(url != ACCOUNT for url, *_ in h.links), name
         if '<footer class="py-footer"' in text:
             assert h.account_access, f'{name} must retain My Account in the footer'

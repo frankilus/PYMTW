@@ -4,14 +4,11 @@
 
   const section = document.querySelector('.first-look');
   if (!section?.querySelector('[data-outcome]')) return;
-  const feedback = document.querySelector('pymtw-feedback')?.shadowRoot?.getElementById('tab');
   if ('IntersectionObserver' in window) {
     const narrow = matchMedia('(max-width: 740px)');
     const visible = new Set();
     const sync = () => {
-      for (const control of [launcher, feedback]) {
-        if (control) control.style.display = narrow.matches && visible.size && !control.matches(':focus') ? 'none' : '';
-      }
+      if (launcher) launcher.style.display = narrow.matches && visible.size && !launcher.matches(':focus') ? 'none' : '';
     };
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -24,7 +21,6 @@
     observer.observe(section);
     narrow.addEventListener('change', sync);
     launcher?.addEventListener('blur', sync);
-    feedback?.addEventListener('blur', sync);
   }
 
   // Fictional alternatives share today's balance. They never accumulate or write to a plan.

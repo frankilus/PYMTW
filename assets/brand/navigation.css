@@ -1,121 +1,121 @@
-@font-face{font-family:DMNav;src:url('/assets/fonts/dm-sans-latin.woff2') format('woff2');font-display:swap}
-.pytop{position:relative;z-index:50;background:#faf9f6;color:#1b1f1d;border-bottom:1px solid #dedfd7;font-family:DMNav,Arial,sans-serif}
-.pytop .pyrow{max-width:1208px;padding:0 24px;margin:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}
-.pytop .pylinks,.pytop .pymenu{display:flex;align-items:center;gap:clamp(14px,2vw,30px);position:static;background:none;border:0;padding:0;margin:0;width:auto}
-.pytop .pylinks a,.pytop .pymenu{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;letter-spacing:0;text-decoration:none;color:#1b2921;font:600 15px/1.3 DMNav,Arial,sans-serif;white-space:nowrap}
-.pytop .pylinks a:is(:hover,[aria-current]),.pytop .pymenu:hover{color:#1f4d3a;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.pytop .pylinks .pycontact{padding:0 18px;border:1px solid #1f4d3a;border-radius:28px;color:#1f4d3a}
-.pytop .pylinks .pycontact:hover{color:white;background:#1f4d3a;text-decoration:none}
-.pytop .pymenu,.pytop .pyextra{display:none}
-.pytop :focus-visible{outline:3px solid #a9480d;outline-offset:3px}
+@font-face{font-family:DMNav;src:url('/assets/fonts/dm-sans-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* Isolate the site navigation from local guide, calculator and dashboard styles. */
+html body .pytop,html body .pytop :where(div,nav,a,button,span,i,img,svg){
+  all:revert;box-sizing:border-box;white-space:nowrap;letter-spacing:inherit;
+  color:inherit;font:inherit;text-align:left;text-decoration:none;vertical-align:baseline;
+}
+html body .pytop{
+  --ink:#123d33;--warm:#975022;--leaf:#eef3ea;--edge:#d6dfd4;
+  --sans:DMNav,Arial,sans-serif;--gutter:clamp(21px,6vw,100px);
+  display:block;max-width:none;margin:0;padding:0;text-transform:none;overflow:visible
+}
+html body .pytop :is(a,button)::before,html body .pytop :is(a,button)::after{content:none}
+html body .pytop a,html body .pytop button{cursor:pointer;justify-content:flex-start;flex:none;touch-action:manipulation}
+html body .pytop .brand-name img{margin:0;max-width:none;flex:none}
+html body .pytop .show-more svg{height:15px}
+html body .pytop .show-menu i{flex:none}
+html body .pytop button{color:inherit;font:inherit;cursor:pointer;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
+html body .pytop :is(a,button){color:inherit;text-decoration:none;touch-action:manipulation}
+html body .pytop img{display:block}
+html body .pytop :focus-visible{outline:3px solid #ba652c;outline-offset:4px}
+html body .pytop{position:relative;z-index:80;width:100%;background:#fcfbf7;color:var(--ink);border-bottom:1px solid #dadfd6;font:600 15px/1.3 var(--sans)}
+html body.welcome .pytop{position:sticky;top:0}
+html body .pytop .brand-line{height:78px;width:min(1208px,100% - var(--gutter)*1.6);margin:auto;position:relative;display:flex;align-items:center;gap:clamp(25px,3vw,50px)}
+html body .pytop a,html body .pytop button{display:flex;align-items:center;min-height:44px;min-width:0;color:var(--ink);font:inherit;letter-spacing:-.01em}
+html body .pytop .brand-name{display:inline-flex;align-items:center;gap:10px;font:740 20px/1.05 var(--sans);letter-spacing:-.043em;margin-right:auto;flex-shrink:0}
+html body .pytop .brand-name img{width:35px;height:35px;border-radius:10px}
+html body .pytop :is(a,button):hover{color:var(--warm)}
+html body .pytop #py-links{display:flex;align-items:center;gap:clamp(25px,2.35vw,40px)}
+html body .pytop .more-wrap{position:relative}
+html body .pytop .show-more svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;margin-left:6px;transition:transform .18s}
+html body .pytop .show-more[aria-expanded=true] svg{transform:rotate(.5turn)}
+html body .pytop #more-links{position:absolute;top:calc(100% + 3px);right:-18px;min-width:207px;padding:9px;max-height:calc(100dvh - 80px);overflow:auto;background:#fffefa;border:1px solid #d9ded4;border-radius:17px;box-shadow:0 14px 34px #1c3c2921;display:none}
+html body .pytop #more-links :is(a,button){display:block;text-align:left;padding:13px 15px;line-height:1.3;border-radius:8px;width:100%}
+html body .pytop #more-links :is(a,button):is(:hover,:focus-visible){background:var(--leaf)}
+html body .pytop .show-more[aria-expanded=true]+#more-links{display:block}
+html body .pytop a.brand-dashboard{display:block;color:var(--ink);padding:11px 20px;text-align:center;border:1px solid #8a9e92;background:transparent;border-radius:40px;font-weight:660}
+html body .pytop .brand-dashboard:hover{color:#fff;background:var(--ink);border-color:var(--ink)}
+html body .pytop .show-menu{display:none}
+@media(max-width:1000px){
+  html body .pytop .brand-line{height:68px;width:calc(100% - 48px);gap:22px}
+  html body .pytop .brand-name{font-size:18px}
+  html body .pytop #py-links{gap:19px}
+  html body .pytop{font-size:14px}
+}
+@media(max-width:895px){
+  html body .pytop .show-menu{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+html body .pytop .show-menu i{width:17px;height:7px;border-block:1.7px solid currentColor}
+html body .pytop .show-menu[aria-expanded=true] i{height:16px;border:0;position:relative}
+html body .pytop .show-menu[aria-expanded=true] i:before,html body .pytop .show-menu[aria-expanded=true] i:after{content:"";position:absolute;top:7px;right:0;width:18px;height:1.7px;transform:rotate(45deg);background:currentColor}
+html body .pytop .show-menu[aria-expanded=true] i:after{transform:rotate(-45deg)}
+  html body .pytop #py-links{display:none;position:absolute;padding:12px 24px 16px;left:-24px;right:-24px;top:100%;background:#fcfbf7;max-height:calc(100dvh - 73px);overflow:auto;border-top:1px solid var(--edge);box-shadow:0 14px 18px #2435251c;font-size:16px}
+  html body .pytop .brand-line.open #py-links{display:block}
+  html body .pytop .show-more{display:none}
+  html body .pytop #more-links{display:block;position:static;max-height:none;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+  html body .pytop #py-links>a,html body .pytop #more-links :is(a,button){display:block;border-bottom:1px solid #dbe2d7;border-radius:0;padding:12px 3px}
+  html body .pytop #more-links :last-child{border:0}
+  html body .pytop #py-links a:focus-visible,html body .pytop #more-links button:focus-visible{outline-offset:-2px}
+}
+@media(max-width:640px){
+  html body .pytop .brand-line{width:calc(100% - 32px);height:64px;gap:14px}
+  html body .pytop #py-links{left:-16px;right:-16px}
+  html body .pytop .brand-name{gap:7px;font-size:16px;line-height:1.03}
+  html body .pytop .brand-name span span{display:block}
+  html body .pytop .brand-name img{width:30px;height:30px;border-radius:8px}
+  html body .pytop .brand-dashboard span{display:none}
+  html body .pytop a.brand-dashboard{font-size:13px;padding:12px}
+  html body .pytop .show-menu{font-size:13px;min-width:44px}
+}
+@media(max-width:374px){
+  html body .pytop .show-menu span{display:none}
+  html body .pytop .show-menu i{width:21px}
+  html body .pytop .brand-line{gap:4px;width:calc(100% - 24px)}
+  html body .pytop .brand-name{font-size:15px;gap:6px}
+  html body .pytop #py-links{left:-12px;right:-12px}
+  html body .pytop a.brand-dashboard{padding-inline:9px}
+}
+html body .pytop #py-links>a:not(.plan-return)[aria-current=page]{color:var(--warm);position:relative}
+html body .pytop #py-links>a:not(.plan-return)[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:20px;background:#b96734}
+@media(max-width:895px){
+ html body .pytop #py-links>a:not(.plan-return)[aria-current=page]::after{inset:13px auto 13px -8px;width:3px;height:auto}
+ html body .pytop #py-links>a{font-weight:710}
+ html body .pytop #py-links>.more-wrap{padding-top:5px}
+ html body .pytop #py-links>.more-wrap #more-links :is(a,button){font-size:15px;font-weight:530}
+ html body .pytop #py-links>.more-wrap #more-links a:first-child{border-top:0}
+}
+html body .pytop .current-area{color:var(--warm)}
+html body .pytop #more-links a[aria-current=page]{color:var(--warm);font-weight:680;background:var(--leaf)}
+@media(max-width:895px){
+ html body .pytop #py-links>.more-wrap{padding-top:8px;margin-top:1px;border-top:2px solid #e5e8df}
+ html body .pytop #py-links>a:nth-child(3){border-bottom:0}
+ html body .pytop #more-links a[aria-current=page]{background:none}
+}
+body:has(.brand-line.open) pymtw-feedback{visibility:hidden!important;pointer-events:none}
+body:has(.brand-line.open) pymtw-feedback:not(:defined){display:none}
+html body .pytop:has(.brand-line [aria-expanded=true]){overflow:visible;max-height:none;z-index:1150}
+html body .pytop a.my-mobile{display:none}
+html body .pytop #py-links a.plan-return{margin-left:clamp(0px,.65vw,12px)}
+html body .pytop #py-links a.plan-return[aria-current=page]{background:#e9f0e5;color:#123d33}
+html body .pytop #py-links a.plan-return:hover{background:#123d33;color:#fff}
+@media(max-width:1000px){html body .pytop #py-links a.plan-return{margin-left:0}}
+@media(max-width:895px){
+  html body .pytop a.my-mobile{display:block}
+  html body .pytop #py-links a.plan-return{display:none}
+}
+@media(prefers-reduced-motion:reduce){html body .pytop .show-more svg{transition:none}}
+@media print{html body .pytop{display:none!important}}
+@media(scripting:none){
+  html body .pytop .show-menu,html body .pytop .show-more{display:none}
+  html body .pytop .brand-line{height:auto;flex-wrap:wrap;gap:4px}
+  html body .pytop #py-links,html body .pytop .more-wrap #more-links{display:flex;flex-wrap:wrap;gap:4px 16px;position:static;padding:0;border:0;box-shadow:none}
+  html body .pytop .more-wrap #more-links a{width:auto;padding-inline:0}
+}
+
 .pysub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;background:#f2f3ed;padding:0 15px}
 .pysub a{display:flex;align-items:center;min-height:44px;color:#1f4d3a;text-decoration:underline;text-underline-offset:3px;font:600 14px DMNav,Arial,sans-serif}
-@media(max-width:1000px){
- .pytop .pyrow{min-height:68px;flex-wrap:wrap;gap:0;padding:0 18px}
- .pytop .pylinks{width:100%;display:grid;gap:0;padding:6px 0 16px}
- .pytop .pylinks a{padding:2px;min-height:47px;border-top:1px solid #e4e1d9}
- .pytop .pylinks a:after{content:'→';margin-left:auto;color:#1f4d3a}
- .pytop .pylinks .pycontact{padding:0 2px;border:0;border-top:1px solid #dedfd7;border-radius:0}
- .pytop .pylinks .pyextra{display:flex}
- .pytop .pymenu.ready{display:inline-flex;justify-content:center;gap:8px;cursor:pointer;box-shadow:none;text-transform:none}
- .pytop .pymenu.ready:after{content:"";width:14px;height:6px;border:2px solid currentColor;border-inline:none}
- .pytop .pymenu.ready[aria-expanded=false]+.pylinks{display:none}
- .pytop .pymenu.ready[aria-expanded=true]:after{content:'×';border:0;font-size:23px;height:auto}
-}
-@media print{.pytop,.pysub{display:none!important}}
-body.pymtw-page .pytop~main.pymtw-main{padding-top:0}
-@media(min-width:1001px){.pytop .pylinks .pyextra{display:none}}
-@media(min-width:1001px) and (max-width:1130px){.pytop .pylinks{gap:14px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:12px}}
-
-@media(min-width:1001px) and (max-width:1180px){.pytop .pylinks{gap:12px}.pytop .pylinks a{font-size:14px}.pytop .pylinks .pycontact{padding-inline:11px}}
-
-/* Reserve the account entry in the first paint on every public page. */
-html:has(.pytop){scrollbar-gutter:auto}
-body .pytop .pyrow .pylinks a{font-weight:600}
-body .pytop .pyrow .pylinks .my-pymtw,
-body .pytop .pyrow .my-mobile{font-weight:660;white-space:nowrap;align-items:center;gap:5px}
-body .pytop .pyrow .my-mobile{display:none;font:660 14px/1.3 DMNav,Arial,sans-serif;color:#123e34;text-decoration:none;letter-spacing:0;min-height:44px;margin:0 18px 0 auto}
-body .pytop .pyrow :is(.my-pymtw,.my-mobile) svg{margin:0;flex:none}
-body .pytop .pyrow a.pymtw-brand{color:#123e34;font:730 21px/1.06 DMNav,Arial,sans-serif;letter-spacing:-.045em;gap:9px}
-@media(min-width:1001px) and (max-width:1240px){
- body .pytop .pyrow a.pymtw-brand{font-size:17px}
-}
-@media(min-width:1001px) and (max-width:1080px){
- body .pytop .pyrow .pylinks a{font-size:13.5px}
-}
-@media(max-width:1000px){
- body .pytop .pyrow .my-mobile{display:inline-flex}
- body .pytop .pyrow .pylinks .my-pymtw{display:none}
-}
-@media(max-width:740px){
- body .pytop .pyrow{padding:0 4%;min-height:65px}
- body .pytop .pyrow .my-mobile{font-size:13px;margin-right:14px}
- body .pytop .pyrow a.pymtw-brand{font-size:16px;max-width:47%;line-height:1.04;white-space:normal;gap:6px}
-}
-@media(max-width:365px){
- body .pytop .pyrow .my-mobile{font-size:12px;margin-right:8px;gap:3px}
- body .pytop .pyrow .my-mobile svg{width:15px}
- body .pytop .pyrow a.pymtw-brand{font-size:14px}
-}
-@media(max-width:740px){
- body .pytop .pyrow .pymenu.ready{font-size:13px;gap:5px}
- body .pytop .pyrow .pymenu.ready:after{box-sizing:border-box}
- body .pytop .pyrow a.pymtw-brand{max-width:min(47%,calc(100% - 165px))}
-}
-@media(max-width:365px){
- body .pytop .pyrow a.pymtw-brand{max-width:calc(100% - 155px)}
-}
-@media(min-width:1001px) and (max-width:1240px){
- body .pytop .pyrow .pylinks .pycontact{padding-inline:10px}
-}
-@media(min-width:1001px) and (max-width:1080px){
- body .pytop .pyrow .pylinks .pycontact{padding-inline:7px}
-}
-@media(min-width:1001px) and (max-width:1240px){
- body .pytop .pyrow{padding-inline:16px;gap:10px}
-}
-@media(max-width:365px){
- body .pytop .pyrow a.my-mobile svg{width:15px;margin:0}
-}
-/* Isolate the shared header from calculator, guide and dashboard styles. */
-html body .pytop{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;text-align:left;line-height:normal;background:#fcfbf7;border:0;border-bottom:1px solid #dedfd7}
-body .pytop .pyrow .pylinks{height:auto;border-radius:0;box-shadow:none;max-width:none;min-height:0;flex-wrap:nowrap}
-body .pytop .pyrow a,body .pytop .pyrow button{box-shadow:none;text-transform:none;transform:none;opacity:1;transition:none;white-space:nowrap}
-body .pytop .pyrow .pylinks a{flex:none;border-radius:0}
-body .pytop .pyrow a.pymtw-brand{white-space:normal;min-width:0;justify-content:flex-start;text-align:left}
-body .pytop .pyrow .pymtw-brand img{flex:none;display:block;width:35px;max-width:none;border-radius:10px;height:auto;margin:0}
-body .pytop .pyrow button.pymenu{border:0;margin:0;padding:0;min-width:0;height:44px}
-body .pytop .pyrow .my-mobile svg,body .pytop .pyrow .my-pymtw svg{height:18px;flex:none}
-@media(min-width:1001px){
- body .pytop .pyrow .pylinks a.pycontact{background:#17372e;color:white;border:1px solid #17372e;border-radius:28px}
- body .pytop .pyrow .pylinks a.pycontact:hover{background:#245b47}
-}
-@media(max-width:740px){
- body .pytop .pyrow .pymtw-brand img{width:28px;border-radius:8px}
-}
-@media(max-width:365px){
- body .pytop .pyrow a.pymtw-brand{max-width:calc(100% - 161px)}
-}
-.pytop .pyrow .pylinks a:before,.pytop .pyrow .pymenu:before{display:none}
-html body .pytop:has(.pymenu[aria-expanded=true]){max-height:95dvh;overflow-y:auto}
-body .pytop .pyrow a:focus-visible,body .pytop .pyrow button:focus-visible{outline:3px solid #a9480d;outline-offset:3px}
-@media print{body .pytop{display:none!important}}
 html:root{scrollbar-gutter:auto}
-@media(min-width:1241px){
- body .pytop .pyrow .pylinks{gap:18px}
-}
-@media(min-width:1001px) and (max-width:1240px){
- body .pytop .pyrow .pylinks{gap:clamp(10px,1.25vw,16px)}
-}
-@media(min-width:1001px) and (max-width:1080px){
- body .pytop .pyrow .pylinks{gap:8px}
-}
-body .pytop .pyrow a.pymtw-brand{text-wrap:balance}
-body .pytop .pyrow .my-pymtw svg,body .pytop .pyrow .my-mobile svg{width:18px;stroke-width:1.8}
-@media(max-width:365px){
- body .pytop .pyrow a.my-mobile svg{width:15px}
-}
-
+body main.py-loading:empty{min-height:75vh}
+.py-footer .py-resources{margin-top:8px}.py-footer .py-resources summary{cursor:pointer;padding:5px 0;font-weight:600}.py-footer .py-resources a{margin-right:1em}
 body footer.py-footer {box-sizing:border-box; position:static; display:block; width:100%; max-width:none; margin:0; padding:36px max(5%,calc((100% - 1120px)/2)) 22px; background:#f6f4ec; border:0; border-top:1px solid #d5dbcf; color:#244838; text-align:left; font:400 15px/1.5 DMNav,Arial,sans-serif}
 .py-footer .py-footer-inner {display:flex; justify-content:space-between; align-items:start; gap:30px}
 .py-footer .py-footer-nav {display:grid;grid-template-columns:repeat(2,minmax(112px,1fr));gap:0 30px}
@@ -128,47 +128,7 @@ body .py-footer p {font:inherit;color:inherit;margin:6px 0}
 @media print{body footer.py-footer{display:none}}
 body #btc-price-bar {position:static;inset:auto;z-index:auto}
 body.bitcoin-with-price .trust-bar {margin-top:0}
-@media(scripting:enabled) and (max-width:1000px){body .pytop .pymenu[aria-expanded=false]+.pylinks{display:none}}
-
-body main.py-loading:empty{min-height:75vh}
-@media(scripting:enabled) and (max-width:1000px){body .pytop .pyrow .pymenu:not(.ready){display:inline-flex;align-items:center;font-size:13px;gap:5px}body .pytop .pyrow .pymenu:not(.ready)::after{content:"";width:14px;height:6px;border-block:2px solid currentColor;box-sizing:border-box}}
-
-.py-footer .py-resources{margin-top:8px}.py-footer .py-resources summary{cursor:pointer;padding:5px 0;font-weight:600}.py-footer .py-resources a{margin-right:1em}
-
-/* Give the wordmark a wider break than the spaces between destinations. */
-@media(min-width:1241px){
- body .pytop .pyrow{max-width:1256px;column-gap:48px}
-}
-@media(min-width:1241px) and (max-width:1279px){
- body .pytop .pyrow a.pymtw-brand{font-size:20px}
-}
-
-/* Account settings belong with the dashboard tools. On mobile they live in Menu. */
 body .top .tabs a.dashboard-account{margin-inline-start:auto;font-size:14px;font-weight:650;white-space:nowrap}
 @media (max-width:1000px){
   body .top .tabs a.dashboard-account{display:none}
-}
-/* One dashboard shortcut at each width, including when the menu is open. */
-@media (min-width:1001px) and (max-width:1080px){
-  body .pytop .pyrow .pylinks a{font-size:13px}
-}
-@media (max-width:1000px){
-  body .pytop .pyrow .pylinks a.plan-return{display:none}
-  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{
-    display:inline-flex;justify-content:center;box-sizing:border-box;
-    padding:0 15px;border:0;border-radius:26px;background:#153f32;color:#fff;
-    text-decoration:none;line-height:1.3;min-height:44px;margin-block:10.5px
-  }
-  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]:hover{background:#235742}
-  body .pytop .pyrow .pymenu.ready[aria-expanded=true]{text-decoration:none}
-  body .pytop:not(:has(.pymenu.ready)){position:relative}
-}
-@media (min-width:741px) and (max-width:1000px){
-  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{margin-block:12px}
-}
-@media (max-width:460px){
-  body .pytop .pyrow a.my-mobile[href$="/dashboard/"]{padding:0 10px}
-}
-@media print{
-  html body .pytop{display:none!important}
 }

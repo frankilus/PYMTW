@@ -1,0 +1,286 @@
+/* Build Wealth. The header, wordmark and type scale come from the homepage. */
+.wealth{--night:#103b31;--line:#dcded2;--paper:#fffdf8}
+.wealth :is(h3,legend,fieldset){margin:0;padding:0;border:0;min-width:0}
+.wealth :is(p,legend){text-wrap:pretty}
+.wealth section[id],.wealth article[id]{scroll-margin-top:12px}
+.wealth-first .intro{padding-block:clamp(66px,6.05vw,108px) clamp(78px,6.75vw,128px)}
+.wealth-first .intro h1{font-size:clamp(48px,4.74vw,73px)}
+.wealth-first .deck{max-width:485px;text-wrap:pretty;margin-top:21px}
+.wealth-first .landscape img{object-position:73% 52%}
+.wealth-first .landscape:after{background:linear-gradient(90deg,#fbf4e7 4%,#fbf4e7c7 27%,#fbf4e76b 41%,transparent 57%)}
+.wealth-first .main-action .arrow{transform:rotate(90deg)}
+.wealth-first .main-action:hover .arrow{transform:translateY(2px) rotate(90deg)}
+#wealth-film{display:flex;gap:11px;align-items:center;position:absolute;right:0;bottom:30px;background:#fffaf0f5;border-radius:14px;padding:6px 16px 6px 6px;box-shadow:0 8px 22px #12382726;font-size:15px;font-weight:680;line-height:1.2;transition:transform .2s}
+#wealth-film:hover{transform:translateY(-3px);background:#fffaf0}
+#wealth-film .runtime{margin:0}
+#wealth-film .story-still img{aspect-ratio:16/9;object-fit:cover}
+#maya-video{color:var(--ink);background:var(--linen);border:0;border-radius:21px;max-height:94dvh;width:min(900px,95vw);max-width:none;padding:0;box-shadow:0 16px 60px #0a271e45}
+#maya-video::backdrop{background:#082e25cd;backdrop-filter:blur(5px)}
+html:has(#maya-video[open]){overflow:hidden}
+#maya-video video{display:block;background:#0c211a;width:100%;height:auto;max-height:calc(94dvh - 118px);object-fit:contain}
+.film-top,.film-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px 8px 20px}
+.film-top{font-size:16px}
+.film-top button{border-radius:50%;display:grid;place-items:center;background:var(--leaf);height:42px;width:42px;font-size:25px}
+.film-top button:hover{background:var(--edge)}
+.film-bottom{font-size:15px;display:grid;grid-template-columns:1fr auto;gap:0;padding:6px 20px 8px}
+.film-bottom a,.film-bottom summary{line-height:44px;min-height:44px;text-decoration:underline;text-underline-offset:.23em;cursor:pointer;font-weight:600;width:fit-content}
+.film-bottom details{display:contents}
+.film-bottom p{grid-column:1/-1;padding-block:5px 14px}
+.sr-wealth{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A compact question index alongside one full lesson. */
+.guide{background:var(--linen);border-top:1px solid #e3e2d4}
+.guide-layout{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.26fr);gap:clamp(46px,5.4vw,88px);padding-block:clamp(55px,5.3vw,90px);align-items:start}
+.directory h2,.example-controls h2,.bridge-copy h2{margin:15px 0 20px}
+.directory h2{font-size:clamp(38px,3.05vw,46px)}
+.chapters{margin-top:32px}
+.chapters a{display:grid;grid-template-columns:auto 1fr 20px;align-items:center;gap:17px;padding:19px 0;min-height:68px;border-top:1px solid var(--line);font-size:clamp(16px,1.24vw,18px);letter-spacing:-.018em;line-height:1.34;font-weight:570}
+.chapters a:last-child{border-bottom:1px solid var(--line)}
+.chapters .q-num{font-size:13px;font-weight:600;color:#8c512c;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.chapters .arrow{width:19px;justify-self:end;opacity:.68}
+.chapters a:is(:hover,:focus-visible){color:var(--warm)}
+.chapters a:hover .arrow{transform:translateX(4px);opacity:1}
+.chapters a[aria-current]{padding-inline:17px;margin-inline:-17px;border-radius:12px;background:var(--ink);border-color:transparent;color:#fffdf6;font-weight:640}
+.chapters a[aria-current]+a{border-color:transparent}
+.chapters a[aria-current] .q-num{color:var(--warm-light)}
+.chapters a[aria-current] .arrow{opacity:1}
+.reader{border-left:1px solid var(--line);padding-left:clamp(44px,5vw,82px);min-width:0}
+.reader:focus,.lesson:focus,.directory:focus{outline:none}
+.question-back{display:none}
+.lesson+.lesson{margin-top:48px}
+.has-js .lesson+.lesson{margin-top:0}
+.lesson-number{font-size:11.5px;letter-spacing:.105em;text-transform:uppercase;font-weight:720;color:#915324;display:flex;align-items:center;gap:13px;line-height:1.4}
+.lesson-number span:first-child{display:none}
+.lesson h3{font:400 clamp(33px,2.8vw,44px)/1.1 var(--display);letter-spacing:-.046em;text-wrap:balance;margin:16px 0}
+.lesson p{color:#395347}
+.lead-answer{font-size:18px;line-height:1.53;letter-spacing:-.008em}
+.try-case{padding:23px 26px 24px;background:#edf2e8;margin:23px 0 21px;border-radius:17px;font-size:16px;line-height:1.55}
+.decide{margin-top:14px!important}
+.decide legend{font-size:16px;font-weight:680;line-height:1.43}
+.answers{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin-top:13px}
+.answers button{font-weight:630;font-size:15px;min-height:44px;line-height:1.25;background:#fffef9;border:1px solid #a8b9ab;border-radius:13px;padding:10px 16px}
+.answers button:hover{background:#f9f3e6;border-color:#a96843}
+.answers button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.try-case p.response:not(:empty){margin-top:17px;border-top:1px solid #cddacb;padding-top:15px;color:var(--ink)}
+.lesson .apply{font-size:16px;line-height:1.55}
+.lesson .lesson-action{margin-top:5px;min-height:43px}
+.reference{font-size:13px;font-weight:510;color:#536a5c}
+.reference a{display:inline-block;line-height:1.5;padding:7px 0;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#afbcad}
+.reference a:hover{color:var(--warm)}
+.reference a span{display:inline-block;text-decoration:none}
+.turns{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:9px}
+.turns a,.question-back{gap:8px;align-items:center;min-height:44px;font-size:14px;font-weight:620}
+.turns a{display:inline-flex}
+.turns a:hover,.question-back:hover{color:var(--warm)}
+.turns a .arrow,.question-back .arrow{width:17px}
+.before .arrow,.question-back .arrow{transform:rotate(180deg)}
+/* The example shares the dashboard's month-end deposit model. */
+.explore{background:#ebf1e7;border-block:1px solid #dce5d8;padding-block:clamp(53px,5.3vw,90px)}
+.example-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(44px,7vw,105px);align-items:center}
+.example-controls h2{font-size:clamp(37px,3.34vw,51px)}
+#example-dollars{white-space:nowrap}
+.scenario{color:var(--soft);max-width:440px}
+.monthly-control{display:flex;align-items:center;justify-content:space-between;margin-top:23px;gap:12px}
+.example-controls label{display:block;font-size:15px;font-weight:675}
+.example-controls :is(input,select){font:550 17px/1.33 var(--sans);color:var(--ink);accent-color:#145542}
+.display-amount,.adjust select{background:#fffefb;display:flex;align-items:center;border:1px solid #a7b9a8;border-radius:11px;min-height:46px}
+.display-amount{gap:3px;padding-inline:13px 11px}
+.display-amount span{font-size:17px;color:var(--soft)}
+.display-amount input{display:block;background:transparent;border:0;border-radius:0;padding:0;text-align:right;width:65px}
+.display-amount:focus-within{outline:3px solid #af622d;outline-offset:2px}
+.display-amount input:focus{outline:0}
+#choose-amount{margin:1px 0 6px;padding:0;display:block;width:100%;height:41px;cursor:pointer}
+#amount-note:not(:empty){margin-bottom:12px;color:#863a1d;font-size:14px}
+.adjust{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adjust select{margin-top:6px;padding:8px 13px;display:block;cursor:pointer;width:100%}
+.try-rate{display:flex;justify-content:flex-start;gap:25px;margin-top:9px}
+.try-rate button{min-height:44px;text-align:left;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:.26em;text-decoration-color:#839e8d}
+.try-rate button:hover{color:var(--warm)}
+.growth-view{padding:clamp(24px,2.55vw,38px);background:var(--paper);border:1px solid #d3decf;border-radius:22px;box-shadow:0 12px 25px #34523208}
+.growth-kicker,.legend,.plot-years,.method{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.growth-kicker{font-size:16px;font-weight:640}
+.growth-kicker span:last-child{font-size:13px;color:#53695a;font-weight:500}
+.projected{font:450 clamp(40px,3.8vw,59px)/1.14 var(--display);letter-spacing:-.05em;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.legend{justify-content:start;gap:6px 23px;flex-wrap:wrap;color:var(--soft);font-size:14.5px}
+.legend>span{display:inline-flex;align-items:center;gap:5px}
+.legend strong{color:var(--ink);font-weight:680}
+.legend>span:before{content:"";display:inline-block;width:16px;height:0;border-top:3px solid #1a674f}
+.legend>span:first-child:before{border-top:2px dashed #a35726}
+.growth-plot{height:clamp(146px,12.65vw,186px);margin-top:9px;position:relative;touch-action:pan-y}
+#curves{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+#inspect{display:block;position:absolute;top:0;left:-8px;margin:0;width:calc(100% + 16px);height:100%;cursor:crosshair;opacity:0;touch-action:pan-y}
+.growth-plot:has(:focus-visible){outline:3px solid #ba652c;outline-offset:4px}
+.plot-years{color:var(--soft);font-size:13px}
+.plot-years span{flex:1}
+.plot-years span:nth-child(2){text-align:center}
+.plot-years span:last-child{text-align:right}
+#chart-tip{font-size:13px;font-weight:450;margin-top:12px;color:#576d60;text-align:center}
+.buying{border-top:1px solid #e1e2d8;font-size:16px;line-height:1.55;padding-top:16px;margin-top:17px}
+.buying strong{font-weight:700}
+.method{align-items:center;gap:42px;border-top:1px solid #ccd9c9;padding-top:21px;margin-top:31px}
+.method p{max-width:735px;color:#486154;font-size:14px}
+.method a{flex:none}
+.wealth-bitcoin{border-top:1px solid var(--line)}
+.wealth-bitcoin .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(44px,6vw,98px);align-items:center;padding-block:clamp(60px,5vw,84px)}
+.wealth-bitcoin picture{display:block;overflow:hidden;border-radius:19px;aspect-ratio:1.72}
+.wealth-bitcoin img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.bridge-copy h2{font-size:clamp(33px,3vw,47px)}
+.bridge-copy p:not(.rubric){color:var(--soft)}
+.bridge-copy .go-link{margin-top:12px}
+.wealth-end{background:var(--night);color:var(--linen)}
+.wealth-end h2{font-size:clamp(36px,3.28vw,51px);color:var(--linen)}
+.wealth-end h2 em{color:var(--warm-light)}
+.wealth-end .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-block:clamp(54px,5vw,82px)}
+.wealth-end p{color:#e1eade;margin-top:15px;max-width:510px}
+.wealth-end a.main-action{background:#faf5e9;color:var(--ink);flex:none}
+.wealth-end a.main-action:hover{background:var(--warm-light)}
+@media(min-width:1700px){.wealth-first .landscape img{object-position:70% 52%}}
+@media(max-width:1080px){
+ .wealth-first .intro h1{font-size:clamp(43px,5.2vw,55px)}
+ .wealth-first .deck{width:47vw;font-size:17px}
+ .wealth-first .landscape:after{background:linear-gradient(90deg,#fbf4e7 8%,#fbf4e7e6 32%,#fbf4e796 48%,transparent 67%)}
+ .guide-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+ .reader{padding-left:34px}
+ .chapters a{gap:12px}
+ .try-case{padding:20px}
+ .adjust{gap:12px}
+ .adjust select{font-size:16px;padding:8px 10px}
+ .example-body{grid-template-columns:1fr 1.06fr;gap:38px}
+ .wealth-bitcoin .wrap{grid-template-columns:1fr 1.1fr}
+ .wealth-bitcoin picture{aspect-ratio:1.36}
+}
+@media(max-width:895px){
+ .wealth-first .intro{padding-block:50px 90px}
+ #wealth-film{bottom:19px;font-size:14px}
+ #wealth-film .story-still img{width:73px}
+ .wealth-first .landscape img{object-position:75% 50%}
+ .wealth-first .launch{gap:18px}
+ .wealth-first .launch .main-action{padding-inline:18px;font-size:16px}
+ .wealth-first .main-action .arrow{margin-left:14px}
+ .wealth-first .deck{width:50vw}
+ .wealth-first .launch .text-link{font-size:14px}
+ .guide-layout{gap:26px;grid-template-columns:37% 1fr}
+ .directory h2{font-size:35px}
+ .reader{padding-left:25px}
+ .lesson h3{font-size:32px}
+ .lead-answer{font-size:17px}
+ .chapters a{font-size:15px;padding-block:16px;gap:10px;grid-template-columns:auto 1fr 16px}
+ .chapters a[aria-current]{padding-inline:11px;margin-inline:-11px}
+ .answers button{font-size:14.5px;padding:10px 12px}
+ .example-body{gap:25px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .example-controls h2{font-size:35px}
+ .growth-view{padding:23px}
+ .legend{gap:5px 15px;font-size:14px}
+ .method{gap:26px}
+ .wealth-bitcoin .wrap{grid-template-columns:.85fr 1.15fr;gap:34px}
+ .wealth-bitcoin picture{aspect-ratio:1}
+ .wealth-bitcoin img{object-position:88% 50%}
+ .wealth-end .wrap{gap:28px}
+}
+@media(max-width:740px){
+ .wealth-first .intro{padding:39px 0 clamp(212px,55vw,335px)}
+ .wealth-first .intro h1{font-size:clamp(32px,9.37vw,58px)}
+ .wealth-first .deck{width:100%;font-size:clamp(16px,3.6vw,18px);margin-block:16px 20px}
+ .wealth-first .landscape{height:clamp(225px,63vw,369px)}
+ .wealth-first .landscape img{object-position:86% 46%}
+ .wealth-first .landscape:after{background:linear-gradient(180deg,#fbf5e9 1%,#fbf5e9c9 16%,transparent 52%)}
+ .wealth-first #wealth-film{right:auto;left:0;bottom:17px;font-size:13px;gap:9px;padding:5px 12px 5px 5px;border-radius:12px}
+ #wealth-film .story-still img{width:62px}
+ .wealth-first .launch .main-action{font-size:15.5px;padding:13px 18px;min-height:50px}
+ .guide-layout,.example-body,.wealth-bitcoin .wrap{display:block}
+ .directory h2,.lesson h3,.bridge-copy h2{font-size:clamp(31px,8.2vw,41px);margin:12px 0 14px}
+ .guide-layout{padding-block:43px 44px}
+ .directory h2{font-size:clamp(32px,8.58vw,44px)}
+ .chapters{margin-top:23px}
+ .chapters a{font-size:16px;gap:14px;min-height:60px}
+ .chapters a[aria-current]{color:var(--ink);background:transparent;margin-inline:0;padding-inline:0;border-color:var(--line);font-weight:570}
+ .chapters a[aria-current]+a{border-color:var(--line)}
+ .chapters a[aria-current] .q-num{color:var(--warm)}
+ .chapters a[aria-current] .arrow{opacity:.68}
+ .reader{padding:0;border:0}
+ .has-js .guide-layout:not(.show-lesson) .reader,.has-js .guide-layout.show-lesson .directory{display:none}
+ .question-back{display:inline-flex;padding-top:0;margin:-13px 0 12px}
+ .lesson-number{gap:12px;font-size:10.5px}
+ .lesson-number span:first-child{display:block;border-right:1px solid #a89d84;padding-right:12px}
+ .lesson .apply,.lead-answer,.try-case,.decide legend{font-size:16px}
+ .try-case{margin:18px 0;padding:20px}
+ .answers{gap:9px}
+ .lesson .lesson-action{margin-top:5px}
+ .reference{font-size:13px}
+ .turns{margin-top:10px}
+ .explore{padding-block:43px 42px}
+ .example-controls h2{font-size:clamp(33px,9vw,46px);margin:12px 0 14px}
+ .example-controls h2 br{display:none}
+ .scenario{max-width:530px}
+ .monthly-control{margin-top:17px}
+ .adjust{gap:15px}
+ .try-rate{margin:5px 0 12px}
+ .growth-view{border-radius:17px;padding:21px}
+ .projected{font-size:43px}
+ .legend{font-size:14px;gap:6px 16px}
+ .growth-plot{height:clamp(120px,36vw,160px)}
+ .buying{font-size:15px;margin-top:13px;padding-top:13px}
+ .method{display:flex;flex-direction:column;align-items:start;gap:11px;margin-top:17px;padding:0;border:0}
+ .method p{font-size:13px}
+ .wealth-bitcoin .wrap{padding-block:45px 40px}
+ .wealth-bitcoin picture{aspect-ratio:1.92;border-radius:15px;margin-bottom:26px}
+ .wealth-bitcoin img{object-position:98% 50%}
+ .wealth-end .wrap{flex-direction:column;align-items:start;gap:23px;padding-block:45px}
+ .wealth-end h2{font-size:clamp(34px,8vw,43px)}
+ #maya-video{border-radius:15px}
+ .film-top,.film-bottom{padding-inline:14px}
+ .film-top{font-size:15px}
+ .film-bottom{font-size:14px}
+}
+@media(max-width:374px){
+ .wealth-first .intro{padding-block:32px 200px}
+ .wealth-first .launch{gap:13px}
+ .wealth-first .launch .main-action{font-size:14px;padding-inline:14px}
+ .wealth-first .main-action .arrow{margin-left:7px;width:16px}
+ .wealth-first .launch .text-link{font-size:13px}
+ .wealth-first #wealth-film{font-size:12px;gap:7px;padding-right:9px}
+ #wealth-film .story-still img{width:53px}
+ .chapters a{font-size:15px;gap:9px}
+ .try-case{padding:17px}
+ .answers button{padding-inline:11px;font-size:14px}
+ .adjust{gap:11px}
+ .example-controls label{font-size:14px}
+ .projected{font-size:38px}
+ .growth-view{padding:18px}
+ .turns a{font-size:13px;gap:5px}
+ .reference{font-size:12.5px}
+}
+@media(prefers-contrast:more){.chapters a,.reader,.turns,.adjust select,.display-amount{border-color:currentColor}}
+/* Align the jump links to the visible header at every size. */
+html:has(.wealth){scroll-padding-top:var(--wealth-top,79px)}
+.wealth section[id],.wealth article[id]{scroll-margin:0}
+.wealth :is(h2,section)[tabindex="-1"]:focus{outline:none}
+.wealth-first .deck{text-wrap:balance}
+.wealth .turns:has(.before[hidden]){justify-content:flex-end}
+.adjust label{position:relative}
+.adjust label:after{content:"";position:absolute;right:17px;bottom:21px;width:7px;height:7px;border:solid var(--ink);border-width:0 1.7px 1.7px 0;pointer-events:none;transform:rotate(45deg)}
+.adjust select{appearance:none;-webkit-appearance:none;min-height:46px;padding-right:30px;line-height:1.2}
+.growth-kicker #when{display:flex;align-items:center;gap:8px;font-size:15px}
+.growth-kicker #when:before{content:"";display:inline-block;width:17px;border-top:3px solid #1a674f}
+.legend>span:not(:first-child):before{display:none}
+@media(max-width:1000px){html:has(.wealth){--wealth-top:69px}}
+@media(max-width:640px){
+ html:has(.wealth){--wealth-top:65px}
+ .growth-kicker #when{font-size:14px}
+ .growth-kicker span:last-child{font-size:12px}
+ .growth-kicker #when:before{width:13px}
+}
+@media(max-width:374px){.growth-kicker #when{font-size:13px}.growth-kicker span:last-child{font-size:11px}}
+
+@media(max-width:430px){
+ .wealth-first .launch{gap:14px}
+ .wealth-first .launch .main-action{padding-inline:16px}
+ .wealth-first .launch .text-link{font-size:13.75px}
+ .example-controls .example-interactive{margin-right:6px}
+}
+@media(max-width:374px){
+ .wealth-first .launch{gap:10px}
+ .wealth-first .launch .main-action{padding-inline:12px}
+ .wealth-first .launch .text-link{font-size:12.5px}
+}
+
+@media(max-width:349px){.wealth-first .example-hero-link span{display:none}.wealth-first .launch .text-link{font-size:13.5px}}

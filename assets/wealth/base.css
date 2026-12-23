@@ -1,0 +1,47 @@
+/* Shared by the public page and guest entry points. Keep the full wordmark visible. */
+@font-face{font-family:Vista;src:url('/assets/fonts/fraunces-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Vista;src:url('/assets/fonts/fraunces-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+:root{--ink:#123d33;--deep:#0d332b;--soft:#425a50;--warm:#975022;--warm-light:#f2d09d;--edge:#d6dfd4;--linen:#fcfaf5;--leaf:#eef3ea;--cream:#fbf5e9;--sans:DMNav,Arial,sans-serif;--display:Vista,Georgia,serif;--gutter:clamp(21px,6vw,100px);--section:clamp(64px,6.3vw,106px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(.welcome,.starting){margin:0;background:var(--linen);color:var(--ink);font:400 17px/1.55 var(--sans)}
+:where(.welcome,.starting) :is(h1,h2,p,ul,figure){margin:0}
+:where(.welcome,.starting) :is(h1,h2){color:var(--ink);font:400 clamp(38px,3.62vw,56px)/1.07 var(--display);letter-spacing:-.049em;text-wrap:balance}
+:where(.welcome,.starting) :is(h1,h2) em{color:var(--warm);font-weight:400}
+:where(.welcome,.starting) button,.closing button{color:inherit;font:inherit;cursor:pointer;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
+:where(.welcome,.starting) :is(a,button){color:inherit;text-decoration:none;touch-action:manipulation}
+.wrap{width:min(1160px,100% - var(--gutter)*2);margin-inline:auto}
+:where(.welcome,.starting) img{display:block}
+[hidden]{display:none!important}
+:where(.welcome,.starting) :focus-visible,.flow-toolbar :focus-visible{outline:3px solid #ba652c;outline-offset:4px}
+.skip{position:fixed;z-index:1200;top:-120px;left:12px;padding:12px 16px;color:var(--ink);background:white}
+.skip:focus{top:8px}
+.closing .brand-name{display:inline-flex;align-items:center;gap:10px;font:740 20px/1.05 var(--sans);letter-spacing:-.043em;margin-right:auto;flex-shrink:0}
+.closing .brand-name img{width:35px;height:35px;border-radius:10px}
+.closing :is(a,button):hover{color:var(--warm)}
+.rubric,.choose .rubric{display:flex;align-items:center;gap:12px;color:#8b4b21;letter-spacing:.125em;font:730 11.5px/1.4 var(--sans);text-transform:uppercase}
+.rubric:before{content:"";width:30px;height:1px;background:currentColor;opacity:.8;flex:none}
+.main-action,.go-link,.text-link{display:inline-flex;align-items:center;font-weight:680;min-height:44px;line-height:1.32;letter-spacing:-.012em}
+.arrow{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+:is(.go-link,.main-action,.binder,.reading,.jump-list a,.unsure-option):hover .arrow{transform:translateX(4px)}
+a.main-action{min-height:54px;justify-content:center;border-radius:60px;padding:14px 24px 14px 25px;font-size:17px;background:var(--ink);color:white;}
+.main-action .arrow{margin-left:22px}
+a.main-action:hover{background:#245c4b}
+a.text-link{font-size:15.5px;text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:1px;text-decoration-color:#788e83}
+.go-link{font-size:16px;color:#174d3e;gap:11px}
+.go-link .arrow{width:19px}
+:is(.go-link,.text-link):hover,.reading:hover .go-link{color:var(--warm)}
+.symbol{flex:none;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;color:#215847;background:#eaf1e6}
+.symbol svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.jump-list a:last-child .symbol{color:var(--warm);background:#f7ecd9}
+@media(max-width:640px){
+  :root{--gutter:clamp(18px,5.65vw,31px);--section:50px}
+  .rubric,.choose .rubric{font-size:10.5px;gap:10px}
+  .rubric:before{width:24px}
+  :where(.welcome,.starting){font-size:16px}
+  :where(.welcome,.starting) h2{font-size:clamp(32px,8.6vw,44px)}
+  a.main-action{font-size:15.5px;min-height:51px;padding:13px 19px}
+  .main-action .arrow{margin-left:15px;width:18px}
+  a.text-link{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.001s!important;animation-iteration-count:1!important}}

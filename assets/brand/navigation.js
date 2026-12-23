@@ -1,24 +1,49 @@
 (() => {
-  const menu = document.querySelector('.pymenu');
-  const topbar = menu.closest('.pytop');
-  const setOpen = open => {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.textContent = open ? 'Close' : 'Menu';
-  };
-  menu.classList.add('ready');
-  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      menu.focus();
+  const header = document.querySelector('.pytop');
+  if (!header || !header.querySelector('.brand-line')) return;
+  const row = header.querySelector('.brand-line');
+  const current = location.pathname.replace(/index\.html$/, '');
+  header.querySelectorAll('a[href]').forEach(link => {
+    if (link.origin === location.origin && link.pathname === current && !link.hash && !link.search) {
+      link.setAttribute('aria-current', 'page');
     }
   });
+  const menu = header.querySelector('.show-menu');
+  const more = header.querySelector('.show-more');
+  const narrow = matchMedia('(max-width:895px)');
+  if (header.querySelector('#more-links [aria-current=page]')) more.classList.add('current-area');
+  menu.classList.add('ready');
+  let opened;
+  function close(restore = false) {
+    const last = opened;
+    opened = null;
+    row.classList.remove('open');
+    [menu,more].forEach(btn => btn.setAttribute('aria-expanded','false'));
+    if (last && restore) last.focus();
+  }
+  [menu,more].forEach(btn => btn.addEventListener('click', event => {
+    if (opened === btn) return close(true);
+    close();
+    opened = btn;
+    btn.setAttribute('aria-expanded','true');
+    if (btn === menu) {
+      row.classList.add('open');
+      if (!event.detail) header.querySelector('#py-links a').focus();
+    }
+  }));
+  document.addEventListener('keydown', event => {
+    if (opened && event.key === 'Escape') close(true);
+  });
   document.addEventListener('click', event => {
-    if (!topbar.contains(event.target) || event.target.closest('a')) setOpen(false);
+    if (!header.contains(event.target) || event.target.closest('a')) close();
   });
-  topbar.addEventListener('focusout', event => {
-    if (event.relatedTarget && !topbar.contains(event.relatedTarget)) setOpen(false);
+  document.addEventListener('focusin', event => {
+    if (opened && (!header.contains(event.target) ||
+        (opened === more && !more.parentElement.contains(event.target)))) close();
   });
+  narrow.addEventListener('change', () => close());
+  window.addEventListener('pageshow', () => close());
+  if (new Date().getFullYear() > 2027) document.querySelectorAll('[data-goal-year]').forEach(el => el.remove());
 })();
 
 ;(()=>{
@@ -29,7 +54,7 @@
  const endpoint=app?'':'https://app.pymtw.com'
  const host=document.createElement('pymtw-feedback'),root=host.attachShadow({mode:'open'})
  host.hidden=true
- root.innerHTML=`<link rel="stylesheet" href="/assets/brand/feedback.css"><button id="tab" aria-haspopup="dialog">Feedback</button><dialog aria-label="Share feedback"><div id="bar"><strong>Put Your Money to Work</strong><button id="close" aria-label="Close feedback">×</button></div><div id="body">Loading…</div></dialog>`
+ root.innerHTML=`<link rel="stylesheet" href="/assets/brand/feedback.css?v=103913f3bdcb"><button id="tab" aria-haspopup="dialog">Feedback</button><dialog aria-label="Share feedback"><div id="bar"><strong>Put Your Money to Work</strong><button id="close" aria-label="Close feedback">×</button></div><div id="body">Loading…</div></dialog>`
  const css=root.querySelector('link')
  css.onload=()=>{host.hidden=false}
  const q=s=>root.querySelector(s),dialog=q('dialog')
@@ -38,6 +63,27 @@
  q('#close').onclick=close
  dialog.addEventListener('close',()=>{if(done)host.remove()})
  dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)close()}
+ // A touch close to the edge of a form can lose its synthetic click on iOS.
+ // Handle only a completed tap. Scrolling, pinching and keyboard clicks stay native.
+ const tab=q('#tab')
+ let touch=null
+ tab.addEventListener('touchstart',e=>{
+  touch=e.touches.length===1?e.touches[0]:null
+ },{passive:true})
+ tab.addEventListener('touchcancel',()=>{touch=null})
+ tab.addEventListener('touchmove',e=>{
+  const point=e.touches[0]
+  if(!touch||e.touches.length!==1||Math.hypot(point.clientX-touch.clientX,point.clientY-touch.clientY)>8)touch=null
+ },{passive:true})
+ tab.addEventListener('touchend',e=>{
+  const start=touch,point=e.changedTouches[0]
+  touch=null
+  if(!start||!e.cancelable||e.touches.length||point.identifier!==start.identifier||dialog.open||
+     Math.hypot(point.clientX-start.clientX,point.clientY-start.clientY)>8)return
+  e.preventDefault()
+  tab.focus({preventScroll:true})
+  tab.click()
+ },{passive:false})
  q('#tab').onclick=async()=>{
   dialog.showModal()
   if(loaded)return

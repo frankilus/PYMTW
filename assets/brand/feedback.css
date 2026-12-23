@@ -14,3 +14,22 @@
 dialog{box-sizing:border-box;width:min(470px,100vw)}
 #tab{cursor:pointer}#close{min-width:44px}textarea{resize:vertical}
 @media(max-width:650px){#tab{min-height:44px}}
+/* The edge tab is the sole feedback entry. Leave room for mobile text and controls. */
+:host{z-index:73}
+:host([hidden]){display:none!important}
+#tab{border-right-color:#fffaf0;min-height:92px;min-width:34px}
+#tab:hover{background:#215542}
+#tab:focus-visible,#close:focus-visible{outline:3px solid #c7793b;outline-offset:2px}
+#reply button:disabled{opacity:.75;cursor:default}
+@media(max-width:1190px){
+ :host{right:0;left:auto;bottom:auto;top:49%}
+ #tab{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);border-radius:0 9px 9px 0;font-size:12px;background:#144636;border:1px solid #fffdf8;color:white;letter-spacing:.035em;padding:10px 3px;min-height:78px;min-width:26px;line-height:1}
+}
+@media(max-width:740px){
+ :host{top:54%;right:0}
+ #tab{min-width:24px;width:24px;padding:9px 1px 9px 3px;font-size:11.5px;border-width:0 1px 0 0;border-radius:0 8px 8px 0;box-shadow:inset -3px 0 0 transparent,0 1px 4px #173a2820;background:linear-gradient(to left,transparent 3px,#144636 3px);border:0}
+ #tab:hover{background:linear-gradient(to left,transparent 3px,#215542 3px)}
+ #tab:focus-visible{outline-offset:-2px}
+}
+@media(max-height:450px){:host{top:auto;bottom:16px}}
+@media print{:host,#tab{display:none!important}}
