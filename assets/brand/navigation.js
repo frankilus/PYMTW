@@ -42,7 +42,8 @@
         (opened === more && !more.parentElement.contains(event.target)))) close();
   });
   narrow.addEventListener('change', () => close());
-  window.addEventListener('pageshow', () => close());
+  // A late image must not close a menu the visitor has already opened.
+  window.addEventListener('pageshow', event => { if (event.persisted) close(); });
   if (new Date().getFullYear() > 2027) document.querySelectorAll('[data-goal-year]').forEach(el => el.remove());
 })();
 
