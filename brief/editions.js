@@ -1,4 +1,42 @@
 const briefHistory = {
+  "2026-12-23": {
+    "Morning": [
+      {
+        "id": "gas-dec21-road-trip",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Gas is cheaper than last week, but a holiday drive still costs more than last year",
+        "summary": "U.S. regular gasoline averaged $3.324 a gallon on December 21, according to the Energy Information Administration. That’s down 6.9 cents in a week but up 48.3 cents from a year ago.",
+        "takeaway": "For a round trip that uses 20 gallons, that works out to $66.48 at the national average, or $9.66 more than last year. Local prices will vary.",
+        "source": "U.S. Energy Information Administration · weekly prices",
+        "url": "https://www.eia.gov/petroleum/gasdiesel/"
+      },
+      {
+        "id": "btc-dec23-open",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin briefly hit $49,500 before giving back most of the jump",
+        "summary": "Bitcoin reached $49,500 on Coinbase between 5 and 6 p.m. Eastern Tuesday. Just before 7 a.m. Wednesday it traded at $47,177, only 0.37% above Tuesday’s 4 p.m. reading of $47,001.",
+        "takeaway": "A price alert shows where bitcoin traded for a moment. To see how much your holdings changed overnight, compare the morning price with the last price you actually checked.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-22T20:00:00Z&amp;end=2026-12-23T12:00:00Z"
+      },
+      {
+        "id": "holiday-snow-globe",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Flying with a snow globe? The base counts too",
+        "summary": "TSA allows a snow globe in a carry-on only if it appears to contain less than 3.4 ounces of liquid and the entire globe, including its base, fits in your quart-size resealable liquids bag. Larger globes go in checked luggage.",
+        "takeaway": "Try packing the gift alongside your toiletries before leaving for the airport. If it won’t fit, compare the cost of shipping it with your airline’s checked bag fee.",
+        "source": "TSA · snow globes",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snow-globes"
+      }
+    ]
+  },
   "2026-12-22": {
     "Morning": [
       {
