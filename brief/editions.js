@@ -35,6 +35,43 @@ const briefHistory = {
         "source": "TSA · snow globes",
         "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snow-globes"
       }
+    ],
+    "Closing": [
+      {
+        "id": "november-outlays-results",
+        "thread": "bea-nov26-outlays",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Spending edged ahead of take-home income in November",
+        "summary": "U.S. consumer spending rose 0.4% from October while after-tax income grew 0.3%, the Bureau of Economic Analysis reported Wednesday. Americans collectively saved 4.2% of after-tax income.",
+        "takeaway": "That national rate says little about your own budget. Compare what was left from your last few paychecks after bills, setting aside any one-time holiday bonus.",
+        "source": "BEA · November income and spending",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      },
+      {
+        "id": "btc-dec23-rebound",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin fell to $46,073 and recovered almost all of the morning drop",
+        "summary": "On Coinbase, bitcoin slid from $47,177 just before 7 a.m. Eastern to $46,073 during the 10 a.m. hour. By 4 p.m. it was back at $47,141, down just 0.08% from the morning.",
+        "takeaway": "If you bought at a set time today, check your actual purchase price. A nearly flat day from breakfast to the stock market close hid a swing of more than $1,000.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-23T11:00:00Z&amp;end=2026-12-23T21:00:00Z"
+      },
+      {
+        "id": "gas-dec23-regions",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "The same 20 gallons cost about $30 more on the West Coast than on the Gulf Coast",
+        "summary": "Monday’s regional averages for regular gas ranged from $2.920 a gallon on the Gulf Coast to $4.439 on the West Coast. That puts a 20-gallon trip at $58.40 or $88.78, depending on the region.",
+        "takeaway": "For a holiday drive across state lines, check prices near your planned stops. The national estimate of $66.48 in this morning’s Brief could leave you more than $20 short on a West Coast trip.",
+        "source": "U.S. Energy Information Administration · regional prices",
+        "url": "https://www.eia.gov/petroleum/gasdiesel/"
+      }
     ]
   },
   "2026-12-22": {
