@@ -66,13 +66,23 @@ html body .pytop .show-menu[aria-expanded=true] i:after{transform:rotate(-45deg)
   html body .pytop a.brand-dashboard{font-size:13px;padding:12px}
   html body .pytop .show-menu{font-size:13px;min-width:44px}
 }
+@media(min-width:375px) and (max-width:389px){
+  html body .pytop .brand-line{gap:10px}
+  html body .pytop a.brand-dashboard{padding-inline:9px}
+}
 @media(max-width:374px){
   html body .pytop .show-menu span{display:none}
   html body .pytop .show-menu i{width:21px}
-  html body .pytop .brand-line{gap:4px;width:calc(100% - 24px)}
+  html body .pytop .brand-line{gap:7px;width:calc(100% - 24px)}
   html body .pytop .brand-name{font-size:15px;gap:6px}
   html body .pytop #py-links{left:-12px;right:-12px}
   html body .pytop a.brand-dashboard{padding-inline:9px}
+}
+@media(max-width:339px){
+  html body .pytop .brand-name{font-size:14px}
+  html body .pytop .brand-name img{width:28px;height:28px}
+  html body .pytop .brand-line{gap:6px}
+  html body .pytop a.brand-dashboard{padding-inline:7px}
 }
 html body .pytop #py-links>a:not(.plan-return)[aria-current=page]{color:var(--warm);position:relative}
 html body .pytop #py-links>a:not(.plan-return)[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:20px;background:#b96734}
@@ -100,6 +110,7 @@ html body .pytop #py-links a.plan-return:hover{background:#123d33;color:#fff}
 @media(max-width:1000px){html body .pytop #py-links a.plan-return{margin-left:0}}
 @media(max-width:895px){
   html body .pytop a.my-mobile{display:block}
+  html body .pytop a.my-mobile[aria-current=page]:not(:hover){background:#e9f0e5;color:#123d33}
   html body .pytop #py-links a.plan-return{display:none}
 }
 @media(prefers-reduced-motion:reduce){html body .pytop .show-more svg{transition:none}}

@@ -35,7 +35,7 @@ guides.push(
 // Each entry names a destination, an optional section, a question, an answer and matching terms.
 const home=['/','#hero-title','Where should I start?','Choose Build my free dashboard and answer five questions. You can also open See example to explore a sample plan first.','start started begin overwhelmed help first unsure']
 const roadmap=['/dashboard/roadmap.html','','What is the Money Roadmap?','Answer a few questions to find a focus and a next step. You can explore an example from the homepage before starting your own.','roadmap plan priorities focus journey']
-const account=['/my/','#box','How do I save my progress?','Open My Account and sign in using the email link. Use that same email on another device to return to your saved My PYMTW plan.','account register profile signup login email sign sync save progress devices passwordless password']
+const account=['/my/','#box','How do I save my progress?','Open My Account and sign in using the email link. Use that same email on another device to return to your saved plan in My Dashboard.','account register profile signup login email sign sync save progress devices passwordless password']
 const budget=['/dashboard/budget.html','','How do I build a budget?','Open Budget. Add take-home income first, then list bills and regular spending. Use estimates to start and replace them with actual amounts as you go.','budget spending expenses income costs']
 const goals=['/dashboard/goals.html','','Where do I track my goals?','Open Goals, choose what you want to work toward and enter a target. Return to update your progress when the amount changes.','goals target track targets 2027']
 const check=['/tools/checkup/','#quiz','What does the Money Checkup do?','Answer one short question at a time. The result highlights what to look at first and links to a practical next step.','checkup assessment quiz priorities score']
@@ -47,7 +47,7 @@ const reminder=['/reminders/','','How do I set a monthly reminder?','Sign in to 
 const family=['/tools/family-binder/','#sample','Can I see a sample binder?','Use Look inside to turn the pages of a fictional household’s binder. The sample shows how someone could find contacts and records without seeing your own information.','family binder preview sample']
 const contact=['/about.html','#contact','How can I contact Frank?','Use the contact form to describe what you need. For a group session, include the audience, timing and approximate group size. Leave out personal financial information.','contact frank message talk reach']
 const archive=['/brief/archive/','','How can I find an earlier edition?','Open the Daily Brief archive and choose a date. Use the source links in each edition to read the original reporting.','brief archive news sources edition earlier']
-const news=['/newsletter.html','','How do I get the newsletter?','Use the newsletter signup to receive new editions by email. The newsletter and My PYMTW sign-in are separate choices.','newsletter subscribe updates']
+const news=['/newsletter.html','','How do I get the newsletter?','Use the newsletter signup to receive new editions by email. The newsletter and dashboard sign-in are separate choices.','newsletter subscribe updates']
 const consult=['/programs.html','#consultations','Where can I find one-on-one help?','Compare the sessions under Consultations. Open a session to review whom it serves, what it covers and the booking details.','consultations work coaching session private']
 const paths=[
  ['bills','How can I see what’s due before payday?','Start with the money available today. Add the bills due before the next deposit and compare the two totals.','bills cover payday due'],
@@ -138,7 +138,7 @@ function show(item){
  if(path===page&&!fragment)return
  const dest=/^\/(dashboard|my|library|reminders)\//.test(path)||['/tools/bitcoin-household-plan/','/tools/family-binder/'].includes(path)?shop:web
  link.href=path===page?fragment:(/^\/(dashboard|my|reminders)\//.test(path)?'https://app.pymtw.com':dest)+path+fragment
- link.textContent=path===page?'Show me on this page →':item[5]?'Open '+item[5]+' →':path==='/my/'?'Open My Account →':path.startsWith('/dashboard/')?'Open in My PYMTW →':path.startsWith('/tools/')?'Open the tool →':'Go to this page →'
+ link.textContent=path===page?'Show me on this page →':item[5]?'Open '+item[5]+' →':path==='/my/'?'Open My Account →':path.startsWith('/dashboard/')?'Open in My Dashboard →':path.startsWith('/tools/')?'Open the tool →':'Go to this page →'
  link.onclick=e=>{
   panel.close()
   if(path===page&&fragment==='#restore'){e.preventDefault();document.querySelector('[data-restore]')?.click()}
@@ -623,7 +623,7 @@ function topicCard(key,title,dest,action,answer,example){
 topicCard('coverage','Coverage deadlines',['/tools/guides/lost-my-job/cobra-vs-marketplace/',''],'Open the coverage checklist','Check your COBRA election notice for its deadline. For a Marketplace plan, confirm your enrollment window with the Marketplace. Ask your benefits administrator for the exact date your old coverage ends. Record the dates separately.','If your last workday is Friday, check whether your health coverage also ends Friday. Use the confirmed coverage date when checking enrollment windows.')
 topicCard('timeline','Projection limits',['/tools/money-timeline/',''],'Open Money Timeline','The finish date is an estimate. It depends on the contributions and return assumptions you enter. Change one assumption at a time to see how the date moves.','Try the same deposits with two different assumed returns. A later date in one scenario shows how sensitive the estimate is.')
 topicCard('undo','Payment finality',['/start-here.html','#payment'],'Follow a payment','A confirmed Bitcoin payment cannot be canceled by the sender. A refund requires a separate payment from the recipient. Check the address and amount before sending.','If Maya sends too much, she can ask the recipient to return the difference. Her wallet cannot undo the confirmed payment.')
-topicCard('access','Access to your information',account,'Open My Account','No. General chat cannot read your saved figures. In My PYMTW, use Review my saved numbers and approve one area at a time. Calculations stay on this device. End private review clears access.','You can review a saved budget without sharing your goals. Switching to Goals requires another confirmation.')
+topicCard('access','Access to your information',account,'Open My Account','No. General chat cannot read your saved figures. In My Dashboard, use Review my saved numbers and approve one area at a time. Calculations stay on this device. End private review clears access.','You can review a saved budget without sharing your goals. Switching to Goals requires another confirmation.')
 topicCard('homeCosts','Cost of ownership',['/tools/guides/first-home/',''],'Review homeownership costs','Compare the full monthly cost with your budget. Include taxes, insurance, maintenance, utilities and any association dues or mortgage insurance. Lender approval alone does not tell you how much room you have left.','If a payment is $1,500 and other home costs total $400 outside that payment, budget $1,900. Avoid counting escrowed costs twice.')
 topicCard('upfront','Cash for closing',['/tools/guides/first-home/',''],'Review first-home costs','Allow for closing costs in addition to the down payment. Review the cash-to-close figure on your loan paperwork. Budget separately for moving, initial repairs and a cash cushion.','A $20,000 down payment plus $5,000 of other closing costs would require $25,000 before any credits or deposits already paid.')
 topicCard('severance','Severance amount',['/tools/severance-runway/',''],'Estimate runway','Use the after-tax amount available to spend. Check the net payout and its date on your paperwork. If it arrives in installments, check when each payment is available.','If the gross amount is $6,000 and you receive $4,800 after withholding, use $4,800 for the payout.')
@@ -825,7 +825,7 @@ function scenarioQuery(raw,t){
    remember({row,label:row[2]});show(row);return
   }
   if(/\b(phone|device|computer|laptop|tablet|browser)\b/.test(t)&&/\b(another|new|second|other|different|switch|across|sync)\b/.test(t)&&/\b(plan|dashboard|progress|goals?|budget|py[m]?tw|account|sign in|sync)\b/.test(t)){
-   const row=[...account];row[3]='Save your draft to My PYMTW on the original device first. On the other device, request a sign-in link with the same email address. Open that link in the browser where you requested it. Your saved goals and budget sync automatically.'
+   const row=[...account];row[3]='Save your draft to your dashboard on the original device first. On the other device, request a sign-in link with the same email address. Open that link in the browser where you requested it. Your saved goals and budget sync automatically.'
    remember({row,label:row[2]});show(row);return
   }
   if(clarify(t,question))return

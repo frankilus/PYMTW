@@ -92,6 +92,7 @@ def check():
 
     shared = {}
     for name, text in markup.items():
+        assert not re.search(r'\bMy\s+(?:PYMTW|Put Your Money to Work)\b', text, re.I), name
         if name in SPECIAL:
             assert SPECIAL[name] in text, f'{name} changed purpose. Check navigation.'
             continue
@@ -103,9 +104,9 @@ def check():
         h.feed(text)
         assert h.count == h.mobile_menu == 1, name
         assert [label for url, label, _, _ in h.links if url == DASHBOARD] == [
-            'Dashboard', 'My Dashboard'
+            'My Dashboard', 'My Dashboard'
         ], name
-        assert [label for _, label, c, _ in h.links if 'my-mobile' in c] == ['Dashboard'], name
+        assert [label for _, label, c, _ in h.links if 'my-mobile' in c] == ['My Dashboard'], name
         assert [label for _, label, c, _ in h.links if 'plan-return' in c] == ['My Dashboard'], name
         assert [label for _, label, _, _ in h.links[2:-1]] == [
             'Money Tools', 'Build Wealth', 'Bitcoin', 'Family Binder',
