@@ -88,16 +88,36 @@ button.month[aria-pressed=true]{font-weight:790;color:var(--line)}
 .goal-sample-list progress::-webkit-progress-bar{background:transparent}
 .goal-sample-list progress::-webkit-progress-value{background:#f2cd93;border-radius:6px}
 .goal-sample-list progress::-moz-progress-bar{background:#f2cd93}
-.learn-both{display:grid;grid-template-columns:repeat(2,1fr);gap:7%;padding-block:var(--section)}
-.learn-both article{min-width:0}
-.reading{display:flex;flex-direction:column;align-items:start;height:100%}
-.reading picture,.family-line picture{display:block;overflow:hidden;width:100%;border-radius:20px}
-.reading img{width:100%;height:clamp(160px,14vw,220px);object-fit:cover;object-position:right center;transition:transform .38s}
-.reading:hover img{transform:scale(1.025)}
-.reading .rubric{margin:26px 0 12px}
-.reading h2{font-size:clamp(32px,2.92vw,45px);margin-bottom:13px}
-.reading>p:not(.rubric){margin-bottom:14px;max-width:475px}
-.reading .go-link{margin-top:auto}
+/* Draw both lessons from the same family story. */
+.learn-both{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:7%;padding-block:var(--section)}
+.lesson-photo{grid-area:1/2;overflow:hidden;border-radius:20px;aspect-ratio:1.29;width:100%}
+.lesson-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.lesson-pair .rubric{margin-bottom:20px}
+.lesson-pair article+article{border-top:1px solid var(--edge);margin-top:18px;padding-top:26px}
+.reading{display:block}
+.reading h2{font-size:clamp(30px,2.95vw,44px)}
+.reading>p{max-width:485px;margin:12px 0 7px;text-wrap:pretty}
+.reading:focus-visible .go-link{color:var(--warm)}
+@media(max-width:1100px){
+  .learn-both{grid-template-columns:1fr 1fr;gap:5%}
+  .lesson-photo{aspect-ratio:1.19}
+}
+@media(min-width:741px) and (max-width:960px){
+  .reading>p{font-size:16px}
+  .reading h2{font-size:clamp(27px,3.43vw,32px)}
+  .lesson-pair .rubric{margin-bottom:14px}
+  .lesson-pair article+article{margin-top:13px;padding-top:22px}
+}
+@media(max-width:740px){
+  .learn-both{display:block;max-width:560px}
+  .lesson-photo{aspect-ratio:2.12;border-radius:14px;margin-bottom:25px}
+  .lesson-photo img{object-position:50% 14%}
+  .lesson-pair .rubric{margin-bottom:13px}
+  .reading h2{font-size:clamp(27px,7.75vw,37px)}
+  .reading>p{margin:10px 0 5px}
+  .lesson-pair article+article{margin-top:16px;padding-top:23px}
+}
+.family-line picture{display:block;overflow:hidden;width:100%;border-radius:20px}
 .handoff{background:#f4efe5;border-top:1px solid #eae1d2}
 .family-line{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:8%;padding-block:var(--section)}
 .family-line picture{aspect-ratio:1.52}
@@ -167,7 +187,6 @@ dialog::backdrop{cursor:pointer}
   .sample{padding:18px 16px}
   .plot-tabs button{padding-inline:8px}
   .shortcuts .jump-list a{line-height:1.3;padding-inline:7px;text-wrap:balance}
-  .reading img{height:160px;object-position:78% 50%}
   .goal-sample-list{width:48%;padding-inline:20px}
   .goal-sample-list li{font-size:14px}
   .goal-copy h2{font-size:35px}
@@ -227,12 +246,8 @@ dialog::backdrop{cursor:pointer}
   .goal-sample-list{width:100%;margin:27px 0 0;padding:21px;border-radius:17px}
   .goal-sample-list li{font-size:15px}
   .goal-sample{display:inline-flex;margin:0 0 0 12px;font-size:14px}
-  .learn-both,.family-line{grid-template-columns:1fr;gap:38px}
-  .reading .rubric{margin:18px 0 10px}
-  .reading img{height:auto;aspect-ratio:2.45;object-position:right}
-  .reading>p:not(.rubric){margin-bottom:5px}
-  .reading h2{font-size:clamp(30px,7.9vw,41px);margin-bottom:10px}
-  .learn-both picture,.family-line picture{border-radius:14px}
+  .family-line{grid-template-columns:1fr;gap:38px}
+  .family-line picture{border-radius:14px}
   .family-line{gap:25px}
   .family-line picture{aspect-ratio:1.68}
   .family-line h2{margin:10px 0 12px}
