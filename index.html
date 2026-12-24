@@ -23,11 +23,11 @@
 <script defer src="/assets/measure-v1.js?v=4fe3734fb92c" data-film="home"></script>
 <script defer src="/assets/site-analytics.js?v=16384278208b"></script>
 <script defer src="/assets/ask.js?v=28f89d6cd841"></script>
-<link rel="stylesheet" href="/assets/first/dialogs.css?v=6e77153f4683">
+<link rel="stylesheet" href="/assets/first/dialogs.css?v=93d907a9e17d">
 <link rel="stylesheet" href="/assets/wealth/home.css?v=4b21bfb2649a">
 <script defer src="/assets/home/legacy-links.js?v=1a9eeacf3c70"></script>
 <script defer src="/assets/bitcoin-home/intro.js?v=40fafcc4f785"></script>
-<script defer src="/assets/first/dialogs.js?v=3f7444cd10a2"></script>
+<script defer src="/assets/first/dialogs.js?v=b409326bf125"></script>
 <script defer src="/assets/first/graph.js?v=ab3a8efb3afd"></script>
 <script defer src="/assets/first/payday.js?v=5da8a58ed2b5"></script>
 </head>
@@ -86,7 +86,7 @@
       <div class="demo-story">
         <p class="rubric">Inside your dashboard</p>
         <h2 id="demo-title">Am I getting <em>ahead?</em></h2>
-        <p>Net worth is what you own minus what you owe. A free account keeps your plan across devices so you can check in each payday and see what changed.</p>
+        <p>Your free dashboard shows what you saved, how your net worth changed and one thing to check next. Come back each month to see your progress.</p>
         <a class="go-link" href="https://app.pymtw.com/dashboard/?sample" aria-haspopup="dialog" aria-controls="dashboard-demo">Explore the sample dashboard <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
       </div>
       <figure class="sample" aria-label="Illustrative monthly balances for a fictional household">
@@ -148,7 +148,7 @@
         <h2 id="goals-title">What are you <em>working toward?</em></h2>
         <p>A cushion for emergencies. A place of your own. Decide what matters to you and see how much to set aside each month.</p>
         <a class="main-action" href="https://app.pymtw.com/dashboard/goals.html"><span>Choose my<span data-goal-year> 2027</span> goals</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
-        <a class="goal-sample text-link" aria-haspopup="dialog" aria-controls="dashboard-demo" data-tab="2" href="https://app.pymtw.com/dashboard/?sample">See sample goals</a>
+        <a class="goal-sample text-link" aria-haspopup="dialog" aria-controls="dashboard-demo" data-tab="1" href="https://app.pymtw.com/dashboard/?sample">See sample goals</a>
       </div>
       <ul class="goal-sample-list" aria-label="Example savings goals">
         <li><strong>Emergency fund</strong><span>$280 of $400</span><progress value="280" max="400" aria-label="Emergency fund">70%</progress></li>
@@ -337,39 +337,15 @@
 <dialog id="dashboard-demo" aria-label="Sample My PYMTW dashboard">
  <div class="maya-inner">
  <div class="maya-head"><span>My PYMTW · Sample dashboard</span><button type="button" aria-label="Close sample dashboard" autofocus>×</button></div>
- <div class="maya-path"><div role="tablist" aria-label="Explore the sample dashboard"><button type="button" role="tab" id="demo-tab-0" aria-controls="demo-page-0" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="demo-tab-1" aria-controls="demo-page-1" aria-selected="false" tabindex="-1">Budget</button><button type="button" role="tab" id="demo-tab-2" aria-controls="demo-page-2" aria-selected="false" tabindex="-1">Goals</button><button type="button" role="tab" id="demo-tab-3" aria-controls="demo-page-3" aria-selected="false" tabindex="-1">Net worth</button><button type="button" role="tab" id="demo-tab-4" aria-controls="demo-page-4" aria-selected="false" tabindex="-1">Check-in</button></div></div>
- <div class="maya-body" role="tabpanel" id="demo-page-0" aria-labelledby="demo-tab-0" tabindex="0" >
- <section class="maya-lead"><div><span>December 2026 · My money plan</span><h2>Your fund reached <em>$280</em></h2><p>That’s $80 more than in November. Your emergency fund is now $20 away from its next milestone of $300.</p></div><img src="/assets/home/maya-maya.jpg" loading="lazy" width="840" height="472" alt=""></section>
- <section class="maya-timing"><h3>My goals</h3><div class="invite-row"><span>Emergency fund</span><b>$280 of $400</b></div>
+ <div class="maya-path"><div role="tablist" aria-label="Explore the sample dashboard"><button type="button" role="tab" id="demo-tab-0" aria-controls="demo-page-0" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="demo-tab-1" aria-controls="demo-page-1" aria-selected="false" tabindex="-1">My Plan</button><button type="button" role="tab" id="demo-tab-2" aria-controls="demo-page-2" aria-selected="false" tabindex="-1">My Wealth</button><button type="button" role="tab" id="demo-tab-3" aria-controls="demo-page-3" aria-selected="false" tabindex="-1">Learn</button></div></div><div class="maya-body" role="tabpanel" id="demo-page-0" aria-labelledby="demo-tab-0" tabindex="0" ><section class="maya-lead"><div><span>December 2026 · My progress</span><h2>Did I <em>grow?</em></h2><p>You set aside $240 from your pay. That’s $60 more than in November. You’ve saved for three months in a row.</p></div><img src="/assets/home/maya-maya.jpg" loading="lazy" width="840" height="472" alt=""></section><section class="maya-timing"><h3>At a glance</h3><dl><dt>Emergency fund</dt><dd>$280 <small>+$80</small></dd><dt>Net worth</dt><dd>$24,620 <small>+$870</small></dd><dt>Bitcoin owned</dt><dd>0.022 BTC <small>+0.002</small></dd></dl><p>Changes since November. Bitcoin is included in net worth.</p></section><div class="demo-actions"><a href="https://app.pymtw.com/dashboard/?sample#story">See the full monthly story →</a><button class="maya-next" type="button" data-next="1">Explore my plan →</button></div></div><div class="maya-body" role="tabpanel" id="demo-page-1" aria-labelledby="demo-tab-1" tabindex="0" hidden><section class="maya-lead"><div><span>2027 · My goals</span><h2>Two goals, <em>one plan.</em></h2><p>Your emergency fund grew from $200 to $280. Another $20 would get you to $300. The January budget also sets aside $500 for a home.</p></div><img src="/assets/home/maya-car.jpg" loading="lazy" width="840" height="472" alt=""></section><section class="maya-timing"><h3>My progress</h3><div class="invite-row"><span>Emergency fund</span><b>$280 of $400</b></div>
       <progress value="280" max="400" aria-label="Emergency fund">70%</progress>
       <div class="invite-row"><span>Home down payment</span><b>$12,800 of $20,000</b></div>
       <progress value="12800" max="20000" aria-label="Home down payment">64%</progress>
-</section>
- <button class="maya-next" type="button" data-next="2">Explore my goals →</button></div>
-<div class="maya-body" role="tabpanel" id="demo-page-1" aria-labelledby="demo-tab-1" tabindex="0" hidden>
- <section class="maya-lead"><div><span>January 2027 · Looking ahead</span><h2>Will rent fit <em>before payday?</em></h2><p>The month balances, but rent is due on January 2. With $600 to start and payday on January 5, the timing leaves a $900 gap.</p></div><img src="/assets/home/maya-statement.jpg" loading="lazy" width="840" height="472" alt=""></section>
- <section class="maya-timing"><h3>My January plan</h3><dl><dt>Take-home pay</dt><dd>$4,400</dd><dt>Bills and spending</dt><dd>−$2,810</dd><dt>Home down payment</dt><dd>−$500</dd><dt>Left to assign</dt><dd>$1,090</dd></dl></section>
- <button class="maya-next" type="button" data-next="2">See where the $500 goes →</button></div>
-<div class="maya-body" role="tabpanel" id="demo-page-2" aria-labelledby="demo-tab-2" tabindex="0" hidden>
- <section class="maya-lead"><div><span>My goals · 2027</span><h2>Two goals, <em>one plan</em></h2><p>With $120 left to save for emergencies, five deposits of up to $25 would finish the fund. The January budget also sets aside $500 for a home.</p></div><img src="/assets/home/maya-car.jpg" loading="lazy" width="840" height="472" alt=""></section>
- <section class="maya-timing"><h3>My progress</h3><div class="invite-row"><span>Emergency fund</span><b>$280 of $400</b></div>
-      <progress value="280" max="400" aria-label="Emergency fund">70%</progress>
-      <div class="invite-row"><span>Home down payment</span><b>$12,800 of $20,000</b></div>
-      <progress value="12800" max="20000" aria-label="Home down payment">64%</progress>
-</section>
- <button class="maya-next" type="button" data-next="1">Review January’s budget →</button></div>
-<div class="maya-body" role="tabpanel" id="demo-page-3" aria-labelledby="demo-tab-3" tabindex="0" hidden>
- <section class="maya-lead"><div><span>December 1, 2026 · My balance sheet</span><h2>Net worth rose <em>$870</em></h2><p>Since November 1, assets grew by $870 and debt stayed the same. Bitcoin holdings increased from 0.020 to 0.022 BTC. Their value is already included in assets.</p></div><img src="/assets/home/maya-table.jpg" loading="lazy" width="840" height="472" alt=""></section>
- <section class="maya-timing"><h3>What I own and owe</h3><dl><dt>Total assets</dt><dd>$29,620</dd><dt>Total debts</dt><dd>−$5,000</dd><dt>Net worth</dt><dd>$24,620</dd></dl></section>
- <button class="maya-next" type="button" data-next="4">See my monthly check-in →</button></div>
-<div class="maya-body" role="tabpanel" id="demo-page-4" aria-labelledby="demo-tab-4" tabindex="0" hidden>
- <section class="maya-lead"><div><span>December 2026 · My money story</span><h2>A month of <em>steady saving</em></h2><p>You covered expenses without borrowing or drawing on savings. On January 5, check your emergency fund balance and the date of your next deposit.</p></div><img src="/assets/home/maya-visit.jpg" loading="lazy" width="840" height="472" alt=""></section>
- <section class="maya-timing"><h3>My monthly check-in</h3><dl><dt>Take-home pay</dt><dd>$4,400</dd><dt>November fund balance</dt><dd>$200</dd><dt>December fund balance</dt><dd>$280</dd><dt>Change</dt><dd>+$80</dd></dl></section>
- <details class="practice-case first-look"><summary>Try a payday decision</summary><h3>Can Dad save $20 today?</h3><p>Maya’s dad has saved $280. Another $20 would get him to $300. Will he have enough for rent?</p><div class="look-goal">
+</section><details class="demo-more"><summary>Will rent fit before payday?</summary><p>January balances overall, but rent is due January 2. With $600 to start and payday on January 5, the timing leaves a $900 gap.</p><section class="maya-timing"><h3>My January plan</h3><dl><dt>Take-home pay</dt><dd>$4,400</dd><dt>Bills and spending</dt><dd>−$2,810</dd><dt>Home down payment</dt><dd>−$500</dd><dt>Left to assign</dt><dd>$1,090</dd></dl></section></details><div class="demo-actions"><a href="https://app.pymtw.com/dashboard/?sample#plan">Open My Plan →</a><button class="maya-next" type="button" data-next="2">See my wealth →</button></div></div><div class="maya-body" role="tabpanel" id="demo-page-2" aria-labelledby="demo-tab-2" tabindex="0" hidden><section class="maya-lead"><div><span>December 1, 2026 · My balance sheet</span><h2>Net worth rose <em>$870.</em></h2><p>Since November 1, your assets grew by $870. Debt held steady. Your Bitcoin balance moved from 0.020 to 0.022 BTC.</p></div><img src="/assets/home/maya-statement.jpg" loading="lazy" width="840" height="472" alt=""></section><section class="maya-timing"><h3>What I own and owe</h3><dl><dt>Total assets</dt><dd>$29,620</dd><dt>Total debts</dt><dd>−$5,000</dd><dt>Net worth</dt><dd>$24,620</dd></dl></section><details class="demo-more"><summary>How did the Bitcoin price affect me?</summary><p>The lower price reduced the earlier balance’s value by $100. The additional 0.002 BTC was worth $170 at the later price. Together, that’s a $70 increase in value.</p></details><div class="demo-actions"><a href="https://app.pymtw.com/dashboard/worth.html?sample">Open My Wealth →</a><button class="maya-next" type="button" data-next="3">Try a lesson →</button></div></div><div class="maya-body" role="tabpanel" id="demo-page-3" aria-labelledby="demo-tab-3" tabindex="0" hidden><section class="maya-lead"><div><span>Learn · Keep</span><h2>What can a <em>payday</em> change?</h2><p>A month can balance even when money runs short for a day. Try a choice below and see what it means for Maya’s dad.</p></div><img src="/assets/home/maya-table.jpg" loading="lazy" width="840" height="472" alt=""></section><details class="practice-case first-look"><summary>Try a payday decision</summary><h3>Can Dad save $20 today?</h3><p>Maya’s dad has saved $280. Another $20 would get him to $300. Will he have enough for rent?</p><div class="look-goal">
         <div class="look-amount"><strong>Emergency fund</strong><span><b>$280</b> of $400</span></div>
         <div class="look-track" role="meter" aria-label="Sample emergency fund in dollars" aria-valuenow="280" aria-valuemin="0" aria-valuemax="400"><i></i></div>
         <div class="look-actions" hidden>
-          <p id="look-question">He has $900 in checking. Rent is $900 on Thursday. Payday is Friday. What if he…</p>
+          <p id="look-question">Imagine a different payday. He has $900 in checking. Rent is $900 on Thursday. Payday is Friday. What if he…</p>
           <div role="group" aria-labelledby="look-question">
             <button type="button" data-outcome="save" aria-pressed="false">Saves $20 now</button>
             <button type="button" data-outcome="pause" aria-pressed="false">Waits for Friday</button>
@@ -381,9 +357,7 @@
           <span>All $900 in checking goes to rent. His emergency fund stays at $280.</span>
         </div>
       </div>
-      </details><button class="maya-next" type="button" data-next="3">See my balance sheet →</button></div>
-
- <div class="maya-foot"><small>Fictional household · Your plan stays separate</small><a href="https://app.pymtw.com/dashboard/goals.html"><span>Choose my <span data-goal-year>2027 </span>goals →</span></a></div>
+      </details><div class="demo-actions"><a href="https://app.pymtw.com/dashboard/learn.html?sample">Explore all five stages →</a><button class="maya-next" type="button" data-next="0">Back to Overview →</button></div></div><div class="maya-foot"><small>Fictional household · Your plan stays separate</small><a href="https://app.pymtw.com/dashboard/goals.html"><span>Choose my <span data-goal-year>2027 </span>goals →</span></a></div>
  </div>
 </dialog>
 </body>

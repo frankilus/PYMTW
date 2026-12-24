@@ -111,3 +111,33 @@ html:has(:is(#maya-plan,#dashboard-demo)[open]){overflow:hidden}
 .letters .archive a:hover span{text-decoration:underline}
 .letters summary::-webkit-details-marker{display:none}
 @media(max-width:500px){.letters .archive{font-size:14px}}
+
+#dashboard-demo .maya-path [role=tablist]{grid-template-columns:1fr 1fr 1.2fr .83fr}
+#dashboard-demo .maya-path{margin-bottom:16px}
+#dashboard-demo h2{font-family:Vista,Georgia,serif;font-weight:440}
+#demo-page-0 .maya-lead{background:#123e35;color:#fffaf2}
+#demo-page-0 .maya-lead h2,#demo-page-0 .maya-lead p{color:#fffaf0}
+#demo-page-0 .maya-lead em,#demo-page-0 .maya-lead span{color:#f4ce9a}
+#dashboard-demo .maya-timing dd small{display:inline-block;font:600 14px/1.4 DMNav,sans-serif;color:#2f6652;min-width:6ch;margin-left:10px}
+#dashboard-demo .demo-actions{display:flex;justify-content:space-between;align-items:center;gap:6px 15px;margin:15px 0 0;flex-wrap:wrap}
+#dashboard-demo .demo-actions a,#dashboard-demo .demo-actions .maya-next{display:inline-flex;align-items:center;min-height:44px;font:650 15px/1.35 DMNav,sans-serif;color:#163f36;text-decoration:none;margin:0;padding:5px 0;border-radius:0;cursor:pointer}
+#dashboard-demo .demo-actions a:hover,#dashboard-demo .demo-actions .maya-next:hover{text-decoration:underline}
+#dashboard-demo .demo-more{margin:14px 0 4px;border-bottom:1px solid #cedacf}
+#dashboard-demo .demo-more summary{padding:12px 0;cursor:pointer;font-weight:640}
+#dashboard-demo .demo-more p{margin-bottom:16px}
+#dashboard-demo .maya-foot a{min-height:44px}
+#dashboard-demo .maya-body{padding-bottom:16px}
+@media(max-width:710px){
+ #dashboard-demo .maya-path [role=tab]{font-size:clamp(12px,3.3vw,14px)}
+ #dashboard-demo .maya-body .maya-lead img{object-position:50% 24%;height:112px}
+ #dashboard-demo .maya-body h2{font-size:31px}
+ #dashboard-demo .demo-actions{gap:0;margin-top:8px}
+ #dashboard-demo .maya-timing dd small{display:block;margin-left:0;font-size:13px}
+ #dashboard-demo .maya-body .maya-timing{margin-top:14px}
+ #dashboard-demo .maya-body .maya-timing dl{margin:11px 0}
+ #dashboard-demo .maya-timing p{font-size:14px}
+ #dashboard-demo .maya-body .maya-lead p{font-size:15px}
+ #dashboard-demo .maya-path{margin-bottom:12px}
+ #dashboard-demo .maya-foot small{font-size:12px}
+}
+@media(max-height:580px){#dashboard-demo .maya-body .maya-lead img{display:none}#dashboard-demo .maya-lead{grid-template-columns:1fr}}

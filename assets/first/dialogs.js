@@ -27,7 +27,14 @@ document.getElementById('choose-path').addEventListener('click',()=>{
  d.querySelectorAll('[data-next]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.next)));
  link.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();const index=Number(link.dataset.tab)||0;select(index,false);link.focus({preventScroll:true});d.onclose=()=>link.focus({preventScroll:true});d.showModal();d.querySelectorAll('.maya-body')[index].scrollTop=0;
+  e.preventDefault();const index=Number(link.dataset.tab)||0;
+  if(d.id==='dashboard-demo'){
+   const a=d.querySelector('.maya-foot a');
+   a.href=index===1?'https://app.pymtw.com/dashboard/goals.html':'https://app.pymtw.com/dashboard/start.html';
+   a.textContent=index===1?'Choose my 2027 goals →':'Build my free plan →';
+   d.querySelectorAll('details').forEach(detail=>detail.open=false);
+  }
+  select(index,false);link.focus({preventScroll:true});d.onclose=()=>link.focus({preventScroll:true});d.showModal();d.querySelectorAll('.maya-body')[index].scrollTop=0;
  });
  d.querySelector('.maya-head button').onclick=()=>d.close();
  d.onclick=e=>{if(e.target===d)d.close()};
