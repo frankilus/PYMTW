@@ -36,6 +36,44 @@ const briefHistory = {
         "source": "Federal Reserve Financial Services · FedACH schedule",
         "url": "https://www.frbservices.org/about/holiday-schedules#fedach-holiday"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-dec24-close",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin fell more than $1,000 after stocks closed early",
+        "summary": "On Coinbase, bitcoin traded at $49,582 just before 1 p.m. Eastern and $48,567 just before 4 p.m. That’s a 2.0% drop in three hours, though still above this morning’s $48,274.",
+        "takeaway": "Comparing a bitcoin fund with bitcoin itself? Line up the timestamps first. A share price from the early close won’t reflect that afternoon drop.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-24T17:00:00Z&amp;end=2026-12-24T21:00:00Z"
+      },
+      {
+        "id": "treasury-dec24-gap",
+        "thread": "treasury-curve-dec16",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "What nine extra years buy a saver this Christmas Eve",
+        "summary": "Thursday’s U.S. Treasury yields were 4.77% for one year and 5.04% for ten years. The gap narrowed to 0.27 percentage points from 0.28 on Wednesday.",
+        "takeaway": "A shorter term gives you the money back sooner, but the rate available next year could be lower. With a longer term, you risk selling at a loss if you need cash early.",
+        "source": "U.S. Treasury · daily yields",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026"
+      },
+      {
+        "id": "nyse-dec24-close",
+        "thread": "nyse-christmas-2026",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "The next regular NYSE session is Monday",
+        "summary": "Regular stock trading ended at 1 p.m. Eastern today. The NYSE is closed for Christmas on Friday and resumes regular trading Monday, December 28 at 9:30 a.m. Eastern.",
+        "takeaway": "If you placed an order near the early close, check whether it filled, expired or remains open before submitting another one.",
+        "source": "NYSE · trading hours and holidays",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+      }
     ]
   },
   "2026-12-23": {
