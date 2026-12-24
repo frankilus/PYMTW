@@ -1,21 +1,66 @@
-
-:host([hidden]){display:none}:host{all:initial;position:fixed;z-index:1200;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));font:16px/1.5 Arial;color:#113f34}
+/* Ask stays beside the end of the content. Only the open dialog overlays it. */
+:host{
+ all:initial;display:flex;box-sizing:border-box;position:static;clear:both;
+ align-items:center;justify-content:center;gap:clamp(14px,2vw,24px);
+ width:100%;padding:23px max(28px,5%);background:#edf2ea;
+ border-top:1px solid #dbe2d7;color:#153f34;font:16px/1.5 DMNav,Arial,sans-serif
+}
+:host([hidden]){display:none!important}
+#prompt{font-weight:550;line-height:1.36;letter-spacing:-.016em;text-wrap:balance}
+#open{
+ display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;
+ box-sizing:border-box;min-height:46px;padding:10px 18px;white-space:nowrap;
+ color:#fff;background:#153f34;border:1px solid #153f34;border-radius:32px;
+ font:680 15px/1.35 DMNav,Arial,sans-serif;box-shadow:none;touch-action:manipulation
+}
+#open:hover{background:#285b4c}
+#open:focus-visible{outline:3px solid #9a4f1b;outline-offset:4px}
+@media(max-width:540px){
+ :host{justify-content:space-between;gap:14px;padding:20px 29px 20px max(21px,5.65vw)}
+ #prompt{font-size:15px}
+ #open{font-size:14px;padding-inline:14px;gap:7px}
+}
+@media(max-width:359px){
+ :host{gap:10px;padding-inline:18px 28px}
+ #open{font-size:13px;padding-inline:12px}
+}
+@media(max-width:299px){:host{flex-wrap:wrap;justify-content:center;text-align:center}}
+@media print{:host{display:none!important}}
 *{box-sizing:border-box}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:10px 14px}button:focus-visible,a:focus-visible{outline:3px solid #b35823}
-#open,#send{background:#153f34;color:white;border-radius:28px;font-weight:bold;font-size:14px;box-shadow:0 3px 18px #102c261a}
-#open{display:flex;gap:8px;align-items:center;border:1px solid #fff9}
-dialog{position:fixed;inset:auto 16px calc(14px + env(safe-area-inset-bottom)) auto;margin:0;width:min(410px,calc(100vw - 32px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#fffcf6;border:1px solid #ced9cb;box-shadow:0 12px 50px #17352833;border-radius:22px;padding:22px;color:#153f34}
-dialog::backdrop{background:#112b252b}header,form{display:flex;justify-content:space-between;align-items:center;gap:8px}h2{font:29px Georgia;margin:0}#close{font-size:24px;background:#edf0e9;line-height:1;border-radius:50%;padding:8px 13px}
+#send{background:#153f34;color:white;border-radius:28px;font-weight:bold;font-size:14px;box-shadow:0 3px 18px #102c261a}
+/* The title and close action have their own row, even with the keyboard up. */
+dialog{
+ --gap:16px;--gutter:22px;--base:max(var(--gap),env(safe-area-inset-bottom));
+ position:fixed;inset:auto max(var(--gap),env(safe-area-inset-right)) calc(var(--lift,0px) + var(--base)) auto;
+ margin:0;padding:0;overflow:hidden;overscroll-behavior:contain;
+ width:min(410px,100% - var(--gap)*2);max-width:calc(100% - 2*var(--gap));
+ max-height:min(710px,88vh);max-height:min(710px,var(--visible,100dvh) - var(--base) - max(var(--gap),env(safe-area-inset-top)));
+ background:#fffcf6;border:1px solid #ced9cb;box-shadow:0 12px 50px #17352833;
+ border-radius:22px;color:#153f34
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#112b252b}
+header,form{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{flex:none;padding:14px var(--gutter) 10px;border-bottom:1px solid #e5e7dc}
+h2{font:400 28px/1.15 Vista,Georgia,serif;letter-spacing:-.035em;margin:0}
+#close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#edf0e9;line-height:1;font-size:24px}
+#guide-body{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px;padding:4px var(--gutter) var(--gutter)}
+#guide-body :focus-visible{outline-offset:1px}
+#guide-body form{scroll-margin-block:6px}
+@media(max-width:420px){
+ dialog{--gap:11px;--gutter:16px}
+ header{padding-block:11px}
+ h2{font-size:26px}
+}
+@media(max-height:530px){
+ dialog{--gap:8px;--gutter:14px}
+ header{padding-block:6px}
+ h2{font-size:23px}
+ #guide-body #topics button{padding-block:9px}
+}
 p{margin:12px 0}small{display:block;font-size:13px;color:#526158;margin-top:10px}#topics button{display:block;width:100%;border-top:1px solid #d9dfd5;text-align:left;font-size:15px;padding:12px 0}#topics button:hover{text-decoration:underline}
 input{width:100%;min-width:0;padding:12px;border-radius:12px;border:1px solid #96a69f}a{color:#164939}#reply:not(:empty){background:#eaf0e6;padding:16px;border-radius:12px;margin:12px 0}#reply a{display:block;margin-top:9px;font-weight:bold}
-@media(max-width:600px){:host{right:8px;bottom:calc(10px + env(safe-area-inset-bottom))}#open{padding:11px 12px;font-size:13px}}
-@media print{:host{display:none}}
-
-:host([hidden]){display:none!important}
-dialog{max-height:min(88dvh,710px)}
-#open:has(+dialog[open]){visibility:hidden}
-@media(max-width:650px){:host{bottom:calc(14px + env(safe-area-inset-bottom))}}
 #topics button{line-height:1.38}
-@media(max-height:530px){dialog{max-height:94dvh;bottom:3dvh;padding:14px}#topics button{padding:7px 0}}
 #engine{color:#165343;background:#ebf1e5;font:600 13px/1.4 Arial;border-radius:24px;padding:8px 13px;margin-top:9px}
 #engine:disabled{color:#526158;cursor:default}
 #send{white-space:nowrap}
@@ -24,7 +69,7 @@ dialog{max-height:min(88dvh,710px)}
 #rating button{padding:7px 10px;border:1px solid #b2c7b9;border-radius:14px;margin-left:4px}
 #reply{overflow-wrap:anywhere}
 #again{display:none;padding:10px 0 0;text-decoration:underline;font-size:14px}
-dialog:has(#reply:not(:empty)) :is(#topics,header~p){display:none}
+dialog:has(#reply:not(:empty)) :is(#topics,#guide-body>p){display:none}
 dialog:has(#reply:not(:empty)) #again{display:block}
 #example{display:block;margin-top:12px;border:1px solid #aac1ae;background:#fffdf7;padding:8px 12px;border-radius:20px;font:600 14px Arial}
 #thread:not([hidden]){display:flex;align-items:center;gap:10px;margin:13px 0 0;color:#225447;font:600 13px/1.35 Arial}

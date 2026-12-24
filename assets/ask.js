@@ -126,8 +126,8 @@ const privateView=/^\/(dashboard|my|library|reminders|tools)\//.test(page)
 const isBitcoin=!!document.querySelector('[data-route]')&&!related[page]||page==='/bitcoin/'
 const host=document.createElement('pymtw-ask')
 const root=host.attachShadow({mode:'open'})
-root.innerHTML=`<link rel="stylesheet" href="/assets/ask.css"><button id="open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 2h14v12H9l-5 4v-4H3zM6 6h8M6 10h5"/></svg>Ask PYMTW</button>
-<dialog aria-labelledby="title"><header><h2 id="title">Ask PYMTW</h2><button id="close" aria-label="Close guide">×</button></header><p>What would you like to understand?</p><div id="topics"></div><div role="status" id="reply"></div><form><input aria-label="Your question" maxlength="160" placeholder="Ask about this page…" required autocomplete="off"><button id="send">Ask</button></form><small>Answers from PYMTW guides. Questions stay on this device. Leave out private details and recovery words. Education only.</small></dialog>`
+root.innerHTML=`<link rel="stylesheet" href="/assets/ask.css?v=6edaef062e5d"><span id="prompt">Questions about this page?</span><button type="button" id="open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 2h14v12H9l-5 4v-4H3zM6 6h8M6 10h5"/></svg>Ask PYMTW</button>
+<dialog aria-labelledby="title"><header><h2 id="title">Ask PYMTW</h2><button id="close" aria-label="Close guide">×</button></header><div id="guide-body"><p>What would you like to understand?</p><div id="topics"></div><div role="status" id="reply"></div><form><input aria-label="Your question" maxlength="160" placeholder="Ask about this page…" required autocomplete="off"><button id="send">Ask</button></form><small>Answers from PYMTW guides. Questions stay on this device. Leave out private details and recovery words. Education only.</small></div></dialog>`
 const q=s=>root.querySelector(s),panel=q('dialog'),reply=q('#reply'),input=q('input')
 function show(item){
  input.value=''
@@ -160,7 +160,35 @@ const suggestions=[...new Set(topics)].slice(0,3)
 for(const item of suggestions){
  const btn=document.createElement('button');btn.textContent=item[2];btn.onclick=()=>show(item);q('#topics').append(btn)
 }
-q('#open').onclick=()=>{panel.showModal();panel.scrollTop=0}
+// A software keyboard can reduce the visual viewport without resizing the page.
+const view=window.visualViewport
+const guideBody=q('#guide-body')
+function sizeGuide(){
+ if(!view||view.scale>1.01){
+  panel.style.removeProperty('--visible')
+  panel.style.removeProperty('--lift')
+  return
+ }
+ panel.style.setProperty('--visible',Math.floor(view.height)+'px')
+ panel.style.setProperty('--lift',Math.max(0,innerHeight-view.height-view.offsetTop)+'px')
+ if(root.activeElement===input){
+  const field=input.getBoundingClientRect(),area=guideBody.getBoundingClientRect()
+  if(field.bottom>area.bottom-8)guideBody.scrollTop+=field.bottom-area.bottom+8
+  else if(field.top<area.top+8)guideBody.scrollTop+=field.top-area.top-8
+ }
+}
+q('#open').onclick=event=>{
+ if(event.isTrusted)event.currentTarget.focus({preventScroll:true})
+ panel.showModal()
+ guideBody.scrollTop=0
+ sizeGuide()
+ view?.addEventListener('resize',sizeGuide)
+ view?.addEventListener('scroll',sizeGuide)
+}
+panel.addEventListener('close',()=>{
+ view?.removeEventListener('resize',sizeGuide)
+ view?.removeEventListener('scroll',sizeGuide)
+})
 q('#close').onclick=()=>panel.close()
 panel.onclick=e=>{const r=panel.getBoundingClientRect();if(e.target===panel&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))panel.close()}
 panel.addEventListener('close',()=>{input.value='';reply.replaceChildren()})
@@ -186,7 +214,7 @@ if(liveAI&&!localOnly){
  const send=q('#send'),form=q('form')
  const toggle=document.createElement('button'),note=q('small')
  toggle.type='button';toggle.id='engine';toggle.setAttribute('aria-pressed','false')
- q('header').after(toggle)
+ guideBody.prepend(toggle)
  let connected=false,enabled=false,preference=false,controller=null,version=0
  function render(){
   enabled=connected&&preference&&!privateMode
@@ -881,18 +909,41 @@ function scenarioQuery(raw,t){
  render()
 }
 
+// One page guide, with entry points that never float above the page.
 const style=q('link')
 host.hidden=true
-const sync=()=>{host.hidden=!!document.querySelector('.vid-modal.open,dialog[open],.pymenu[aria-expanded=true]')}
-document.addEventListener('focusin',event=>{
- if(event.target.matches('textarea,input,select,[contenteditable=true]')&&innerWidth<700)host.hidden=true
-})
-document.addEventListener('focusout',event=>{
- if(event.target.matches('textarea,input,select,[contenteditable=true]')&&innerWidth<700)setTimeout(sync,0)
-})
-const observer=new MutationObserver(sync)
-for(const el of document.querySelectorAll('.vid-modal,dialog,.pymenu'))observer.observe(el,{attributes:true,attributeFilter:['class','open','aria-expanded']})
-style.onload=sync
-document.body.append(host)
-if(style.sheet)sync()
+function enableGuide(){
+ if(!host.hidden)return
+ host.hidden=false
+ const menu=document.querySelector('.pytop #more-links')
+ if(!menu)return
+ const entry=document.createElement('button')
+ entry.type='button'
+ entry.dataset.askEntry=''
+ entry.setAttribute('aria-haspopup','dialog')
+ entry.textContent='Ask PYMTW'
+ // Keep the same conversation symbol in both entry points. The navigation
+ // resets the size and stroke of icons nested in a button.
+ const icon=q('#open svg').cloneNode(true)
+ Object.assign(icon.style,{width:'18px',height:'18px',fill:'none',stroke:'currentColor',strokeWidth:'1.4',marginInlineStart:'9px',verticalAlign:'-4px',display:'inline-block'})
+ entry.append(icon)
+ entry.onclick=()=>{
+  // Close the active menu before the native dialog takes focus. On return
+  // the visible Menu or More button is the focus target, not a hidden item.
+  const trigger=document.querySelector('.pytop :is(.show-menu,.show-more)[aria-expanded="true"]')
+  trigger?.click()
+  trigger?.focus({preventScroll:true})
+  q('#open').click()
+ }
+ menu.prepend(entry)
+}
+function mountGuide(){
+ const footer=document.querySelector('footer.py-footer,footer.closing')
+ if(footer)footer.before(host)
+ else document.body.append(host)
+ if(style.sheet)enableGuide()
+}
+style.onload=enableGuide
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountGuide,{once:true})
+else mountGuide()
 })()
