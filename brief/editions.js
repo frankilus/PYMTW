@@ -1,4 +1,43 @@
 const briefHistory = {
+  "2026-12-24": {
+    "Morning": [
+      {
+        "id": "nyse-dec24-session",
+        "thread": "nyse-christmas-2026",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "The NYSE’s regular stock session ends at 1 p.m. today",
+        "summary": "The New York Stock Exchange closes regular stock trading at 1 p.m. Eastern on Christmas Eve and stays closed Friday. The next regular session is Monday, December 28.",
+        "takeaway": "If you have an order open, check its expiration and whether your broker allows it to trade outside regular hours. A day order may expire earlier than you expect.",
+        "source": "NYSE · trading hours and holidays",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+      },
+      {
+        "id": "btc-dec24-open",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin climbed back above $48,000 overnight",
+        "summary": "Bitcoin traded at $48,274 on Coinbase just before 7 a.m. Eastern Thursday, up 2.4% from $47,141 just before 4 p.m. Wednesday.",
+        "takeaway": "If you follow bitcoin through a fund, check the time on its last share price. Bitcoin can keep moving while the exchange where your fund trades is closed.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-23T20:00:00Z&amp;end=2026-12-24T12:00:00Z"
+      },
+      {
+        "id": "fedach-january-payments",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A New Year’s Day transfer could run into a weekend",
+        "summary": "The Federal Reserve’s service for processing electronic bank transfers, FedACH, pauses at 11:30 p.m. Eastern on December 31. Processing resumes at 5:30 p.m. Eastern on Sunday, January 3.",
+        "takeaway": "Moving money between banks for January rent? Check the delivery date your bank shows before you confirm. Its own cutoff may be earlier, and processing can start before funds are available.",
+        "source": "Federal Reserve Financial Services · FedACH schedule",
+        "url": "https://www.frbservices.org/about/holiday-schedules#fedach-holiday"
+      }
+    ]
+  },
   "2026-12-23": {
     "Morning": [
       {
