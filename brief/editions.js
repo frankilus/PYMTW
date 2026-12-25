@@ -36,6 +36,43 @@ const briefHistory = {
         "source": "NYSE · trading hours and holidays",
         "url": "https://www.nyse.com/markets/hours-calendars"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-dec25-close",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin slipped back below $50,000 on Christmas Day",
+        "summary": "Bitcoin traded at $49,365 on Coinbase just before 4 p.m. Eastern, down 1.9% from $50,312 just before 7 a.m. It was still 1.6% above the same afternoon reading on Christmas Eve.",
+        "takeaway": "Both “down today” and “up over 24 hours” fit those numbers. When comparing a price alert with your account, check where each clock starts.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-24T20:00:00Z&amp;end=2026-12-25T21:00:00Z"
+      },
+      {
+        "id": "nyse-dec25-close",
+        "thread": "nyse-christmas-2026",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Four regular NYSE trading days remain in 2026",
+        "summary": "The NYSE was closed for Christmas. Its remaining regular sessions run Monday, December 28 through Thursday, December 31. Friday, January 1 is another market holiday.",
+        "takeaway": "If you need cash from a brokerage account next week, check when sale proceeds become available to withdraw and how long your bank transfer takes.",
+        "source": "NYSE · trading hours and holidays",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+      },
+      {
+        "id": "bills-dec25-term",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "What three more months offer a saver",
+        "summary": "The Treasury’s latest figures, from Christmas Eve, put the three-month yield at 4.46% and the six-month yield at 4.66%. Both were unchanged from Wednesday. These are annual rates.",
+        "takeaway": "Saving for a spring bill? Compare its due date with the maturity date. The extra 0.20 percentage points a year may matter less than having the cash when you need it.",
+        "source": "U.S. Treasury · daily yields",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026"
+      }
     ]
   },
   "2026-12-24": {
