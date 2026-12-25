@@ -1,4 +1,43 @@
 const briefHistory = {
+  "2026-12-25": {
+    "Morning": [
+      {
+        "id": "btc-christmas-25",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin is back above $50,000 on Christmas morning",
+        "summary": "Bitcoin traded at $50,312 on Coinbase just before 7 a.m. Eastern, up 3.6% from $48,567 just before 4 p.m. on Christmas Eve.",
+        "takeaway": "That gain covers just 15 hours. If your app shows a different percentage, check whether it measures the past 24 hours or starts at midnight.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-24T20:00:00Z&amp;end=2026-12-25T12:00:00Z"
+      },
+      {
+        "id": "fednow-christmas-25",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Can a cash gift reach someone today?",
+        "summary": "The Federal Reserve’s FedNow network supports instant bank payments every day of the year, including Christmas. What you can send depends on the service your bank offers.",
+        "takeaway": "Before promising a same-day gift, look for an instant option and check the arrival time and fee on the confirmation screen.",
+        "source": "Federal Reserve · FedNow",
+        "url": "https://www.federalreserve.gov/paymentsystems/fednow_about.htm"
+      },
+      {
+        "id": "nyse-christmas-25",
+        "thread": "nyse-christmas-2026",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Wall Street takes Christmas Day off",
+        "summary": "The NYSE is closed today. Its next regular stock session starts Monday, December 28 at 9:30 a.m. Eastern.",
+        "takeaway": "Reviewing your portfolio over breakfast? Check the date beside each quote. A flat line today may simply mean there’s no new trade to display.",
+        "source": "NYSE · trading hours and holidays",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+      }
+    ]
+  },
   "2026-12-24": {
     "Morning": [
       {
