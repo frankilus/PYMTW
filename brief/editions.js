@@ -1,4 +1,42 @@
 const briefHistory = {
+  "2026-12-26": {
+    "Morning": [
+      {
+        "id": "target-returns-26",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Target\u2019s holiday return clock starts today",
+        "summary": "For qualifying purchases made November 1 through December 24, Target gives Apple and Beats buyers until January 8. Other eligible electronics and entertainment items can go back through January 24.",
+        "takeaway": "Two pairs of headphones under the same tree could have different deadlines. Check the brand on the box before setting a reminder.",
+        "source": "Target \u00b7 2026 holiday policy",
+        "url": "https://corporate.target.com/press/fact-sheet/2026/11/holiday-shopping-information"
+      },
+      {
+        "id": "btc-rebound-26",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin dipped below $49,000 overnight, then recovered most of the drop",
+        "summary": "Coinbase recorded a low of $48,620 after Friday\u2019s 4 p.m. Eastern snapshot of $49,365. Just before 7 a.m. Saturday, bitcoin traded at $49,240, down 0.3% from that snapshot.",
+        "takeaway": "An overnight price alert tells you a threshold was crossed. Check the latest quote before using that alert to tally what your holdings are worth.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-25T20:00:00Z&amp;end=2026-12-26T12:00:00Z"
+      },
+      {
+        "id": "apple-box-26",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Before recycling that Apple box, check the barcode",
+        "summary": "Apple\u2019s U.S. online gift return form accepts a product serial number. If you use the order number instead, you\u2019ll also need the UPC, the number under the barcode on the packaging.",
+        "takeaway": "Got a duplicate gift? Keep the box handy while you check eligibility. The serial number route may save you a call to the person who bought it.",
+        "source": "Apple \u00b7 gift returns",
+        "url": "https://www.apple.com/shop/help/returns_refund"
+      }
+    ]
+  },
   "2026-12-25": {
     "Morning": [
       {
