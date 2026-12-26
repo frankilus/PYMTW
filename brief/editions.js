@@ -35,6 +35,42 @@ const briefHistory = {
         "source": "Apple \u00b7 gift returns",
         "url": "https://www.apple.com/shop/help/returns_refund"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-saturday-26",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin gained $168 between breakfast and 4 p.m.",
+        "summary": "Bitcoin traded at $49,408 on Coinbase just before 4 p.m. Eastern, up 0.34% from $49,240 just before 7 a.m. The NYSE’s regular stock market was closed for the weekend.",
+        "takeaway": "If you own a bitcoin fund listed on a U.S. stock exchange, its last regular trade can look frozen while bitcoin moves. Saturday’s 4 p.m. price is a snapshot, not a closing bell.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-26T11:00:00Z&amp;end=2026-12-26T21:00:00Z"
+      },
+      {
+        "id": "target-refund-26",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Where will that Target refund land?",
+        "summary": "Target generally refunds the original payment method. If you paid with a Target GiftCard, the refund comes as a new electronic gift card. Without a receipt or return barcode, an in-store return may result in a merchandise return card.",
+        "takeaway": "Before you count a return toward next month’s bills, check the refund method on the receipt. Store credit won’t reduce a credit card balance.",
+        "source": "Target · refund methods",
+        "url": "https://www.target.com/help/article/000062031"
+      },
+      {
+        "id": "fed-minutes-26",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Wednesday’s Fed headlines will look back three weeks",
+        "summary": "The Federal Reserve plans to publish the minutes of its December 8–9 meeting on Wednesday, December 30 at 2 p.m. Eastern. They summarize the discussion behind the earlier decision.",
+        "takeaway": "If a headline mentions a rate change, check the meeting date before you adjust your budget. Wednesday’s release recounts a vote that already happened.",
+        "source": "Federal Reserve · December calendar",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      }
     ]
   },
   "2026-12-25": {
