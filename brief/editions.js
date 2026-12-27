@@ -1,4 +1,42 @@
 const briefHistory = {
+  "2026-12-27": {
+    "Morning": [
+      {
+        "id": "tuition-dec27",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A January semester can count on your 2026 tax return",
+        "summary": "Paying eligible tuition in December for a term starting in January, February or March 2027 can count toward a 2026 U.S. education credit if you qualify.",
+        "takeaway": "Check the school\u2019s payment record before filing. A December bill paid in January belongs to a different tax year than one paid this week.",
+        "source": "IRS \u00b7 qualified education expenses",
+        "url": "https://www.irs.gov/credits-deductions/individuals/qualified-ed-expenses"
+      },
+      {
+        "id": "btc-dec27-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin crossed $50,000 overnight, then slipped just below it",
+        "summary": "Coinbase trades reached $50,185. Just before 7 a.m. Eastern on Sunday, bitcoin stood at $49,980, up 1.16% from $49,408 just before 4 p.m. Saturday.",
+        "takeaway": "For someone holding 0.01 bitcoin, that $572 move added about $5.72 before fees. Multiply the price change by your share of a coin to see the dollar impact.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-26T20:00:00Z&amp;end=2026-12-27T12:00:00Z"
+      },
+      {
+        "id": "ira-year-dec27",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A traditional IRA gives you more time than New Year\u2019s Eve",
+        "summary": "Eligible savers can generally make a 2026 traditional IRA contribution up to the regular federal filing deadline in 2027. A filing extension adds no extra contribution time.",
+        "takeaway": "If you contribute in January, select the intended tax year and check the confirmation. Otherwise the provider may treat the deposit as a 2027 contribution.",
+        "source": "IRS \u00b7 Publication 590-A",
+        "url": "https://www.irs.gov/publications/p590a"
+      }
+    ]
+  },
   "2026-12-26": {
     "Morning": [
       {
