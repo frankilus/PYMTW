@@ -35,6 +35,43 @@ const briefHistory = {
         "source": "IRS \u00b7 Publication 590-A",
         "url": "https://www.irs.gov/publications/p590a"
       }
+    ],
+    "Closing": [
+      {
+        "id": "btc-sunday-27",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin topped $50,000 again before falling back",
+        "summary": "After trading near $49,980 at 7 a.m. Eastern, bitcoin reached $50,352 on Coinbase. By 4 p.m. it was back at $49,729, down 0.5% from the morning reading.",
+        "takeaway": "Bitcoin trades through the weekend. If you track your portfolio weekly, compare prices at the same time each Sunday.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-27T11:00:00Z&amp;end=2026-12-27T21:00:00Z"
+      },
+      {
+        "id": "spring-aid-27",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Before counting spring tuition, subtract tax-free aid",
+        "summary": "Tax-free scholarships used for tuition reduce the amount eligible for a federal education credit. On a $5,000 tuition bill with $3,000 covered by a tax-free grant, that leaves $2,000 of tuition to consider.",
+        "takeaway": "Match the school’s aid statement to the December payment receipt. The $2,000 is a potential expense. The actual credit depends on your eligibility.",
+        "source": "IRS · qualified education expenses",
+        "url": "https://www.irs.gov/credits-deductions/individuals/qualified-ed-expenses"
+      },
+      {
+        "id": "monday-orders-27",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Thursday’s stock quote won’t lock in Monday’s price",
+        "summary": "The NYSE’s regular session was closed for Christmas and remains closed this Sunday. A market order queued for Monday’s open can fill at a different price from Thursday’s last trade.",
+        "takeaway": "Check the order type before submitting. A buy limit sets the most you’ll pay per share, but the order may never fill.",
+        "source": "FINRA · stock order types",
+        "url": "https://www.finra.org/investors/investing/investment-products/stocks/order-types",
+        "thread": "nyse-christmas-2026"
+      }
     ]
   },
   "2026-12-26": {
