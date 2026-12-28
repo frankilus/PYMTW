@@ -38,6 +38,45 @@ const briefHistory = {
         "source": "Federal Reserve \u00b7 December calendar",
         "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
       }
+    ],
+    "Closing": [
+      {
+        "id": "bills-dec28-results",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "The July bill pays more, but April brings your cash back sooner",
+        "summary": "Monday\u2019s 26-week Treasury bill auction came in at an annualized 4.679%, compared with 4.475% for the 13-week bill. Both settle December 31.",
+        "takeaway": "For $1,000 at maturity, buyers pay $977.20 now for July 1 or $988.97 for April 1. If tuition is due in May, the higher yield comes with a timing problem.",
+        "source": "Treasury \u00b7 26 weeks",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_2.pdf",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_3.pdf",
+        "extraSource": "Treasury \u00b7 13 weeks",
+        "thread": "bills-dec28-auction"
+      },
+      {
+        "id": "btc-dec28-pm",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin recovered part of its overnight drop",
+        "summary": "Bitcoin traded near $48,620 on Coinbase at 4 p.m. Eastern, up 1.07% from 7 a.m. It was still 2.23% below Sunday\u2019s 4 p.m. price of $49,729.",
+        "takeaway": "A green day on one price chart can look red on another. Check when each chart starts measuring the change. Bitcoin trades around the clock.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-28T11:00:00Z&amp;end=2026-12-28T21:00:00Z"
+      },
+      {
+        "id": "two-year-dec28",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "headline": "Why the new two-year Treasury shows two rates",
+        "summary": "Monday\u2019s two-year note sold for about $99.79 per $100 of face value. Its annual interest rate is 4.75%, while its auction yield was 4.864%.",
+        "takeaway": "The interest payments reflect the 4.75% rate. The yield also accounts for the difference between what buyers paid and the $100 Treasury repays at maturity on December 31, 2028.",
+        "source": "Treasury \u00b7 two-year note",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_1.pdf",
+        "date": "Closing"
+      }
     ]
   },
   "2026-12-27": {
