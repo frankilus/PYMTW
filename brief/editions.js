@@ -1,4 +1,45 @@
 const briefHistory = {
+  "2026-12-28": {
+    "Morning": [
+      {
+        "id": "bills-dec28",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Two Monday Treasury auctions, two different deadlines",
+        "summary": "For buyers who accept the auction rate, bids for the 26-week bill close at 11 a.m. Eastern today. The 13-week bill closes an hour later at noon.",
+        "takeaway": "Both bills issue December 31. The shorter one matures April 1 and the longer one July 1. Match the date to your cash needs and check whether your broker closes orders earlier.",
+        "source": "Treasury \u00b7 26 weeks",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261223_3.pdf",
+        "extraUrl": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261223_2.pdf",
+        "extraSource": "Treasury \u00b7 13 weeks",
+        "thread": "bills-dec28-auction"
+      },
+      {
+        "id": "btc-dec28-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin fell below $48,000 overnight",
+        "summary": "Bitcoin dipped to $47,646 on Coinbase before recovering to $48,105 just before 7 a.m. Eastern. That was still 3.27% below Sunday\u2019s 4 p.m. reading of $49,729.",
+        "takeaway": "A 3.27% bitcoin drop has a smaller effect on a mixed portfolio. With 5% in bitcoin at the start and everything else unchanged, the whole account would be down about 0.16%.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-27T20:00:00Z&amp;end=2026-12-28T12:00:00Z"
+      },
+      {
+        "id": "fed-calendar-28",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Christmas Eve data are due today",
+        "summary": "The Federal Reserve moved its December 24 daily and weekly statistical releases to Monday, December 28. Reserve Bank payment services kept their regular Christmas Eve hours.",
+        "takeaway": "Comparing interest rates this week? Look for the date the rate was measured. A number published Monday may describe conditions before Christmas.",
+        "source": "Federal Reserve \u00b7 December calendar",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      }
+    ]
+  },
   "2026-12-27": {
     "Morning": [
       {
