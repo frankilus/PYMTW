@@ -36,6 +36,43 @@ const briefHistory = {
         "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261223_6.pdf",
         "thread": "seven-year-dec29-auction"
       }
+    ],
+    "Closing": [
+      {
+        "id": "home-prices-dec29-pm",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Home prices slipped 0.6% in October",
+        "summary": "U.S. home prices fell 0.6% from September after seasonal adjustment, according to FHFA. They were still 1.5% higher than a year earlier.",
+        "takeaway": "When a listing says prices are up, check the comparison period. A seller can cite a yearly gain even as recent sales cool.",
+        "source": "FHFA \u00b7 October index",
+        "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year"
+      },
+      {
+        "id": "btc-dec29-pm",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin eased below $48,000 by 4 p.m. Eastern",
+        "summary": "Bitcoin traded near $47,902 on Coinbase at 4 p.m., down 0.7% from $48,232 at 7 a.m. Eastern.",
+        "takeaway": "Bitcoin trades around the clock. If you compare it with a U.S. stock fund, use the same end time for both so overnight moves stay separate.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-29T11:00:00Z&amp;end=2026-12-29T21:00:00Z"
+      },
+      {
+        "id": "seven-year-dec29-pm",
+        "thread": "seven-year-dec29-auction",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "The seven-year Treasury auction yielded 4.985%",
+        "summary": "Today\u2019s note pays 4.875% in annual interest on its face value. Buyers paid about $993.57 for each $1,000 due back in December 2033.",
+        "takeaway": "Why is the yield higher than the interest rate? It includes the difference between the discounted price and the full amount repaid at maturity.",
+        "source": "Treasury \u00b7 auction results (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_2.pdf"
+      }
     ]
   },
   "2026-12-28": {
