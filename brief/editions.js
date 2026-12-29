@@ -1,4 +1,43 @@
 const briefHistory = {
+  "2026-12-29": {
+    "Morning": [
+      {
+        "id": "home-prices-dec29",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Today\u2019s home price update looks back to October",
+        "summary": "The Federal Housing Finance Agency is due to publish its monthly house price index today. The latest month it covers is October 2026.",
+        "takeaway": "If you\u2019re making an offer this week, ask for recent sales of similar homes nearby. A national trend can miss a change on your block.",
+        "source": "FHFA \u00b7 release calendar",
+        "url": "https://www.fhfa.gov/data/hpi#ReleaseDates"
+      },
+      {
+        "id": "btc-dec29-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin gave back a move above $49,000",
+        "summary": "Bitcoin reached $49,240 on Coinbase after Monday\u2019s 4 p.m. Eastern reading of $48,620. By 7 a.m. Tuesday it was near $48,232, down 0.8% from that afternoon reading.",
+        "takeaway": "Checking an overnight price alert? Compare its timestamp with your exchange\u2019s trade history. A high for the hour tells you little about the price available when you opened the app.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-28T20:00:00Z&amp;end=2026-12-29T12:00:00Z"
+      },
+      {
+        "id": "seven-year-dec29",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Today\u2019s Treasury note runs through 2033",
+        "summary": "Bids that accept the auction yield for today\u2019s seven-year Treasury note close at noon Eastern. The note issues December 31 and matures December 31, 2033.",
+        "takeaway": "Compare that maturity with the date you expect to need the money. Selling early could mean taking less than you paid.",
+        "source": "Treasury \u00b7 seven-year note",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261223_6.pdf",
+        "thread": "seven-year-dec29-auction"
+      }
+    ]
+  },
   "2026-12-28": {
     "Morning": [
       {
