@@ -30,6 +30,8 @@
 <script defer src="/assets/first/dialogs.js?v=b409326bf125"></script>
 <script defer src="/assets/first/graph.js?v=ab3a8efb3afd"></script>
 <script defer src="/assets/first/payday.js?v=5da8a58ed2b5"></script>
+<link rel="stylesheet" href="/assets/reader.css?v=1">
+<script defer src="/assets/reader.js?v=1"></script>
 </head>
 <body class="welcome">
 <a href="#main" class="skip">Skip to content</a>
@@ -69,10 +71,10 @@
         <h1 id="hero-title">You work hard<br>for your money.<em>Make it work for you.</em></h1>
         <p class="deck">See what’s left after bills each payday. Track your goals and net worth in one simple dashboard, with Bitcoin if you choose.</p>
         <div class="launch">
-          <a class="main-action start-plan" href="https://app.pymtw.com/dashboard/start.html">Build my free plan <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+          <a class="main-action start-plan" href="https://app.pymtw.com/dashboard/roadmap.html?from=home">Build my free plan <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
           <a class="text-link peek-plan" aria-haspopup="dialog" aria-controls="maya-plan" href="https://app.pymtw.com/dashboard/quick.html?focus=bills&amp;example=maya">See an example</a>
         </div>
-        <p class="start-note">No email or bank login needed to start.</p>
+        <p class="start-note">Five quick questions. No email or bank login needed.</p>
       </div>
       <a id="watch-intro" href="/payday/story/mobile.mp4" data-stream="/payday/story/web.mp4" data-hd="/payday/story/web.mp4" aria-label="Watch our story, Did I Grow? 2 minutes 50 seconds" aria-haspopup="dialog" aria-controls="intro-player">
           <span class="story-still"><img src="/payday/story/family.jpg" width="448" height="252" alt=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg></span>
@@ -80,6 +82,10 @@
         </a>
     </div>
   </section>
+
+  <div class="wrap" style="padding:20px 0;text-align:center;font-size:15px;line-height:1.55;color:#385c4d">
+    Built by <a href="/about.html" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Frank W. Jerome</a>, MBA in Finance, with experience in credit risk on Wall Street.
+  </div>
 
   <section class="demo" aria-labelledby="demo-title">
     <div class="wrap demo-split">
@@ -194,8 +200,8 @@
   <section id="newsletters" aria-labelledby="newsletter-title">
     <div class="wrap letters">
       <div><p class="rubric">A note from Frank W. Jerome</p><h2 id="newsletter-title">The <em>Long Game</em></h2>
-      <p>Personal finance on Tuesdays. Bitcoin on Fridays.</p></div>
-      <div><a class="main-action" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+      <p>One practical money idea on Tuesdays.<br>Bitcoin in plain English on Fridays.</p></div>
+      <div><a class="main-action" data-long-game="home" href="https://pymtw.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
         <details class="archive"><summary>Read recent issues</summary><div class="latest-issues"><a class="issue" href="https://pymtw.beehiiv.com/p/the-long-game-80e9227b984c322f" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-29">December 29, 2026</time><span>You worked Christmas. Does that count as overtime?</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/the-long-game-05383558e7e1201e" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-25">December 25, 2026</time><span>The Christmas gift your children won’t appreciate for 20 years</span></a><a class="issue" href="https://pymtw.beehiiv.com/p/the-long-game-563fc6ad72611604" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-22">December 22, 2026</time><span>Did your child just become a SpaceX shareholder?</span></a><a class="text-link archive-link" href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener noreferrer">Read past issues <span aria-hidden="true">→</span></a></div><a href="https://pymtw.beehiiv.com/archive" target="_blank" rel="noopener noreferrer">All issues ↗</a></details></div>
     </div>
   </section>
@@ -331,7 +337,7 @@
  <section class="maya-timing"><h3>A five-minute handoff check</h3><p>Maya asks her sister to use the instructions to find the next payment, check whether it’s automatic and locate the provider’s contact details.</p><dl><dt>Before adding the missing contact</dt><dd>2 of 3 found</dd><dt>After updating the instructions</dt><dd>3 of 3 found</dd></dl><p>Her sister can now find the answers. The list doesn’t grant account access or authority to act. Maya keeps passwords, PINs and recovery phrases out of the instructions.</p></section>
  <button type="button" class="maya-next" data-next="0">← Back to Keep</button>
  </div>
-    <div class="maya-foot"><small>Fictional example · Your plan stays separate</small><a href="https://app.pymtw.com/dashboard/start.html">Build my free plan →</a></div>
+    <div class="maya-foot"><small>Fictional example · Your plan stays separate</small><a href="https://app.pymtw.com/dashboard/roadmap.html?from=home">Build my free plan →</a></div>
   </div>
 </dialog>
 <dialog id="dashboard-demo" aria-label="Sample dashboard">

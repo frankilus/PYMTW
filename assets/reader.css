@@ -1,0 +1,40 @@
+/* The Long Game lives in the existing editorial sections. */
+.letters .py-read,.newsletter .py-read,.brief-end .py-read{
+  --read-ink:#143e32;--read-muted:#385a4f;--read-key:#143e32;--read-text:#fffaf0;
+  font:inherit;font-size:16px;line-height:1.5;width:100%;max-width:470px;margin:0;text-align:left;
+  min-width:0;display:block;color:var(--read-ink);padding:0;border:0;background:none;box-shadow:none
+}
+.letters .py-read{--read-ink:#fffaf0;--read-muted:#e1eadf;--read-key:#f9e7bf;--read-text:#113b30}
+#newsletters .letters>div+div:has(.py-read),#newsletter .letters>.subscribe:has(.py-read){
+ display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:min(100%,456px);min-width:0;flex-shrink:1;text-align:left}
+#newsletters .letters:has(.py-read)>div:first-child,#newsletter .letters:has(.py-read)>div:first-child{max-width:444px}
+.newsletter .newsletter-inner:has(.py-read){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,56px)}
+.newsletter .newsletter-inner:has(.py-read) .newsletter-copy{min-width:0;width:auto}
+.newsletter .newsletter-inner:has(.py-read) h2{max-width:none}
+.brief-end:has(.py-read){gap:26px;scroll-margin-top:100px}
+.brief-end:has(.py-read)>div:first-child{flex:1 1 235px}
+.brief-end .py-read{flex:1 1 380px}
+form.py-read *{box-sizing:border-box}
+form.py-read label{display:block;font:inherit;font-size:14px;font-weight:600;color:var(--read-ink);margin:0 0 7px;letter-spacing:0;text-transform:none;text-align:left}
+form.py-read .py-read-row{width:100%;display:flex;align-items:stretch;gap:9px;flex-wrap:wrap}
+form.py-read .py-read-row :is(input,button){margin:0;box-shadow:none;border:1px solid transparent;letter-spacing:0;font:inherit;line-height:1.25;min-height:50px;max-width:100%;transition:background .15s}
+form.py-read .py-read-row input{flex:1 1 183px;min-width:0;width:100%;height:50px;background:white;color:#173f33;font-size:16px;font-weight:450;border-radius:13px;border-color:#819a8b;padding:12px 15px;appearance:none}
+form.py-read .py-read-row input::placeholder{color:#596d62}
+form.py-read .py-read-row button{flex:1 0 auto;font-size:15px;font-weight:650;border-radius:36px;padding:12px 20px;cursor:pointer;color:var(--read-text);background:var(--read-key);text-align:center;white-space:normal}
+form.py-read .py-read-row button:hover{filter:brightness(.93)}
+form.py-read :is(input,button,a):focus-visible{outline:3px solid var(--read-ink);outline-offset:3px}
+form.py-read .py-read-row :disabled{cursor:wait}
+form.py-read small{display:block;margin:8px 0 0;font:inherit;font-size:13px;line-height:1.55;color:var(--read-muted)}
+form.py-read small a,form.py-read div[role] a{display:inline;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:0}
+form.py-read div[role]{display:block;font-size:15px;color:var(--read-ink);margin:11px 0 0;max-width:42ch;overflow-wrap:anywhere}
+form.py-read div[role]:empty{display:none}
+form.py-read.py-read-complete :is(.py-read-row,label,small){display:none}
+form.py-read.py-read-complete div[role]{font-size:16px;margin:0;line-height:1.55}
+form.py-read.py-read-complete div[role] strong{display:block;margin:0 0 6px;color:inherit;font:inherit;font-weight:700;font-size:19px}
+@media(max-width:880px){
+ #newsletters .letters:has(.py-read),#newsletter .letters:has(.py-read){display:block}
+ #newsletters .letters>div+div:has(.py-read),#newsletter .letters>.subscribe:has(.py-read){margin-top:22px}
+ .newsletter .newsletter-inner:has(.py-read){grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(max-width:480px){form.py-read .py-read-row button{width:100%}}
+@media print{form.py-read,.newsletter:has(.py-read),.brief-end:has(.py-read){display:none!important}}

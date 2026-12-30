@@ -71,6 +71,8 @@
       ${item.extraUrl ? `<a class="citation" href="${item.extraUrl}">${item.extraSource} ↗</a>` : ''}</div></article>`;
   }
 
+  const signup = `<div id="newsletter" class="brief-end"><div><strong>The Long Game</strong><p>One practical money idea on Tuesdays.<br>Bitcoin in plain English on Fridays.</p></div>
+      <a data-long-game="brief" href="https://pymtw.beehiiv.com/subscribe">Subscribe free ↗</a></div>`;
   function featuredTool() {
     const titles = display.map(s => s.headline).join(' ');
     const tool = active === 'Bitcoin'
@@ -88,8 +90,7 @@
       <small>Free tool</small><h2>${tool[1]}</h2><p>${tool[2]}</p>
       <a href="/tools/${tool[0]}/">Explore ${tool[1]} →</a></div>
       <img loading="lazy" src="${active === 'Bitcoin' ? '/assets/bitcoin-home/bridge-small.webp' : '/tools/v7/lighthouse-small.webp'}" alt=""></aside>
-      <div class="brief-end"><div><strong>The Long Game</strong><p>Personal finance on Tuesdays. Bitcoin on Fridays.</p></div>
-      <a href="https://pymtw.beehiiv.com/subscribe">Subscribe free ↗</a></div>`;
+      ${signup}`;
   }
 
   const filtered = (full ? stories : latest).filter(item => active === 'All' || item.topic === active);
@@ -127,7 +128,7 @@
         <button type="reset">Clear</button>
       </form>
       <p role="status"></p><div class="results"></div></section>`);
-    const form = brief.querySelector('form');
+    const form = brief.querySelector('.archive-panel form');
     const search = form.querySelector('input');
     const normalize = text => text.toLowerCase().replace(/[()’',]/g,'');
     function render() {
@@ -143,7 +144,7 @@
         unique.add(item.headline);
         return true;
       });
-      brief.querySelector('[role=status]').textContent = browsing && !matches.length ? 'This is the earliest edition. Search above to explore all dates.' : matches.length ?
+      brief.querySelector('.archive-panel [role=status]').textContent = browsing && !matches.length ? 'This is the earliest edition. Search above to explore all dates.' : matches.length ?
         matches.length + (matches.length === 1 ? ' story' : ' stories') : 'No matches. Try another keyword or clear the filters.';
       const resultDates = browsing ? dates.filter(date => date < day).slice(0,3) : dates;
       brief.querySelector('.results').innerHTML = resultDates.map(date => {
@@ -157,6 +158,13 @@
     form.oninput = render;
     form.onreset = () => requestAnimationFrame(render);
     render();
+    if(archive)brief.insertAdjacentHTML('beforeend', signup);
+    if(brief.querySelector('[data-long-game]')){
+      const css=document.createElement('link'),js=document.createElement('script');
+      css.rel='stylesheet';css.href='/assets/reader.css?v=1';
+      js.src='/assets/reader.js?v=1';
+      document.head.append(css,js);
+    }
   }
   const target = document.getElementById(location.hash.slice(1));
   if (target && brief.contains(target)) target.scrollIntoView();
