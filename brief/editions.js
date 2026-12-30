@@ -37,6 +37,44 @@ const briefHistory = {
         "source": "Federal Reserve \u00b7 release calendar",
         "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
       }
+    ],
+    "Closing": [
+      {
+        "id": "bill-dec30-pm",
+        "thread": "bill-dec30-auction",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "What $1,000 due in May cost at auction",
+        "summary": "Today\u2019s 17-week Treasury bill sold for about $985.36 per $1,000 of face value. It issues January 5 and pays $1,000 on May 4.",
+        "takeaway": "That works out to about $14.64 before tax if you hold to maturity. Compare that dollar amount with what the same cash could earn in savings over those 17 weeks.",
+        "source": "Treasury \u00b7 auction results (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261230_1.pdf"
+      },
+      {
+        "id": "btc-dec30-pm",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin slipped during the day but held part of its overnight gain",
+        "summary": "Bitcoin traded near $48,217 on Coinbase at 4 p.m. Eastern. That was down 0.8% from 7 a.m. but up 0.7% from Tuesday at 4 p.m.",
+        "takeaway": "Two price alerts can point in opposite directions and both be right. Look at the start time each app uses before comparing the moves.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-30T11:00:00Z&amp;end=2026-12-30T21:00:00Z"
+      },
+      {
+        "id": "fed-dec30-pm",
+        "thread": "fed-december",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Most Fed officials saw room for further rate hikes",
+        "summary": "Minutes released today show that almost all participants at the December 8\u20139 meeting thought more increases would likely be appropriate if the economy unfolded as they expected. They set no timetable for another hike.",
+        "takeaway": "If you\u2019re weighing a fixed loan against a variable one, ask the lender to show the monthly payment if rates rise. Check whether that amount still fits your budget.",
+        "source": "Federal Reserve \u00b7 December minutes",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm"
+      }
     ]
   },
   "2026-12-29": {
