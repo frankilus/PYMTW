@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-30": {
+    "Morning": [
+      {
+        "id": "bill-dec30-am",
+        "thread": "bill-dec30-auction",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Today\u2019s 17-week Treasury bill pays back in May",
+        "summary": "The Treasury closes bids that accept the auction rate at 11 a.m. Eastern today. The bill issues January 5 and matures May 4.",
+        "takeaway": "Setting cash aside for an April expense? This bill comes due too late. Getting the money sooner could mean selling at a lower price.",
+        "source": "Treasury \u00b7 auction notice (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261229_2.pdf"
+      },
+      {
+        "id": "btc-dec30-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin recovered above $48,600 overnight",
+        "summary": "Bitcoin rose 1.5% on Coinbase from $47,902 at 4 p.m. Eastern Tuesday to $48,626 at 7 a.m. Wednesday. It reached $48,940 along the way.",
+        "takeaway": "If you own a bitcoin fund that trades on a U.S. exchange, yesterday\u2019s closing price won\u2019t reflect that overnight move. Check the current quote before placing an order.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-29T20:00:00Z&amp;end=2026-12-30T12:00:00Z"
+      },
+      {
+        "id": "fed-dec30-am",
+        "thread": "fed-december",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "What to look for in the Fed\u2019s minutes at 2 p.m.",
+        "summary": "The Fed voted unanimously in December to raise its target range to 4%\u20134.25%. Today\u2019s minutes are due at 2 p.m. Eastern and may show where officials differed despite that vote.",
+        "takeaway": "Listen for what would change their minds about another increase. If you carry a variable-rate balance, check your statement for the rate you\u2019re paying now before budgeting for any change.",
+        "source": "Federal Reserve \u00b7 release calendar",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      }
+    ]
+  },
   "2026-12-29": {
     "Morning": [
       {
