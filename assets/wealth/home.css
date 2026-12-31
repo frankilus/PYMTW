@@ -139,6 +139,10 @@ button.month[aria-pressed=true]{font-weight:790;color:var(--line)}
 .foot-bio>div{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);margin-top:20px}
 .foot-bio>div img{border-radius:50%}
 .foot-bio p a,.fine a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#809289}
+/* Leave the fixed guide a clear corner alongside the last footer link. */
+@media screen and (min-width: 540px){
+ .closing .fine>a{margin-inline-end:max(0px,calc(192px + 50% - 50vw))}
+}
 .fine{padding-block:26px 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start;border-top:1px solid var(--edge);color:#50655a;font-size:13px;line-height:1.6}
 :is(#maya-plan,#dashboard-demo) :is(h2,h3){font-family:var(--display)}
 .maya-head button{flex:none}

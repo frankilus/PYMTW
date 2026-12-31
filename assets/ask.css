@@ -1,30 +1,37 @@
-/* Ask stays beside the end of the content. Only the open dialog overlays it. */
+/* Keep the page guide in reach without reserving space above the footer. */
 :host{
- all:initial;display:flex;box-sizing:border-box;position:static;clear:both;
- align-items:center;justify-content:center;gap:clamp(14px,2vw,24px);
- width:100%;padding:23px max(28px,5%);background:#edf2ea;
- border-top:1px solid #dbe2d7;color:#153f34;font:16px/1.5 DMNav,Arial,sans-serif
+ all:initial;display:block;position:fixed;z-index:1100;
+ right:calc(22px + env(safe-area-inset-right,0px));
+ bottom:calc(22px + env(safe-area-inset-bottom,0px));
+ font:16px/1.5 DMNav,Arial,sans-serif;color:#153f34;pointer-events:none
 }
 :host([hidden]){display:none!important}
-#prompt{font-weight:550;line-height:1.36;letter-spacing:-.016em;text-wrap:balance}
+#open,dialog,dialog::backdrop{pointer-events:auto}
 #open{
- display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;
- box-sizing:border-box;min-height:46px;padding:10px 18px;white-space:nowrap;
- color:#fff;background:#153f34;border:1px solid #153f34;border-radius:32px;
- font:680 15px/1.35 DMNav,Arial,sans-serif;box-shadow:none;touch-action:manipulation
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:11px 18px 11px 16px;white-space:nowrap;
+ background:#144636;color:#fffdf5;border:1px solid #ffffffe0;border-radius:32px;
+ font:680 15px/1.3 DMNav,Arial,sans-serif;letter-spacing:-.01em;touch-action:manipulation;
+ box-shadow:0 2px 5px #092e241a,0 6px 22px #092e2433
 }
-#open:hover{background:#285b4c}
-#open:focus-visible{outline:3px solid #9a4f1b;outline-offset:4px}
-@media(max-width:540px){
- :host{justify-content:space-between;gap:14px;padding:20px 29px 20px max(21px,5.65vw)}
- #prompt{font-size:15px}
- #open{font-size:14px;padding-inline:14px;gap:7px}
+#open svg{flex:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#open:focus-visible{outline:3px solid #a64d1d;outline-offset:3px;box-shadow:0 0 0 6px #fffaf1}
+@media(hover:hover) and (pointer:fine){
+ #open:hover{background:#205946;box-shadow:0 3px 6px #092e241a,0 9px 26px #092e2438}
 }
-@media(max-width:359px){
- :host{gap:10px;padding-inline:18px 28px}
- #open{font-size:13px;padding-inline:12px}
+@media(prefers-reduced-motion:no-preference){
+ #open{transition:background-color .16s,box-shadow .16s,transform .16s}
+ @media(hover:hover) and (pointer:fine){#open:hover{transform:translateY(-2px)}}
+ #open:active{transform:translateY(1px)}
 }
-@media(max-width:299px){:host{flex-wrap:wrap;justify-content:center;text-align:center}}
+@media(max-width:640px),(max-height:490px){
+ :host{
+  right:calc(12px + env(safe-area-inset-right,0px));
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))
+ }
+ #open{min-height:44px;font-size:14px;gap:7px;padding:10px 14px 10px 12px}
+}
+:host([data-paused]) #open,#open:has(+ dialog[open]){visibility:hidden;pointer-events:none}
 @media print{:host{display:none!important}}
 *{box-sizing:border-box}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:10px 14px}button:focus-visible,a:focus-visible{outline:3px solid #b35823}
 #send{background:#153f34;color:white;border-radius:28px;font-weight:bold;font-size:14px;box-shadow:0 3px 18px #102c261a}

@@ -126,7 +126,7 @@ const privateView=/^\/(dashboard|my|library|reminders|tools)\//.test(page)
 const isBitcoin=!!document.querySelector('[data-route]')&&!related[page]||page==='/bitcoin/'
 const host=document.createElement('pymtw-ask')
 const root=host.attachShadow({mode:'open'})
-root.innerHTML=`<link rel="stylesheet" href="/assets/ask.css?v=6edaef062e5d"><span id="prompt">Questions about this page?</span><button type="button" id="open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 2h14v12H9l-5 4v-4H3zM6 6h8M6 10h5"/></svg>Ask PYMTW</button>
+root.innerHTML=`<link rel="stylesheet" href="/assets/ask.css?v=22c75318ccb8"><button type="button" id="open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 2h14v12H9l-5 4v-4H3zM6 6h8M6 10h5"/></svg>Ask PYMTW</button>
 <dialog aria-labelledby="title"><header><h2 id="title">Ask PYMTW</h2><button id="close" aria-label="Close guide">×</button></header><div id="guide-body"><p>What would you like to understand?</p><div id="topics"></div><div role="status" id="reply"></div><form><input aria-label="Your question" maxlength="160" placeholder="Ask about this page…" required autocomplete="off"><button id="send">Ask</button></form><small>Answers from PYMTW guides. Questions stay on this device. Leave out private details and recovery words. Education only.</small></div></dialog>`
 const q=s=>root.querySelector(s),panel=q('dialog'),reply=q('#reply'),input=q('input')
 function show(item){
@@ -909,27 +909,40 @@ function scenarioQuery(raw,t){
  render()
 }
 
-// One page guide, with entry points that never float above the page.
+// Keep the same guide and menu shortcut. Move only its visible launcher.
 const style=q('link')
 host.hidden=true
 function enableGuide(){
  if(!host.hidden)return
  host.hidden=false
  const menu=document.querySelector('.pytop #more-links')
+ const line=menu?.closest('.brand-line')
+ const compact=matchMedia('(max-width: 740px), (pointer: coarse)')
+ // Do not cover the keyboard, an open menu or a dialog. Only the kind of
+ // control with focus matters here. Never read another form's contents.
+ function syncLauncher(){
+  const el=document.activeElement
+  const editing=compact.matches && (el?.isContentEditable ||
+   el?.matches('textarea,select,input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset])'))
+  const overlay=el?.closest('dialog[open],[aria-modal="true"]') ||
+   el?.matches('pymtw-feedback') && el.shadowRoot?.querySelector('dialog[open]')
+  host.toggleAttribute('data-paused',!!(editing||overlay||line?.querySelector('[aria-expanded="true"]')))
+ }
+ document.addEventListener('focusin',syncLauncher)
+ document.addEventListener('focusout',()=>queueMicrotask(syncLauncher))
+ compact.addEventListener('change',syncLauncher)
+ if(line)new MutationObserver(syncLauncher).observe(line,{subtree:true,attributes:true,attributeFilter:['aria-expanded']})
+ syncLauncher()
  if(!menu)return
  const entry=document.createElement('button')
  entry.type='button'
  entry.dataset.askEntry=''
  entry.setAttribute('aria-haspopup','dialog')
  entry.textContent='Ask PYMTW'
- // Keep the same conversation symbol in both entry points. The navigation
- // resets the size and stroke of icons nested in a button.
  const icon=q('#open svg').cloneNode(true)
  Object.assign(icon.style,{width:'18px',height:'18px',fill:'none',stroke:'currentColor',strokeWidth:'1.4',marginInlineStart:'9px',verticalAlign:'-4px',display:'inline-block'})
  entry.append(icon)
  entry.onclick=()=>{
-  // Close the active menu before the native dialog takes focus. On return
-  // the visible Menu or More button is the focus target, not a hidden item.
   const trigger=document.querySelector('.pytop :is(.show-menu,.show-more)[aria-expanded="true"]')
   trigger?.click()
   trigger?.focus({preventScroll:true})
@@ -938,9 +951,7 @@ function enableGuide(){
  menu.prepend(entry)
 }
 function mountGuide(){
- const footer=document.querySelector('footer.py-footer,footer.closing')
- if(footer)footer.before(host)
- else document.body.append(host)
+ document.body.append(host)
  if(style.sheet)enableGuide()
 }
 style.onload=enableGuide
