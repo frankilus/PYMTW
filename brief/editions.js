@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2026-12-31": {
+    "Morning": [
+      {
+        "id": "bill-dec31-am",
+        "thread": "bill-dec31-auction",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "An early cutoff for the last four-week bill of 2026",
+        "summary": "Treasury closes bids that accept the auction rate at 9:30 a.m. Eastern today. The four-week bill issues January 5 and pays back on February 2.",
+        "takeaway": "Need cash for rent on February 1? Count from the issue date. Four weeks from the auction would put you in January, several days too early.",
+        "source": "Treasury \u00b7 auction notice (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20261229_3.pdf"
+      },
+      {
+        "id": "btc-dec31-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin climbed nearly $2,800 overnight",
+        "summary": "Bitcoin rose 5.8% on Coinbase from $48,217 at 4 p.m. Eastern Wednesday to $50,998 at 7 a.m. Thursday. It briefly traded as high as $51,657.",
+        "takeaway": "Taking a year-end snapshot of your savings? Record the price source and time alongside your balance. Even on the same date, two apps can give you very different totals.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-30T20:00:00Z&amp;end=2026-12-31T12:00:00Z"
+      },
+      {
+        "id": "bonds-dec31-am",
+        "thread": "bonds-dec31-hours",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "Bond desks may finish early today",
+        "summary": "SIFMA, a securities industry group, recommends that U.S. bond markets close at 2 p.m. Eastern on New Year\u2019s Eve. Individual firms set their own hours.",
+        "takeaway": "Selling a bond today? Ask your broker when it stops taking orders and when the money will be available to withdraw. Those are two different times.",
+        "source": "SIFMA \u00b7 U.S. holiday schedule",
+        "url": "https://www.sifma.org/resources/general/holiday-schedule/"
+      }
+    ]
+  },
   "2026-12-30": {
     "Morning": [
       {
