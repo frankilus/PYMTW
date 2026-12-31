@@ -37,6 +37,43 @@ const briefHistory = {
         "source": "SIFMA \u00b7 U.S. holiday schedule",
         "url": "https://www.sifma.org/resources/general/holiday-schedule/"
       }
+    ],
+    "Closing": [
+      {
+        "id": "bill-dec31-pm",
+        "thread": "bill-dec31-auction",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "The four-week bill pays $3.25 per $1,000",
+        "summary": "At today\u2019s auction, buyers paid about $996.75 for each $1,000 due February 2. The bill issues January 5.",
+        "takeaway": "Comparing the bill with a savings account? The $3.25 is the full four weeks of earnings before tax. Compare it with interest over the same four weeks.",
+        "source": "Treasury \u00b7 auction results (PDF)",
+        "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261231_1.pdf"
+      },
+      {
+        "id": "btc-dec31-pm",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin gave back part of its overnight rally",
+        "summary": "Bitcoin traded near $49,208 on Coinbase at 4 p.m. Eastern, down 3.5% from 7 a.m. but still above Wednesday\u2019s 4 p.m. reading of $48,217.",
+        "takeaway": "A brokerage statement and a crypto app can show different year-end values. Check the time each uses before treating the difference as a gain or loss.",
+        "source": "Coinbase \u00b7 hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-31T11:00:00Z&amp;end=2026-12-31T21:00:00Z"
+      },
+      {
+        "id": "claims-dec31-pm",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "New unemployment claims rose by 6,000",
+        "summary": "The Labor Department reported 188,000 new claims for unemployment benefits in the week ending December 26, after seasonal adjustment. It revised the prior week up to 182,000.",
+        "takeaway": "These figures count new applications. They don\u2019t tell you how long a household has been without a paycheck. For a year-end check, divide accessible savings by essential monthly bills to estimate how many months you could cover.",
+        "source": "U.S. Department of Labor \u00b7 weekly claims (PDF)",
+        "url": "https://oui.doleta.gov/press/2026/123126.pdf"
+      }
     ]
   },
   "2026-12-30": {
