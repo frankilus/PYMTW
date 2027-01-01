@@ -1,4 +1,44 @@
 const briefHistory = {
+  "2027-01-01": {
+    "Morning": [
+      {
+        "id": "paycheck-jan1-am",
+        "thread": "retirement-limits-2027",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A new 401(k) ceiling for your first paycheck",
+        "summary": "The standard employee contribution limit rises from $24,500 to $25,500 for 2027. The base IRA limit stays at $7,500.",
+        "takeaway": "If you hit last year’s 401(k) limit and want to reach this year’s, divide the extra $1,000 by your remaining paychecks. Over 24 checks that’s about $41.67 more per check.",
+        "source": "IRS · 2027 retirement limits",
+        "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+      },
+      {
+        "id": "btc-jan1-am",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Morning",
+        "headline": "Bitcoin starts the year near $49,400",
+        "summary": "Bitcoin traded at $49,403 on Coinbase at 7 a.m. Eastern, up 0.4% from $49,208 at 4 p.m. yesterday. That comparison includes part of 2026.",
+        "takeaway": "Comparing two year-to-date charts? Check the time zone. Midnight UTC fell at 7 p.m. Eastern, five hours before New York rang in the new year.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2026-12-31T21:00:00Z&amp;end=2027-01-01T12:00:00Z"
+      },
+      {
+        "id": "mileage-jan1-am",
+        "thread": "mileage-2027",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Morning",
+        "headline": "A new rate for the first business drive of 2027",
+        "summary": "Starting today, the IRS optional business mileage rate is 76.5 cents a mile. For an eligible self-employed driver, 100 qualifying miles work out to a $76.50 deduction.",
+        "takeaway": "That reduces taxable income. It won’t put $76.50 back in your pocket. Record the date, distance, destination and business purpose while the trip is fresh.",
+        "source": "IRS · 2027 mileage rates",
+        "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027"
+      }
+    ]
+  },
   "2026-12-31": {
     "Morning": [
       {
