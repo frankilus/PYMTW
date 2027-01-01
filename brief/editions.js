@@ -37,6 +37,44 @@ const briefHistory = {
         "source": "IRS · 2027 mileage rates",
         "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027"
       }
+    ],
+    "Closing": [
+      {
+        "id": "nyse-jan1-pm",
+        "thread": "nyse-new-year-2027",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Wall Street starts 2027 with a day off",
+        "summary": "The New York Stock Exchange was closed for New Year’s Day. Its next regular session starts Monday, January 4, at 9:30 a.m. Eastern.",
+        "takeaway": "If your stock fund still shows a December 31 quote, check the timestamp before comparing it with an asset that traded today.",
+        "source": "NYSE · trading hours and holidays",
+        "url": "https://www.nyse.com/trade/hours-calendars"
+      },
+      {
+        "id": "btc-jan1-pm",
+        "thread": "btc-dec14",
+        "topic": "Bitcoin",
+        "label": "Bitcoin",
+        "date": "Closing",
+        "headline": "Bitcoin slipped below $49,000 on the holiday",
+        "summary": "Coinbase recorded bitcoin at $48,801 at 4 p.m. Eastern, down 1.2% from $49,403 at 7 a.m.",
+        "takeaway": "Bitcoin trades around the clock. If you hold a U.S. spot bitcoin ETF, the price on your brokerage screen can stay still while bitcoin moves through the weekend.",
+        "source": "Coinbase · hourly BTC-USD prices",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&amp;start=2027-01-01T12:00:00Z&amp;end=2027-01-01T21:00:00Z"
+      },
+      {
+        "id": "catchup-jan1-pm",
+        "thread": "retirement-limits-2027",
+        "topic": "Personal finance",
+        "label": "Personal finance",
+        "date": "Closing",
+        "headline": "Turning 60 this year? Check the extra room in your 401(k)",
+        "summary": "The new $25,500 employee limit leaves out catch-up contributions. Most workers 50 or older can add $8,500 in 2027. Those turning 60 through 63 can add $11,750 instead.",
+        "takeaway": "That puts the higher total at $37,250. If you turn 64 this year, check your payroll settings against the regular catch-up amount again.",
+        "source": "IRS · retirement plan limits for 2027",
+        "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+      }
     ]
   },
   "2026-12-31": {
